@@ -26,3 +26,15 @@ tmp/
 
 # VS Code
 .vscode/
+
+# ===== DexGraspNet_o7 outputs (do not commit) =====
+data/experiments/
+grasp_generation/data/experiments/
+grasp_generation/debug_output/
+
+# tensorboard
+**/events.out.tfevents.*
+
+# generated artifacts
+*.npz
+*.ply
