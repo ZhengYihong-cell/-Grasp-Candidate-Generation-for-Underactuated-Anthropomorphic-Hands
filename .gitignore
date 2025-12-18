@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.dist/
+build/
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# C/C++ build
+cmake-build-*/
+*.o
+*.so
+*.a
+
+# Logs & temp
+*.log
+tmp/
+.DS_Store
+
+# VS Code
+.vscode/
