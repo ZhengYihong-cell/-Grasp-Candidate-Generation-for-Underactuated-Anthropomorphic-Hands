@@ -39,3 +39,7 @@ grasp_generation/debug_output/
 *.npz
 *.ply
 grasp_generation/verify_o7.html
+
+# ===== build artifacts =====
+**/build/
+**/cmake-build-*/
