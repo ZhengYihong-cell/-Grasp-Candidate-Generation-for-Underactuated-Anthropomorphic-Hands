@@ -38,3 +38,4 @@ grasp_generation/debug_output/
 # generated artifacts
 *.npz
 *.ply
+grasp_generation/verify_o7.html
