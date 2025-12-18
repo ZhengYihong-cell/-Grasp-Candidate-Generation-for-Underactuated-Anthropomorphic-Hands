@@ -1,0 +1,17 @@
+0  thumb_cmc_roll
+1  thumb_cmc_yaw
+2  thumb_cmc_pitch
+3  thumb_mcp
+4  thumb_ip
+5  index_mcp_pitch
+6  index_pip
+7  index_dip
+8  middle_mcp_pitch
+9  middle_pip
+10 middle_dip
+11 ring_mcp_pitch
+12 ring_pip
+13 ring_dip
+14 pinky_mcp_pitch
+15 pinky_pip
+16 pinky_dip
