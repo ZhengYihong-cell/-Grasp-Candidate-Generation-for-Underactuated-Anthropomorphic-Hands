@@ -1,0 +1,6 @@
+[submodule "TorchSDF"]
+	path = TorchSDF
+	url = https://github.com/wrc042/TorchSDF.git
+[submodule "torchprimitivesdf"]
+	path = torchprimitivesdf
+	url = https://github.com/mzhmxzh/torchprimitivesdf.git
