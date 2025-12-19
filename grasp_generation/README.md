@@ -1,105 +1,31 @@
-# Grasp Generation
+V0.1版本说明：
+1. 原代码采用的hand_model和object_model分别计算手到物体和物体到手的具体，但是o7的手是非闭合的，采用hand_model会直接跑飞，现在全部采用object_model.cal_dis
 
-This folder is for generating grasps. We improve and accelerate [Differentiable Force Closure Estimator](https://arxiv.org/abs/2104.09194) to generate grasps. Then they are loaded into [Isaac Gym]((https://developer.nvidia.com/isaac-gym)) for validation. Asset processing is needed before grasp generation. 
+2. 文章采用手动取点140个接触点。本工程使用脚本生成：在确定少数穿透点之后(基于手指关节选取)，再结合骨骼解剖原理，以及穿透点的坐标系重建，并加入适当的过滤条件和FPS，得到合适且足够数量的接触点
 
-## Dependencies
+3. 结合第一点，目前的energy的代码有所调整
 
-### Common Packages
+4. 原代码手的坐标系定义与o7有所区别：这是一只右手！蓝色Z轴从手掌根指向四指。红色X轴垂直手掌，由手背指向手掌心朝外。绿色Y轴由四指指向大拇指方向。在初始化代码，手动将o7旋转，与原ShadowHand
+   对齐坐标系。旋转之后的坐标系可以参考verify_o7.html
 
-```bash
-conda create -n dexgraspnet python=3.7  # isaac requires python < 3.9
-conda activate dexgraspnet
+5. 验证使用的KaolinSDF为内正外负，统一计算正负标准
 
-# here install pytorch with cuda
-# pytorch ~1.10
-# cudatoolkit ~11.3
+6. 最终验证改善之后的脚本运行极快，1000步完全足够生成差不多的抓取姿态。原因解释：
+   1) 静态计算 VS 动态计算
+      1) 旧方案 (Hand SDF)： 我们是拿“物体表面的点”去问“手”。因为手是关节体 (Articulated Object)，每一毫秒它的姿态都在变，网格都在动。计算机必须实时重算这个动态网格的 SDF 场，或者进行复杂的射线检测，这对 GPU 是极大的负担。
+      2) 新方案 (Object SDF)： 我们是拿“手表面的点”去问“物体”。物体是刚体，它是不会变形的！ 它的 SDF 场只需要在第 0 步计算一次，之后几十万次查询都是直接查表或极快的线性插值。这就像是从“每次都要做高数题”变成了“直接翻答案书”。
+   2) 计算复杂度降低：
+      ObjectModel 使用的底层库通常对静态刚体的 SDF 查询做了极致的 CUDA 优化。避免了无用功： 之前的手部模型可能因为 Mesh 不封闭或其他问题，导致计算量大且结果还是错的（全正数）。现在用了标准的物体 SDF，计算路径最短，效率最高。
+   3) 显存解放：
+      动态计算手部 SDF 需要大量的显存来存储中间梯度和网格状态。现在这些显存被释放出来了。
 
-conda install pytorch3d
+V1.x版本说明：
 
-conda install transforms3d
-conda install trimesh
-conda install plotly
+1. 在原来基础上，增加了对于5个物体的抓取，并且分别对不同的物体绘制了能量曲线图
+    python3 main_o7.py --use_all_objects
+    python3 plot_energy.py
 
-pip install urdf_parser_py
-pip install scipy
+2. 通过以下代码对抓握姿态进行可视化，obj_idx 为物体索引，idx 为抓取姿态索引
+    python3 visualize_o7_contacts.py --obj_idx 4 --idx 0 --show_candidates
 
-pip install networkx  # soft dependency for trimesh
-conda install rtree  # soft dependency for trimesh
-```
-
-### TorchSDF
-
-[TorchSDF](https://github.com/wrc042/TorchSDF) is a our custom version of [Kaolin](https://github.com/NVIDIAGameWorks/kaolin). 
-
-```bash
-cd DexGraspNet/thirdparty
-git clone https://github.com/wrc042/TorchSDF.git
-cd TorchSDF
-git checkout 0.1.0
-bash install.sh
-```
-
-### Pytorch Kinematics
-
-We modified [pytorch_kinematics](https://github.com/UM-ARM-Lab/pytorch_kinematics) to increase calculation speed. The code is included in this repo. 
-
-```bash
-cd thirdparty/pytorch_kinematics
-pip install -e .
-```
-
-### Isaac Gym
-
-We use [Isaac Gym](https://developer.nvidia.com/isaac-gym) to validate generated grasps. You can install it from the official document.
-
-## Usage
-
-### Grasp Generation
-
-First, use `export CUDA_VISIBLE_DEVICES=x,x,x` to assign GPUs. 
-
-Then, run:
-
-```bash
-python scripts/generate_grasps.py --all
-```
-
-Adjust parameters `batch_size_each` to get the desired amount of data. Turn down `max_total_batch_size` if CUDA runs out of memory. Remember to change the random seed `seed` to get different results. Other numeric parameters are magical and we don't recommend tuning them. 
-
-The output folder will have the following structure: 
-
-```bash
-graspdata
-+-- source(-category)-code0.npy
-+-- source(-category)-code1.npy
-...
-```
-
-We also provide `main.py` for experimental use. This script is identical to `generate_grasps.py`, but logs energy curves and outputs to `data/experiments/<name>`. Use `tensorboard --logdir=data/experiments/<name>` to visualize the energy curves. 
-
-Run `python tests/visualize_result.py` to visualize grasps.
-
-### Grasp Validation
-
-The generated grasps in `data/graspdata` are further validated by Isaac Gym. To validate a single `.npy` file, run:
-
-```bash
-python scripts/validate_grasps.py
-```
-
-Or you can run valiadtion on several GPUs. Again, use `export CUDA_VISIBLE_DEVICES=x,x,x` to assign GPUs. Run `python scripts/validate_grasps_batch.py` to generates `run.sh` and then `python scripts/poolrun.py -p 8`.
-
-## Data Format
-
-Each `source(-category)-code0.npy` contains a `list` of data dicts. Each dict represents one synthesized grasp: 
-
-* `scale`: The scale of the object. 
-* `qpos`: The final grasp pose $g=(T,R,\theta)$, which is logged as a dict: 
-  * `WRJTx,WRJTy,WRJTz`: Translations in meters. 
-  * `WRJRx,WRJRy,WRJRz`: Rotations in euler angles, following the xyz convention. 
-  * `robot0:XXJn`: Articulations passed to the forward kinematics system. 
-* `qpos_st`: The initial grasp pose logged like `qpos`. This entry will be removed after grasp validation. 
-* `energy,E_fc,E_dis,E_pen,E_spen,E_joints`: Final energy terms. These entries will be removed after grasp validation. 
-
-Refer to `tests/visualize_result.py` for more information. 
-
+3. 

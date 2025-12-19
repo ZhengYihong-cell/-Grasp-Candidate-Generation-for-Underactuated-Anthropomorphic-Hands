@@ -16,8 +16,8 @@ class IsaacValidator():
 
     def __init__(self,
                  mode='direct',
-                 hand_friction=3.,
-                 obj_friction=3.,
+                 hand_friction=10.,
+                 obj_friction=10.,
                  threshold_dis=0.1,
                  env_batch=1,
                  sim_step=100,
@@ -36,29 +36,37 @@ class IsaacValidator():
         self.obj_handles = []
         self.hand_rigid_body_sets = []
         self.obj_rigid_body_sets = []
-        self.joint_names = joint_names = [
-            'robot0:FFJ3',
-            'robot0:FFJ2',
-            'robot0:FFJ1',
-            'robot0:FFJ0',
-            'robot0:MFJ3',
-            'robot0:MFJ2',
-            'robot0:MFJ1',
-            'robot0:MFJ0',
-            'robot0:RFJ3',
-            'robot0:RFJ2',
-            'robot0:RFJ1',
-            'robot0:RFJ0',
-            'robot0:LFJ4',
-            'robot0:LFJ3',
-            'robot0:LFJ2',
-            'robot0:LFJ1',
-            'robot0:LFJ0',
-            'robot0:THJ4',
-            'robot0:THJ3',
-            'robot0:THJ2',
-            'robot0:THJ1',
-            'robot0:THJ0'
+        # self.joint_names = joint_names = [
+        #     'robot0:FFJ3',
+        #     'robot0:FFJ2',
+        #     'robot0:FFJ1',
+        #     'robot0:FFJ0',
+        #     'robot0:MFJ3',
+        #     'robot0:MFJ2',
+        #     'robot0:MFJ1',
+        #     'robot0:MFJ0',
+        #     'robot0:RFJ3',
+        #     'robot0:RFJ2',
+        #     'robot0:RFJ1',
+        #     'robot0:RFJ0',
+        #     'robot0:LFJ4',
+        #     'robot0:LFJ3',
+        #     'robot0:LFJ2',
+        #     'robot0:LFJ1',
+        #     'robot0:LFJ0',
+        #     'robot0:THJ4',
+        #     'robot0:THJ3',
+        #     'robot0:THJ2',
+        #     'robot0:THJ1',
+        #     'robot0:THJ0'
+        # ]
+        self.joint_names = [
+            "thumb_cmc_roll", "thumb_cmc_yaw", "thumb_cmc_pitch",
+            "thumb_mcp", "thumb_ip",
+            "index_mcp_pitch", "index_pip", "index_dip",
+            "middle_mcp_pitch", "middle_pip", "middle_dip",
+            "ring_mcp_pitch", "ring_pip", "ring_dip",
+            "pinky_mcp_pitch", "pinky_pip", "pinky_dip",
         ]
         self.hand_asset = None
         self.obj_asset = None
@@ -149,8 +157,8 @@ class IsaacValidator():
             self.hand_handles.append(hand_actor_handle)
             hand_props = gym.get_actor_dof_properties(env, hand_actor_handle)
             hand_props["driveMode"].fill(gymapi.DOF_MODE_POS)
-            hand_props["stiffness"].fill(1000)
-            hand_props["damping"].fill(0.0)
+            hand_props["stiffness"].fill(500)  # 1000
+            hand_props["damping"].fill(20.0)
             gym.set_actor_dof_properties(env, hand_actor_handle, hand_props)
             dof_states = gym.get_actor_dof_states(env, hand_actor_handle,
                                                   gymapi.STATE_ALL)
@@ -220,8 +228,8 @@ class IsaacValidator():
         self.hand_handles.append(hand_actor_handle)
         hand_props = gym.get_actor_dof_properties(env, hand_actor_handle)
         hand_props["driveMode"].fill(gymapi.DOF_MODE_POS)
-        hand_props["stiffness"].fill(1000)
-        hand_props["damping"].fill(0.0)
+        hand_props["stiffness"].fill(500)       # 1000
+        hand_props["damping"].fill(20.0)
         gym.set_actor_dof_properties(env, hand_actor_handle, hand_props)
         dof_states = gym.get_actor_dof_states(env, hand_actor_handle,
                                               gymapi.STATE_ALL)
@@ -323,4 +331,5 @@ class IsaacValidator():
     def destroy(self):
         gym.destroy_sim(self.sim)
         if self.has_viewer:
-            gym.destroy_viewer(self.sim)
+            # gym.destroy_viewer(self.sim)
+            gym.destroy_viewer(self.viewer)

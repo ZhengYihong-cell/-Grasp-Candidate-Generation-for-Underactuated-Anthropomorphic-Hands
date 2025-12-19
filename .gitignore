@@ -43,3 +43,6 @@ grasp_generation/verify_o7.html
 # ===== build artifacts =====
 **/build/
 **/cmake-build-*/
+
+# ===== dataset / large data (DO NOT COMMIT) =====
+data/

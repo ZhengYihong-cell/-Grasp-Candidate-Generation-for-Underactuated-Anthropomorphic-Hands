@@ -39,15 +39,24 @@ if __name__ == '__main__':
 
     translation_names = ['WRJTx', 'WRJTy', 'WRJTz']
     rot_names = ['WRJRx', 'WRJRy', 'WRJRz']
+    # joint_names = [
+    #     'robot0:FFJ3', 'robot0:FFJ2', 'robot0:FFJ1', 'robot0:FFJ0',
+    #     'robot0:MFJ3', 'robot0:MFJ2', 'robot0:MFJ1', 'robot0:MFJ0',
+    #     'robot0:RFJ3', 'robot0:RFJ2', 'robot0:RFJ1', 'robot0:RFJ0',
+    #     'robot0:LFJ4', 'robot0:LFJ3', 'robot0:LFJ2', 'robot0:LFJ1', 'robot0:LFJ0',
+    #     'robot0:THJ4', 'robot0:THJ3', 'robot0:THJ2', 'robot0:THJ1', 'robot0:THJ0'
+    # ]
+
     joint_names = [
-        'robot0:FFJ3', 'robot0:FFJ2', 'robot0:FFJ1', 'robot0:FFJ0',
-        'robot0:MFJ3', 'robot0:MFJ2', 'robot0:MFJ1', 'robot0:MFJ0',
-        'robot0:RFJ3', 'robot0:RFJ2', 'robot0:RFJ1', 'robot0:RFJ0',
-        'robot0:LFJ4', 'robot0:LFJ3', 'robot0:LFJ2', 'robot0:LFJ1', 'robot0:LFJ0',
-        'robot0:THJ4', 'robot0:THJ3', 'robot0:THJ2', 'robot0:THJ1', 'robot0:THJ0'
+        "thumb_cmc_roll", "thumb_cmc_yaw", "thumb_cmc_pitch",
+        "thumb_mcp", "thumb_ip",
+        "index_mcp_pitch", "index_pip", "index_dip",
+        "middle_mcp_pitch", "middle_pip", "middle_dip",
+        "ring_mcp_pitch", "ring_pip", "ring_dip",
+        "pinky_mcp_pitch", "pinky_pip", "pinky_dip",
     ]
 
-    os.environ.pop("CUDA_VISIBLE_DEVICES")
+    os.environ.pop("CUDA_VISIBLE_DEVICES",None)
     os.makedirs(args.result_path, exist_ok=True)
 
     if not args.no_force:
@@ -71,13 +80,21 @@ if __name__ == '__main__':
         hand_state = torch.stack(hand_state).to(device).requires_grad_()
         scale_tensor = torch.tensor(scale_tensor).reshape(1, -1).to(device)
         # print(scale_tensor.dtype)
+        # hand_model = HandModel(
+        #     mjcf_path='mjcf/shadow_hand_wrist_free.xml',
+        #     mesh_path='mjcf/meshes',
+        #     contact_points_path='mjcf/contact_points.json',
+        #     penetration_points_path='mjcf/penetration_points.json',
+        #     n_surface_points=2000,
+        #     device=device
+        # )
         hand_model = HandModel(
-            mjcf_path='mjcf/shadow_hand_wrist_free.xml',
-            mesh_path='mjcf/meshes',
-            contact_points_path='mjcf/contact_points.json',
-            penetration_points_path='mjcf/penetration_points.json',
-            n_surface_points=2000,
-            device=device
+            mjcf_path="mjcf/o7_right/o7_right_mjcf.xml",
+            mesh_path="mjcf/o7_right/meshes",
+            contact_points_path="mjcf/o7_right/contact_points_o7.json",
+            penetration_points_path="mjcf/o7_right/penetration_points_o7.json",
+            n_surface_points=8000,
+            device=device,
         )
         hand_model.set_parameters(hand_state)
         # object model
@@ -91,8 +108,11 @@ if __name__ == '__main__':
         object_model.object_scale_tensor = scale_tensor
 
         # calculate contact points and contact normals
-        contact_points_hand = torch.zeros((batch_size, 19, 3)).to(device)
-        contact_normals = torch.zeros((batch_size, 19, 3)).to(device)
+        # contact_points_hand = torch.zeros((batch_size, 19, 3)).to(device)
+        # contact_normals = torch.zeros((batch_size, 19, 3)).to(device)
+        n_links = len(hand_model.mesh)
+        contact_points_hand = torch.zeros((batch_size, n_links, 3)).to(device)
+        contact_normals = torch.zeros((batch_size, n_links, 3)).to(device)
 
         for i, link_name in enumerate(hand_model.mesh):
             if len(hand_model.mesh[link_name]['surface_points']) == 0:
@@ -125,9 +145,18 @@ if __name__ == '__main__':
             hand_state[:, 9:] += hand_state.grad[:, 9:] * args.grad_move
             hand_state.grad.zero_()
 
-    sim = IsaacValidator(gpu=args.gpu)
-    if (args.index is not None):
-        sim = IsaacValidator(gpu=args.gpu, mode="gui")
+    # sim = IsaacValidator(gpu=args.gpu)
+    # if (args.index is not None):
+    #     sim = IsaacValidator(gpu=args.gpu, mode="gui")
+    sim_mode = "headless"
+    sim_step = 100  # 默认跑100步，用于后台快速过滤
+    
+    if args.index is not None:
+        sim_mode = "gui"
+        sim_step = 200  # 💡 GUI模式下跑 5000 步 (足够你看几分钟了)
+
+    # 注意：这里加了一个 sim_step 参数
+    sim = IsaacValidator(gpu=args.gpu, mode=sim_mode, sim_step=sim_step)
 
     data_dict = np.load(os.path.join(
         args.grasp_path, args.object_code + '.npy'), allow_pickle=True)
@@ -147,14 +176,17 @@ if __name__ == '__main__':
                             for name in translation_names]))
         hand_poses.append(np.array([qpos[name] for name in joint_names]))
         scale_array.append(scale)
-        E_pen_array.append(data_dict[i]["E_pen"])
+        # E_pen_array.append(data_dict[i]["E_pen"])
+        E_pen_array.append(data_dict[i].get("E_pen", 0))
     E_pen_array = np.array(E_pen_array)
     if not args.no_force:
         hand_poses = hand_state[:, 9:]
 
     if (args.index is not None):
-        sim.set_asset("open_ai_assets", "hand/shadow_hand.xml",
-                       os.path.join(args.mesh_path, args.object_code, "coacd"), "coacd.urdf")
+        # sim.set_asset("open_ai_assets", "hand/shadow_hand.xml",
+        #                os.path.join(args.mesh_path, args.object_code, "coacd"), "coacd.urdf")
+        sim.set_asset("mjcf/o7_right", "linkerhand_o7v3_right.urdf", 
+              os.path.join(args.mesh_path, args.object_code, "coacd"), "coacd.urdf")
         index = args.index
         sim.add_env_single(rotations[index], translations[index], hand_poses[index],
                            scale_array[index], 0)
@@ -166,8 +198,10 @@ if __name__ == '__main__':
         result = []
         for batch in range(batch_size // args.val_batch):
             offset_ = min(offset + args.val_batch, batch_size)
-            sim.set_asset("open_ai_assets", "hand/shadow_hand.xml",
-                           os.path.join(args.mesh_path, args.object_code, "coacd"), "coacd.urdf")
+            # sim.set_asset("open_ai_assets", "hand/shadow_hand.xml",
+            #                os.path.join(args.mesh_path, args.object_code, "coacd"), "coacd.urdf")
+            sim.set_asset("mjcf/o7_right", "linkerhand_o7v3_right.urdf", 
+                    os.path.join(args.mesh_path, args.object_code, "coacd"), "coacd.urdf")
             for index in range(offset, offset_):
                 sim.add_env(rotations[index], translations[index], hand_poses[index],
                             scale_array[index])
@@ -175,7 +209,8 @@ if __name__ == '__main__':
             sim.reset_simulator()
             offset = offset_
         for i in range(batch_size):
-            simulated[i] = np.array(sum(result[i * 6:(i + 1) * 6]) == 6)
+            simulated[i] = np.array(sum(result[i * 6:(i + 1) * 6]) == 6)    # 6个重力方向均不掉
+            # simulated[i] = np.array(sum(result[i * 6:(i + 1) * 6]) >= 1)    # 1个方向不掉
 
         estimated = E_pen_array < args.penetration_threshold
         valid = simulated * estimated
@@ -186,9 +221,15 @@ if __name__ == '__main__':
         result_list = []
         for i in range(batch_size):
             if (valid[i]):
+                # new_data_dict = {}
+                # new_data_dict["qpos"] = data_dict[i]["qpos"]
+                # new_data_dict["scale"] = data_dict[i]["scale"]
+                # result_list.append(new_data_dict)
                 new_data_dict = {}
                 new_data_dict["qpos"] = data_dict[i]["qpos"]
                 new_data_dict["scale"] = data_dict[i]["scale"]
+                if "E_pen" in data_dict[i]:
+                    new_data_dict["E_pen"] = data_dict[i]["E_pen"]
                 result_list.append(new_data_dict)
         np.save(os.path.join(args.result_path, args.object_code +
                 '.npy'), result_list, allow_pickle=True)
