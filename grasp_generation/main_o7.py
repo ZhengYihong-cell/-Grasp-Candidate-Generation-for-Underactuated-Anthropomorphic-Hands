@@ -2,12 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-main_o7.py (Fixed: NPZ Saving & Copying)
-
-修复点：
-1. [修复] 将 energy_trace 复制到 latest/logs，确保 plot_energy.py 能找到。
-2. [修复] np.savez 补全了 E_spen 和 E_joints 字段，防止画图报错。
-3. [保持] 支持批量物体处理、随机乱序、参数精调。
+main_o7.py (Fixed: Correct Experiment Name & Added Opposition Weight)
 """
 
 import os
@@ -34,32 +29,31 @@ def ensure_dir(p: str):
     return p
 
 def main():
-    # 切换工作目录
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--gpu", type=str, default="0")
+    
+    # [关键修复] 改回你原来的实验名称，确保覆盖 latest 目录
     parser.add_argument("--name", type=str, default="o7_init_sync")
-    parser.add_argument("--batch_size", type=int, default=1024, help="每个物体生成的抓取数量")
-    parser.add_argument("--n_iter", type=int, default=1000)
+    
+    parser.add_argument("--batch_size", type=int, default=32)
+    parser.add_argument("--n_iter", type=int, default=3000)
 
-    # 物体选择
     parser.add_argument("--object_code_list", nargs="+", default=["sem-Bottle-437678d4bc6be981c8724d5673a063a6"])
     parser.add_argument("--use_all_objects", action="store_true")
     parser.add_argument("--shuffle_objects", action="store_true")
     parser.add_argument("--max_objects", type=int, default=None)
 
-    # Annealing (精调参数)
     parser.add_argument("--switch_possibility", type=float, default=0.5)
     parser.add_argument("--mu", type=float, default=0.98)
-    parser.add_argument("--step_size", type=float, default=0.005) # 0.005 保持细腻度
+    parser.add_argument("--step_size", type=float, default=0.005)
     parser.add_argument("--stepsize_period", type=int, default=50)
-    parser.add_argument("--starting_temperature", type=float, default=18.0)
+    parser.add_argument("--starting_temperature", type=float, default=20.0)
     parser.add_argument("--annealing_period", type=int, default=30)
-    parser.add_argument("--temperature_decay", type=float, default=0.98)
+    parser.add_argument("--temperature_decay", type=float, default=0.998)
 
-    # Init
     parser.add_argument("--n_contact", type=int, default=512)
     parser.add_argument("--jitter_strength", type=float, default=0.1) 
     parser.add_argument("--distance_lower", type=float, default=0.02)
@@ -67,12 +61,13 @@ def main():
     parser.add_argument("--theta_lower", type=float, default=-math.pi / 6)
     parser.add_argument("--theta_upper", type=float, default= math.pi / 6)
 
-    # Weights (精调参数)
-    parser.add_argument("--w_dis", type=float, default=100.0)
-    parser.add_argument("--w_pen", type=float, default=5000.0)
-    parser.add_argument("--w_spen", type=float, default=1000.0)
+    # Weights
+    parser.add_argument("--w_dis", type=float, default=5.0)
+    parser.add_argument("--w_pen", type=float, default=0.1) # 使用 Sum E_pen 时建议降低权重
+    parser.add_argument("--w_spen", type=float, default=10.0)
     parser.add_argument("--w_joints", type=float, default=1.0)
-    parser.add_argument("--w_fc", type=float, default=1.0)
+    parser.add_argument("--w_fc", type=float, default=200.0)
+    parser.add_argument("--w_opp", type=float, default=100.0, help="Weight for Opposition Constraint")
 
     args = parser.parse_args()
 
@@ -83,36 +78,26 @@ def main():
     os.environ["CUDA_VISIBLE_DEVICES"] = args.gpu
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    # ---- 1. 确定物体列表 ----
+    # Objects
     target_object_codes = []
     if args.use_all_objects:
         meshdata_root = "../data/meshdata"
         if os.path.exists(meshdata_root):
             all_dirs = os.listdir(meshdata_root)
             target_object_codes = [d for d in all_dirs if os.path.isdir(os.path.join(meshdata_root, d))]
-            print(f"📂 扫描到 {len(target_object_codes)} 个物体。")
-        else:
-            print(f"❌ 找不到数据目录: {meshdata_root}")
-            return
     else:
         target_object_codes = args.object_code_list
 
-    if args.shuffle_objects:
-        random.shuffle(target_object_codes)
-        print("🔀 已打乱物体顺序。")
-
+    if args.shuffle_objects: random.shuffle(target_object_codes)
     if args.max_objects is not None and args.max_objects > 0:
         target_object_codes = target_object_codes[:args.max_objects]
-        print(f"✂️ 限制处理数量为: {len(target_object_codes)} 个")
 
     if len(target_object_codes) == 0:
-        print("❌ 没有要处理的物体！")
+        print("❌ No objects to process.")
         return
 
-    # ---- setup dirs ----
+    # Dirs
     timestamp = time.strftime("%Y%m%d_%H%M%S")
-    print(f"🕒 Timestamp: {timestamp}")
-
     exp_root = os.path.join("..", "data", "experiments", args.name)
     run_dir = ensure_dir(os.path.join(exp_root, "runs", timestamp))
     log_dir = ensure_dir(os.path.join(run_dir, "logs"))
@@ -124,13 +109,13 @@ def main():
     ensure_dir(os.path.join(latest_dir, "logs"))
     ensure_dir(os.path.join(latest_dir, "results"))
 
-    # Save args
-    weight_dict = dict(w_dis=args.w_dis, w_pen=args.w_pen, w_spen=args.w_spen, w_joints=args.w_joints, w_fc=args.w_fc)
+    weight_dict = dict(w_dis=args.w_dis, w_pen=args.w_pen, w_spen=args.w_spen, 
+                       w_joints=args.w_joints, w_fc=args.w_fc, w_opp=args.w_opp)
+    
     with open(os.path.join(run_dir, "output_args.txt"), "w") as f:
         f.write(str(args) + "\nweights=" + str(weight_dict) + "\n")
     shutil.copy2(os.path.join(run_dir, "output_args.txt"), os.path.join(latest_dir, "output_args.txt"))
 
-    # ---- models ----
     print("⏳ Loading Hand Model...")
     hand_model = HandModel(
         mjcf_path="mjcf/o7_right/o7_right_mjcf.xml",
@@ -148,18 +133,14 @@ def main():
         device=device,
     )
 
-    # ==========================
-    #      主循环
-    # ==========================
-    print(f"🚀 开始批量处理 {len(target_object_codes)} 个物体...")
+    print(f"🚀 Processing {len(target_object_codes)} objects...")
     
     for obj_idx, obj_code in enumerate(target_object_codes):
         print("\n" + "="*50)
-        print(f"📦 [{obj_idx+1}/{len(target_object_codes)}] Processing Object: {obj_code}")
+        print(f"📦 [{obj_idx+1}/{len(target_object_codes)}] {obj_code}")
         print("="*50)
 
         object_model.initialize([obj_code])
-        print("🎲 Initializing grasps...")
         initialize_convex_hull(hand_model, object_model, args)
 
         optimizer = Annealing(hand_model, **{
@@ -174,17 +155,17 @@ def main():
         })
 
         # Init Energy
-        energy, E_fc, E_dis, E_pen, E_spen, E_joints = cal_energy(hand_model, object_model, verbose=True, **weight_dict)
+        energy, E_fc, E_dis, E_pen, E_spen, E_joints, E_opp = cal_energy(hand_model, object_model, verbose=True, **weight_dict)
         energy.sum().backward(retain_graph=True)
 
-        history = {k: [] for k in ["step", "energy", "E_fc", "E_dis", "E_pen", "E_spen", "E_joints"]}
+        history = {k: [] for k in ["step", "energy", "E_fc", "E_dis", "E_pen", "E_spen", "E_joints", "E_opp"]}
         
         pbar = tqdm(range(1, args.n_iter + 1), desc=f"Optimizing {obj_code}")
         for step in pbar:
             _ = optimizer.try_step()
             optimizer.zero_grad()
 
-            new_energy, new_E_fc, new_E_dis, new_E_pen, new_E_spen, new_E_joints = cal_energy(
+            new_energy, new_E_fc, new_E_dis, new_E_pen, new_E_spen, new_E_joints, new_E_opp = cal_energy(
                 hand_model, object_model, verbose=True, **weight_dict
             )
             new_energy.sum().backward(retain_graph=True)
@@ -198,6 +179,7 @@ def main():
                 E_pen[accept] = new_E_pen[accept]
                 E_spen[accept] = new_E_spen[accept]
                 E_joints[accept] = new_E_joints[accept]
+                E_opp[accept] = new_E_opp[accept]
 
                 if step % 50 == 0:
                     history["step"].append(step)
@@ -207,59 +189,49 @@ def main():
                     history["E_pen"].append(E_pen.detach().cpu().numpy())
                     history["E_spen"].append(E_spen.detach().cpu().numpy())
                     history["E_joints"].append(E_joints.detach().cpu().numpy())
+                    history["E_opp"].append(E_opp.detach().cpu().numpy())
                     
-                    avg_pen = E_pen.mean().item()
-                    pbar.set_postfix({"Avg_Pen": f"{avg_pen:.5f}"})
+                    pbar.set_postfix({"Avg_Pen": f"{E_pen.mean().item():.5f}"})
 
-        # [关键修复] 保存能量轨迹 (包含所有字段)
+        # Save Trace
         trace_path = os.path.join(log_dir, f"energy_trace_{obj_code}_{timestamp}.npz")
         np.savez(
-            trace_path,
-            weights=weight_dict,
-            step=np.array(history["step"], dtype=np.int32),
-            energy=np.stack(history["energy"], axis=0),
-            E_fc=np.stack(history["E_fc"], axis=0),
-            E_dis=np.stack(history["E_dis"], axis=0),
-            E_pen=np.stack(history["E_pen"], axis=0),
-            E_spen=np.stack(history["E_spen"], axis=0),   # 补全
-            E_joints=np.stack(history["E_joints"], axis=0) # 补全
+            trace_path, weights=weight_dict, step=np.array(history["step"]),
+            energy=np.stack(history["energy"]), E_fc=np.stack(history["E_fc"]),
+            E_dis=np.stack(history["E_dis"]), E_pen=np.stack(history["E_pen"]),
+            E_spen=np.stack(history["E_spen"]), E_joints=np.stack(history["E_joints"]),
+            E_opp=np.stack(history["E_opp"])
         )
-        # [关键修复] 复制到 latest，确保 plot_energy.py 能自动扫描到
         shutil.copy2(trace_path, os.path.join(latest_dir, "logs", os.path.basename(trace_path)))
 
         # Save Results
         translation_names = ["WRJTx", "WRJTy", "WRJTz"]
         rot_names = ["WRJRx", "WRJRy", "WRJRz"]
-        joint_names = [
-            "thumb_cmc_roll", "thumb_cmc_yaw", "thumb_cmc_pitch",
-            "thumb_mcp", "thumb_ip",
-            "index_mcp_pitch", "index_pip", "index_dip",
-            "middle_mcp_pitch", "middle_pip", "middle_dip",
-            "ring_mcp_pitch", "ring_pip", "ring_dip",
-            "pinky_mcp_pitch", "pinky_pip", "pinky_dip",
-        ]
+        full_joint_names = hand_model.full_joint_names
 
         data_list = []
+        full_qpos_tensor = hand_model.get_full_qpos().detach().cpu() 
+        hand_pose_cpu = hand_model.hand_pose.detach().cpu()
+
         for j in range(args.batch_size):
             scale = object_model.object_scale_tensor[0][j].item()
-            curr_hand_pose = hand_model.hand_pose[j].detach().cpu() 
-
-            qpos = dict(zip(joint_names, curr_hand_pose[9:].tolist()))
-            rot_mat = robust_compute_rotation_matrix_from_ortho6d(curr_hand_pose[3:9].unsqueeze(0))[0]
+            qpos = dict(zip(full_joint_names, full_qpos_tensor[j].tolist()))
+            rot_mat = robust_compute_rotation_matrix_from_ortho6d(hand_pose_cpu[j, 3:9].unsqueeze(0))[0]
             euler = transforms3d.euler.mat2euler(rot_mat, axes="sxyz")
             qpos.update(dict(zip(rot_names, euler)))
-            qpos.update(dict(zip(translation_names, curr_hand_pose[:3].tolist())))
+            qpos.update(dict(zip(translation_names, hand_pose_cpu[j, :3].tolist())))
 
             data_list.append(
                 dict(
                     scale=float(scale),
                     qpos=qpos,
-                    hand_pose=curr_hand_pose.numpy(), 
+                    hand_pose=hand_pose_cpu[j].numpy(), 
                     energy=float(energy[j].item()),
                     E_fc=float(E_fc[j].item()),
                     E_dis=float(E_dis[j].item()),
                     E_pen=float(E_pen[j].item()),
-                    E_spen=float(E_spen[j].item())
+                    E_spen=float(E_spen[j].item()),
+                    E_opp=float(E_opp[j].item())
                 )
             )
 
@@ -267,9 +239,9 @@ def main():
         np.save(out_npy, data_list, allow_pickle=True)
         shutil.copy2(out_npy, os.path.join(latest_dir, "results", obj_code + ".npy"))
         
-        print(f"💾 结果已保存: {obj_code}.npy")
+        print(f"💾 Results saved: {obj_code}.npy")
 
-    print(f"\n✅ 全部完成。请运行 plot_energy.py 查看能量图。")
+    print(f"\n✅ All done.")
 
 if __name__ == "__main__":
     main()

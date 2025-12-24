@@ -19,7 +19,7 @@ V0.1版本说明：
    3) 显存解放：
       动态计算手部 SDF 需要大量的显存来存储中间梯度和网格状态。现在这些显存被释放出来了。
 
-V1.x版本说明：
+V1.1版本说明：
 
 1. 在原来基础上，增加了对于5个物体的抓取，并且分别对不同的物体绘制了能量曲线图
     python3 main_o7.py --use_all_objects
@@ -28,4 +28,24 @@ V1.x版本说明：
 2. 通过以下代码对抓握姿态进行可视化，obj_idx 为物体索引，idx 为抓取姿态索引
     python3 visualize_o7_contacts.py --obj_idx 4 --idx 0 --show_candidates
 
-3. 
+V1.1.1版本说明：
+
+1. 基于URDF，将o7的欠驱动的主从系数和Limit写入到代码(代码有大改)
+
+2. 引入"对指约束"：强制要求：拇指的施力方向（法线）必须与其余四指的施力方向相反。新增 E_opp(Opposition Energy)，计算拇指法线与其他手指法线的夹角，如果不相对（夹角小于 180度），就给予惩
+   罚
+
+3. 直接在energy文件将权重进行了归一化，所以外部的权重系数相较于之前小了很多
+
+4. python main_o7.py \
+  --batch_size 32 \     
+  --n_iter 4000 \
+  --step_size 0.005 \
+  --starting_temperature 20.0 \
+  --temperature_decay 0.998 \
+  --w_dis 5.0 \
+  --w_pen 0.1 \
+  --w_spen 10.0 \
+  --w_fc 200.0 \
+  --w_opp 100.0 \
+  --w_joints 1.0
