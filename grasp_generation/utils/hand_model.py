@@ -1,6 +1,6 @@
 """
 Last modified date: 2025.12.24
-Author: DexGraspNet Fixer (Fixed: Joint Limits Alignment & Thumb Check)
+Author: DexGraspNet Fixer (Fixed: Compatibility for Full/Active Joint Inputs)
 Description: HandModel for O7 right hand
 """
 
@@ -26,6 +26,7 @@ class MimicChainWrapper:
         return getattr(self.real_chain, name)
 
     def forward_kinematics(self, th, **kwargs):
+        # 兼容性处理：如果是 7维，则扩展；如果是 17维，则透传
         if th.shape[-1] == self.hand_model.n_dofs: 
              full_th = self.hand_model.expand_active_to_full(th)
              return self.real_chain.forward_kinematics(full_th, **kwargs)
@@ -46,14 +47,11 @@ class HandModel:
 
         with open(mjcf_path, "r") as f:
             mjcf_text = f.read()
-        # 1. Build Chain
         real_chain = pk.build_chain_from_mjcf(mjcf_text).to(dtype=torch.float, device=device)
         
-        # 2. Get Joint Names (This is the Source of Truth for order)
         self.full_joint_names = real_chain.get_joint_parameter_names()
         self.n_full_dofs = len(self.full_joint_names)
 
-        # 3. Mimic Settings
         self.mimic_constraints = {
             "thumb_mcp":       {"master": "thumb_cmc_pitch", "multiplier": 1.3898},
             "thumb_ip":        {"master": "thumb_cmc_pitch", "multiplier": 1.5085},
@@ -82,12 +80,10 @@ class HandModel:
         
         self.chain = MimicChainWrapper(real_chain, self)
         
-        # --- [关键修复 A] 安全提取关节限位 ---
-        # 不再依赖递归遍历顺序，而是依赖名字索引
+        # --- 安全提取关节限位 ---
         full_lower_list = []
         full_upper_list = []
         
-        # 建立名字到关节对象的映射 (PK 0.7.0+ 支持 find_joint, 若版本低可用递归构建 map)
         name_to_joint = {}
         def build_joint_map(body):
             if body.joint.joint_type != "fixed":
@@ -99,7 +95,6 @@ class HandModel:
             if name not in name_to_joint:
                 raise ValueError(f"Joint {name} not found in chain map!")
             joint = name_to_joint[name]
-            # PK 的 limits 通常是 tensor 或 float，统一转 float list
             lower = joint.range[0].item() if isinstance(joint.range[0], torch.Tensor) else joint.range[0]
             upper = joint.range[1].item() if isinstance(joint.range[1], torch.Tensor) else joint.range[1]
             full_lower_list.append(lower)
@@ -108,12 +103,9 @@ class HandModel:
         self.full_joints_lower = torch.tensor(full_lower_list, dtype=torch.float, device=device)
         self.full_joints_upper = torch.tensor(full_upper_list, dtype=torch.float, device=device)
         
-        # 提取 Active 限位
         self.joints_lower = self.full_joints_lower[self.active_indices_in_full]
         self.joints_upper = self.full_joints_upper[self.active_indices_in_full]
         self.joints_names = self.active_joint_names
-
-        # ------------------------------------
 
         # Load Meshes
         contact_points = json.load(open(contact_points_path, "r")) if contact_points_path is not None else None
@@ -131,7 +123,7 @@ class HandModel:
                 n_link_vertices = 0
 
                 for visual in body.link.visuals:
-                    if visual.geom_type != "mesh": continue # Only mesh supported
+                    if visual.geom_type != "mesh": continue
 
                     original_filename = visual.geom_param[0]
                     filename = os.path.basename(original_filename)
@@ -140,7 +132,6 @@ class HandModel:
 
                     link_mesh = tm.load_mesh(target_path, process=False)
 
-                    # Auto-scale check
                     mesh_max = np.max(np.abs(link_mesh.vertices))
                     scale = torch.tensor([1.0, 1.0, 1.0], dtype=torch.float, device=device)
                     if mesh_max > 1.0:
@@ -192,11 +183,9 @@ class HandModel:
 
         build_mesh_recurse(self.chain._root)
 
-        # Surface Points Sampling
         total_area = sum(areas.values())
         if n_surface_points > 0 and total_area > 0:
             num_samples = {k: int(areas[k] / total_area * n_surface_points) for k in self.mesh}
-            # Fix rounding errors
             current_sum = sum(num_samples.values())
             if current_sum != n_surface_points and len(num_samples) > 0:
                 first_key = list(num_samples.keys())[0]
@@ -215,19 +204,15 @@ class HandModel:
 
         self.link_name_to_link_index = {k: i for i, k in enumerate(self.mesh)}
         
-        # --- [修复 D] 拇指 Link 识别 & 校验 ---
         self.thumb_link_indices = []
         for link_name, idx in self.link_name_to_link_index.items():
-            if 'thumb' in link_name.lower(): # 忽略大小写
+            if 'thumb' in link_name.lower():
                 self.thumb_link_indices.append(idx)
         self.thumb_link_indices = torch.tensor(self.thumb_link_indices, device=device, dtype=torch.long)
         
-        # [安全检查] 必须识别到拇指，否则 E_opp 会失效
         if len(self.thumb_link_indices) == 0:
-            print(f"⚠️  WARNING: No thumb links found in mesh names! Available: {list(self.mesh.keys())}")
-            # 这种情况下可以 fallback 到手动指定（如果有必要），这里先抛出警告
+            print(f"⚠️  WARNING: No thumb links found in mesh names!")
 
-        # Global Indices setup
         if contact_points:
             self.contact_candidates = [self.mesh[k]["contact_candidates"] for k in self.mesh]
             self.global_index_to_link_index = []
@@ -271,17 +256,13 @@ class HandModel:
         self.current_full_joints = None
 
     def expand_active_to_full(self, active_joints):
-        # Clamp
         active_joints = torch.clamp(active_joints, min=self.joints_lower, max=self.joints_upper)
-        
         batch_size = active_joints.shape[0]
         full_joints = torch.zeros((batch_size, self.n_full_dofs), dtype=torch.float, device=self.device)
-        
         for i, full_idx in enumerate(self.active_indices_in_full):
             full_joints[:, full_idx] = active_joints[:, i]
         for passive_idx, active_idx_in_active, multiplier in self.mimic_map_list:
             full_joints[:, passive_idx] = active_joints[:, active_idx_in_active] * multiplier
-            
         return full_joints
 
     def set_parameters(self, hand_pose: torch.Tensor, contact_point_indices: torch.Tensor = None):
@@ -292,8 +273,18 @@ class HandModel:
         self.global_translation = self.hand_pose[:, 0:3]
         self.global_rotation = robust_compute_rotation_matrix_from_ortho6d(self.hand_pose[:, 3:9])
 
-        active_joints = self.hand_pose[:, 9:]
-        self.current_full_joints = self.expand_active_to_full(active_joints)
+        # --- [核心修复] 自动检测输入是 Active(7) 还是 Full(17) ---
+        joints_input = self.hand_pose[:, 9:]
+        input_dim = joints_input.shape[-1]
+
+        if input_dim == self.n_dofs:  # Case 1: Active joints (7) -> 需要扩展
+            self.current_full_joints = self.expand_active_to_full(joints_input)
+        elif input_dim == self.n_full_dofs: # Case 2: Full joints (17) -> 直接使用
+            # 即使是全关节输入，我们也建议做一个 Limit Clamp 以防万一
+            self.current_full_joints = torch.clamp(joints_input, min=self.full_joints_lower, max=self.full_joints_upper)
+        else:
+            raise ValueError(f"Joint dimension mismatch! Expected {self.n_dofs} (Active) or {self.n_full_dofs} (Full), but got {input_dim}")
+        
         self.current_status = self.chain.real_chain.forward_kinematics(self.current_full_joints)
 
         if contact_point_indices is not None and self.n_contact_candidates > 0:
@@ -317,9 +308,10 @@ class HandModel:
 
     def get_full_qpos(self):
         if self.hand_pose is None: return None
+        # 如果当前已经是 Full 状态，直接返回；否则扩展
+        if self.hand_pose.shape[-1] - 9 == self.n_full_dofs:
+            return self.hand_pose[:, 9:]
         return self.expand_active_to_full(self.hand_pose[:, 9:])
-
-    # --- Standard Methods ---
 
     def cal_distance(self, x: torch.Tensor) -> torch.Tensor:
         dis_list = []
@@ -366,7 +358,7 @@ class HandModel:
         dis = (points_world.unsqueeze(1) - points_world.unsqueeze(2) + 1e-13).square().sum(3).sqrt()
         dis = torch.where(dis < 1e-6, 1e6 * torch.ones_like(dis), dis)
         
-        # [之前已修复] 自穿透阈值 5mm
+        # [阈值修正] 5mm
         dis = 0.005 - dis 
         
         E_spen = torch.where(dis > 0, dis, torch.zeros_like(dis))

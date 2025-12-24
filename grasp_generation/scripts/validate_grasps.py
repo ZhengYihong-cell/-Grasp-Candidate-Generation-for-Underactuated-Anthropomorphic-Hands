@@ -39,13 +39,6 @@ if __name__ == '__main__':
 
     translation_names = ['WRJTx', 'WRJTy', 'WRJTz']
     rot_names = ['WRJRx', 'WRJRy', 'WRJRz']
-    # joint_names = [
-    #     'robot0:FFJ3', 'robot0:FFJ2', 'robot0:FFJ1', 'robot0:FFJ0',
-    #     'robot0:MFJ3', 'robot0:MFJ2', 'robot0:MFJ1', 'robot0:MFJ0',
-    #     'robot0:RFJ3', 'robot0:RFJ2', 'robot0:RFJ1', 'robot0:RFJ0',
-    #     'robot0:LFJ4', 'robot0:LFJ3', 'robot0:LFJ2', 'robot0:LFJ1', 'robot0:LFJ0',
-    #     'robot0:THJ4', 'robot0:THJ3', 'robot0:THJ2', 'robot0:THJ1', 'robot0:THJ0'
-    # ]
 
     joint_names = [
         "thumb_cmc_roll", "thumb_cmc_yaw", "thumb_cmc_pitch",
@@ -153,7 +146,7 @@ if __name__ == '__main__':
     
     if args.index is not None:
         sim_mode = "gui"
-        sim_step = 200  # 💡 GUI模式下跑 5000 步 (足够你看几分钟了)
+        sim_step = 2000  # 💡 GUI模式下跑 5000 步 (足够你看几分钟了)
 
     # 注意：这里加了一个 sim_step 参数
     sim = IsaacValidator(gpu=args.gpu, mode=sim_mode, sim_step=sim_step)

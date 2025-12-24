@@ -22,7 +22,7 @@ class IsaacValidator():
                  env_batch=1,
                  sim_step=100,
                  gpu=0,
-                 debug_interval=0.05):
+                 debug_interval=0.25):
 
         self.hand_friction = hand_friction
         self.obj_friction = obj_friction
@@ -36,30 +36,6 @@ class IsaacValidator():
         self.obj_handles = []
         self.hand_rigid_body_sets = []
         self.obj_rigid_body_sets = []
-        # self.joint_names = joint_names = [
-        #     'robot0:FFJ3',
-        #     'robot0:FFJ2',
-        #     'robot0:FFJ1',
-        #     'robot0:FFJ0',
-        #     'robot0:MFJ3',
-        #     'robot0:MFJ2',
-        #     'robot0:MFJ1',
-        #     'robot0:MFJ0',
-        #     'robot0:RFJ3',
-        #     'robot0:RFJ2',
-        #     'robot0:RFJ1',
-        #     'robot0:RFJ0',
-        #     'robot0:LFJ4',
-        #     'robot0:LFJ3',
-        #     'robot0:LFJ2',
-        #     'robot0:LFJ1',
-        #     'robot0:LFJ0',
-        #     'robot0:THJ4',
-        #     'robot0:THJ3',
-        #     'robot0:THJ2',
-        #     'robot0:THJ1',
-        #     'robot0:THJ0'
-        # ]
         self.joint_names = [
             "thumb_cmc_roll", "thumb_cmc_yaw", "thumb_cmc_pitch",
             "thumb_mcp", "thumb_ip",
@@ -75,7 +51,7 @@ class IsaacValidator():
 
         # set common parameters
         self.sim_params.dt = 1 / 60
-        self.sim_params.substeps = 2
+        self.sim_params.substeps = 4 # 2
         self.sim_params.gravity = gymapi.Vec3(0.0, -9.8, 0)
 
         # set PhysX-specific parameters
@@ -83,8 +59,12 @@ class IsaacValidator():
         self.sim_params.physx.solver_type = 1
         self.sim_params.physx.num_position_iterations = 8
         self.sim_params.physx.num_velocity_iterations = 0
-        self.sim_params.physx.contact_offset = 0.01
+        self.sim_params.physx.contact_offset = 0.0001 # 0.01
         self.sim_params.physx.rest_offset = 0.0
+
+        # [💀 救命参数] 限制穿透解算速度
+        # 默认值通常很大，导致瞬间爆炸。设为 1.0 或 0.5，让手指“缓慢”地被挤出物体表面
+        self.sim_params.physx.max_depenetration_velocity = 1.0
 
         self.sim_params.use_gpu_pipeline = False
         self.sim = gym.create_sim(self.gpu, self.gpu, gymapi.SIM_PHYSX,
@@ -157,8 +137,9 @@ class IsaacValidator():
             self.hand_handles.append(hand_actor_handle)
             hand_props = gym.get_actor_dof_properties(env, hand_actor_handle)
             hand_props["driveMode"].fill(gymapi.DOF_MODE_POS)
-            hand_props["stiffness"].fill(500)  # 1000
-            hand_props["damping"].fill(20.0)
+            hand_props["stiffness"].fill(4000)  # 1000
+            hand_props["damping"].fill(50.0)
+            hand_props["effort"].fill(10000.0)   # 先给足，后面再降
             gym.set_actor_dof_properties(env, hand_actor_handle, hand_props)
             dof_states = gym.get_actor_dof_states(env, hand_actor_handle,
                                                   gymapi.STATE_ALL)
@@ -228,8 +209,9 @@ class IsaacValidator():
         self.hand_handles.append(hand_actor_handle)
         hand_props = gym.get_actor_dof_properties(env, hand_actor_handle)
         hand_props["driveMode"].fill(gymapi.DOF_MODE_POS)
-        hand_props["stiffness"].fill(500)       # 1000
-        hand_props["damping"].fill(20.0)
+        hand_props["stiffness"].fill(4000)       # 1000
+        hand_props["damping"].fill(50.0)
+        hand_props["effort"].fill(10000.0)   # 先给足，后面再降
         gym.set_actor_dof_properties(env, hand_actor_handle, hand_props)
         dof_states = gym.get_actor_dof_states(env, hand_actor_handle,
                                               gymapi.STATE_ALL)
