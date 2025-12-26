@@ -1,6 +1,6 @@
 """
-Last modified date: 2023.02.19
-Author: Ruicheng Wang
+Last modified date: 2025.12.24
+Author: Ruicheng Wang (Modified parameters by User)
 Description: Class IsaacValidator
 """
 
@@ -51,7 +51,8 @@ class IsaacValidator():
 
         # set common parameters
         self.sim_params.dt = 1 / 60
-        self.sim_params.substeps = 4 # 2
+        # [User Config] 提高精度以支持高刚度
+        self.sim_params.substeps = 4 
         self.sim_params.gravity = gymapi.Vec3(0.0, -9.8, 0)
 
         # set PhysX-specific parameters
@@ -59,11 +60,11 @@ class IsaacValidator():
         self.sim_params.physx.solver_type = 1
         self.sim_params.physx.num_position_iterations = 8
         self.sim_params.physx.num_velocity_iterations = 0
-        self.sim_params.physx.contact_offset = 0.0001 # 0.01
+        # [User Config] 极小的接触偏移
+        self.sim_params.physx.contact_offset = 0.0001
         self.sim_params.physx.rest_offset = 0.0
 
-        # [💀 救命参数] 限制穿透解算速度
-        # 默认值通常很大，导致瞬间爆炸。设为 1.0 或 0.5，让手指“缓慢”地被挤出物体表面
+        # [User Config] 限制穿透解算速度，防止瞬间弹飞
         self.sim_params.physx.max_depenetration_velocity = 1.0
 
         self.sim_params.use_gpu_pipeline = False
@@ -135,11 +136,14 @@ class IsaacValidator():
             hand_actor_handle = gym.create_actor(
                 env, self.hand_asset, pose, "shand", 0, -1)
             self.hand_handles.append(hand_actor_handle)
+            
+            # [User Config] 强力参数
             hand_props = gym.get_actor_dof_properties(env, hand_actor_handle)
             hand_props["driveMode"].fill(gymapi.DOF_MODE_POS)
-            hand_props["stiffness"].fill(4000)  # 1000
-            hand_props["damping"].fill(50.0)
-            hand_props["effort"].fill(10000.0)   # 先给足，后面再降
+            hand_props["stiffness"].fill(4000.0)  # 高刚度
+            hand_props["damping"].fill(50.0)      # 阻尼
+            hand_props["effort"].fill(10000.0)    # 极高力矩上限
+            
             gym.set_actor_dof_properties(env, hand_actor_handle, hand_props)
             dof_states = gym.get_actor_dof_states(env, hand_actor_handle,
                                                   gymapi.STATE_ALL)
@@ -207,11 +211,14 @@ class IsaacValidator():
         hand_actor_handle = gym.create_actor(
             env, self.hand_asset, pose, "shand", 0, -1)
         self.hand_handles.append(hand_actor_handle)
+        
+        # [User Config] 单个查看模式参数
         hand_props = gym.get_actor_dof_properties(env, hand_actor_handle)
         hand_props["driveMode"].fill(gymapi.DOF_MODE_POS)
-        hand_props["stiffness"].fill(4000)       # 1000
+        hand_props["stiffness"].fill(4000.0)
         hand_props["damping"].fill(50.0)
-        hand_props["effort"].fill(10000.0)   # 先给足，后面再降
+        hand_props["effort"].fill(10000.0)
+        
         gym.set_actor_dof_properties(env, hand_actor_handle, hand_props)
         dof_states = gym.get_actor_dof_states(env, hand_actor_handle,
                                               gymapi.STATE_ALL)
@@ -313,5 +320,4 @@ class IsaacValidator():
     def destroy(self):
         gym.destroy_sim(self.sim)
         if self.has_viewer:
-            # gym.destroy_viewer(self.sim)
             gym.destroy_viewer(self.viewer)
