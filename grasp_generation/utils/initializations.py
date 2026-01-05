@@ -73,10 +73,10 @@ def initialize_convex_hull(hand_model, object_model, args):
     joint_angles_mu = torch.zeros(hand_model.n_dofs, dtype=torch.float, device=device)
     
     if hand_model.n_dofs >= 7:
-        joint_angles_mu[0] = 1.0  # Thumb Roll (对握)
-        joint_angles_mu[1] = 0.5  # Thumb Yaw
+        joint_angles_mu[0] = 0.5  # Thumb Roll (对握)
+        joint_angles_mu[1] = 0.8  # Thumb Yaw
         joint_angles_mu[2] = 0.0  # Thumb Pitch (伸直)
-        joint_angles_mu[3:] = 0.0 # Fingers (伸直)
+        joint_angles_mu[3:] = 0.1 # Fingers (伸直)
 
     joint_angles_sigma = args.jitter_strength * (hand_model.joints_upper - hand_model.joints_lower)
     joint_angles = torch.zeros([total_batch_size, hand_model.n_dofs], dtype=torch.float, device=device)

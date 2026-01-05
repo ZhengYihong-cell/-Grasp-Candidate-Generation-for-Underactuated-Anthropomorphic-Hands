@@ -39,9 +39,10 @@ def main():
     parser.add_argument("--name", type=str, default="o7_init_sync")
     
     parser.add_argument("--batch_size", type=int, default=32)
-    parser.add_argument("--n_iter", type=int, default=3000)
+    parser.add_argument("--n_iter", type=int, default=6000)
 
-    parser.add_argument("--object_code_list", nargs="+", default=["sem-Bottle-437678d4bc6be981c8724d5673a063a6"])
+    # parser.add_argument("--object_code_list", nargs="+", default=["sem-Bottle-437678d4bc6be981c8724d5673a063a6"])
+    parser.add_argument("--object_code_list", nargs="+", default=["sem-CellPhone-5e32cab23e238e0cb4267f4766f946"])
     parser.add_argument("--use_all_objects", action="store_true")
     parser.add_argument("--shuffle_objects", action="store_true")
     parser.add_argument("--max_objects", type=int, default=None)
@@ -62,12 +63,12 @@ def main():
     parser.add_argument("--theta_upper", type=float, default= math.pi / 6)
 
     # Weights
-    parser.add_argument("--w_dis", type=float, default=5.0)
-    parser.add_argument("--w_pen", type=float, default=0.1) # 使用 Sum E_pen 时建议降低权重
+    parser.add_argument("--w_dis", type=float, default=50.0)
+    parser.add_argument("--w_pen", type=float, default=5.0) # 使用 Sum E_pen 时建议降低权重
     parser.add_argument("--w_spen", type=float, default=10.0)
     parser.add_argument("--w_joints", type=float, default=1.0)
-    parser.add_argument("--w_fc", type=float, default=200.0)
-    parser.add_argument("--w_opp", type=float, default=100.0, help="Weight for Opposition Constraint")
+    parser.add_argument("--w_fc", type=float, default=5.0)
+    parser.add_argument("--w_opp", type=float, default=200.0, help="Weight for Opposition Constraint")
 
     args = parser.parse_args()
 
