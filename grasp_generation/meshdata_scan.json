@@ -1,0 +1,5290 @@
+{
+  "mesh_root": "/home/zyh/Projects/DexGraspNet/DexGraspNet-main/data/meshdata",
+  "n_objects_with_mesh": 5751,
+  "category_stats": [
+    {
+      "category": "mujoco",
+      "count": 920
+    },
+    {
+      "category": "core-cellphone",
+      "count": 762
+    },
+    {
+      "category": "core-bottle",
+      "count": 419
+    },
+    {
+      "category": "core-jar",
+      "count": 311
+    },
+    {
+      "category": "core-pistol",
+      "count": 198
+    },
+    {
+      "category": "core-mug",
+      "count": 189
+    },
+    {
+      "category": "core-bowl",
+      "count": 127
+    },
+    {
+      "category": "sem-fooditem",
+      "count": 127
+    },
+    {
+      "category": "sem-cellphone",
+      "count": 123
+    },
+    {
+      "category": "core-camera",
+      "count": 98
+    },
+    {
+      "category": "core-pillow",
+      "count": 92
+    },
+    {
+      "category": "core-can",
+      "count": 89
+    },
+    {
+      "category": "sem-drinkingutensil",
+      "count": 83
+    },
+    {
+      "category": "sem-bottle",
+      "count": 78
+    },
+    {
+      "category": "sem-toyfigure",
+      "count": 75
+    },
+    {
+      "category": "sem-book",
+      "count": 74
+    },
+    {
+      "category": "sem-vase",
+      "count": 74
+    },
+    {
+      "category": "core-remote",
+      "count": 62
+    },
+    {
+      "category": "sem-camera",
+      "count": 56
+    },
+    {
+      "category": "sem-piano",
+      "count": 50
+    },
+    {
+      "category": "sem-videogameconsole",
+      "count": 50
+    },
+    {
+      "category": "sem-ipod",
+      "count": 49
+    },
+    {
+      "category": "sem-videogamecontroller",
+      "count": 39
+    },
+    {
+      "category": "sem-bowl",
+      "count": 34
+    },
+    {
+      "category": "sem-wallclock",
+      "count": 34
+    },
+    {
+      "category": "sem-calculator",
+      "count": 33
+    },
+    {
+      "category": "sem-tableclock",
+      "count": 33
+    },
+    {
+      "category": "sem-stapler",
+      "count": 32
+    },
+    {
+      "category": "sem-sodacan",
+      "count": 30
+    },
+    {
+      "category": "sem-telephone",
+      "count": 30
+    },
+    {
+      "category": "sem-usbstick",
+      "count": 30
+    },
+    {
+      "category": "sem-toiletpaper",
+      "count": 29
+    },
+    {
+      "category": "sem-candle",
+      "count": 27
+    },
+    {
+      "category": "sem-cerealbox",
+      "count": 24
+    },
+    {
+      "category": "sem-pillow",
+      "count": 24
+    },
+    {
+      "category": "sem-clock",
+      "count": 21
+    },
+    {
+      "category": "sem-tissuebox",
+      "count": 21
+    },
+    {
+      "category": "sem-ball",
+      "count": 20
+    },
+    {
+      "category": "sem-headphones",
+      "count": 20
+    },
+    {
+      "category": "sem-personstanding",
+      "count": 20
+    },
+    {
+      "category": "core-knife",
+      "count": 19
+    },
+    {
+      "category": "sem-filecabinet",
+      "count": 19
+    },
+    {
+      "category": "sem-battery",
+      "count": 17
+    },
+    {
+      "category": "sem-pizza",
+      "count": 17
+    },
+    {
+      "category": "sem-bear",
+      "count": 16
+    },
+    {
+      "category": "sem-car",
+      "count": 16
+    },
+    {
+      "category": "sem-gun",
+      "count": 16
+    },
+    {
+      "category": "sem-truck",
+      "count": 16
+    },
+    {
+      "category": "sem-milkcarton",
+      "count": 15
+    },
+    {
+      "category": "sem-pillbottle",
+      "count": 15
+    },
+    {
+      "category": "sem-eraser",
+      "count": 14
+    },
+    {
+      "category": "sem-flashlight",
+      "count": 14
+    },
+    {
+      "category": "sem-horse",
+      "count": 14
+    },
+    {
+      "category": "sem-planet",
+      "count": 14
+    },
+    {
+      "category": "sem-fruit",
+      "count": 13
+    },
+    {
+      "category": "sem-computermouse",
+      "count": 12
+    },
+    {
+      "category": "sem-fish",
+      "count": 12
+    },
+    {
+      "category": "sem-tank",
+      "count": 12
+    },
+    {
+      "category": "sem-thumbtack",
+      "count": 12
+    },
+    {
+      "category": "sem-coin",
+      "count": 11
+    },
+    {
+      "category": "sem-plate",
+      "count": 11
+    },
+    {
+      "category": "sem-rubikscube",
+      "count": 11
+    },
+    {
+      "category": "sem-disccase",
+      "count": 10
+    },
+    {
+      "category": "sem-hammer",
+      "count": 10
+    },
+    {
+      "category": "sem-ipad",
+      "count": 10
+    },
+    {
+      "category": "sem-lock",
+      "count": 10
+    },
+    {
+      "category": "sem-pencil",
+      "count": 10
+    },
+    {
+      "category": "sem-radio",
+      "count": 10
+    },
+    {
+      "category": "sem-dog",
+      "count": 9
+    },
+    {
+      "category": "sem-lightbulb",
+      "count": 9
+    },
+    {
+      "category": "sem-tapedispenser",
+      "count": 9
+    },
+    {
+      "category": "sem-xbox360",
+      "count": 9
+    },
+    {
+      "category": "sem-bird",
+      "count": 8
+    },
+    {
+      "category": "sem-snowman",
+      "count": 8
+    },
+    {
+      "category": "sem-tapemeasure",
+      "count": 8
+    },
+    {
+      "category": "sem-airplane",
+      "count": 7
+    },
+    {
+      "category": "sem-beanbag",
+      "count": 7
+    },
+    {
+      "category": "sem-motorcycle",
+      "count": 7
+    },
+    {
+      "category": "sem-showerhead",
+      "count": 7
+    },
+    {
+      "category": "ddg-ycb_065",
+      "count": 6
+    },
+    {
+      "category": "ddg-ycb_073",
+      "count": 6
+    },
+    {
+      "category": "sem-detergent",
+      "count": 6
+    },
+    {
+      "category": "sem-mediadiscs",
+      "count": 6
+    },
+    {
+      "category": "sem-ship",
+      "count": 6
+    },
+    {
+      "category": "sem-teapot",
+      "count": 6
+    },
+    {
+      "category": "ddg-ycb_072",
+      "count": 5
+    },
+    {
+      "category": "sem-cookie",
+      "count": 5
+    },
+    {
+      "category": "sem-hat",
+      "count": 5
+    },
+    {
+      "category": "sem-notepad",
+      "count": 5
+    },
+    {
+      "category": "sem-pan",
+      "count": 5
+    },
+    {
+      "category": "sem-phonebooth",
+      "count": 5
+    },
+    {
+      "category": "sem-soapbar",
+      "count": 5
+    },
+    {
+      "category": "sem-telescope",
+      "count": 5
+    },
+    {
+      "category": "sem-blender",
+      "count": 4
+    },
+    {
+      "category": "sem-cap",
+      "count": 4
+    },
+    {
+      "category": "sem-ricecooker",
+      "count": 4
+    },
+    {
+      "category": "sem-scale",
+      "count": 4
+    },
+    {
+      "category": "sem-shampoo",
+      "count": 4
+    },
+    {
+      "category": "sem-skateboard",
+      "count": 4
+    },
+    {
+      "category": "sem-watch",
+      "count": 4
+    },
+    {
+      "category": "sem-ashtray",
+      "count": 3
+    },
+    {
+      "category": "sem-bus",
+      "count": 3
+    },
+    {
+      "category": "sem-cat",
+      "count": 3
+    },
+    {
+      "category": "sem-cup",
+      "count": 3
+    },
+    {
+      "category": "sem-elephant",
+      "count": 3
+    },
+    {
+      "category": "sem-key",
+      "count": 3
+    },
+    {
+      "category": "sem-soapbottle",
+      "count": 3
+    },
+    {
+      "category": "sem-statue",
+      "count": 3
+    },
+    {
+      "category": "sem-wii",
+      "count": 3
+    },
+    {
+      "category": "ddg-ycb_063",
+      "count": 2
+    },
+    {
+      "category": "ddg-ycb_070",
+      "count": 2
+    },
+    {
+      "category": "sem-canister",
+      "count": 2
+    },
+    {
+      "category": "sem-cassette",
+      "count": 2
+    },
+    {
+      "category": "sem-chocolate",
+      "count": 2
+    },
+    {
+      "category": "sem-cow",
+      "count": 2
+    },
+    {
+      "category": "sem-knife",
+      "count": 2
+    },
+    {
+      "category": "sem-marker",
+      "count": 2
+    },
+    {
+      "category": "sem-microscope",
+      "count": 2
+    },
+    {
+      "category": "sem-palette",
+      "count": 2
+    },
+    {
+      "category": "sem-pen",
+      "count": 2
+    },
+    {
+      "category": "sem-picnictableset",
+      "count": 2
+    },
+    {
+      "category": "sem-powerstrip",
+      "count": 2
+    },
+    {
+      "category": "sem-rock",
+      "count": 2
+    },
+    {
+      "category": "sem-tape",
+      "count": 2
+    },
+    {
+      "category": "sem-thermostat",
+      "count": 2
+    },
+    {
+      "category": "sem-toaster",
+      "count": 2
+    },
+    {
+      "category": "sem-toasteroven",
+      "count": 2
+    },
+    {
+      "category": "sem-winebottle",
+      "count": 2
+    },
+    {
+      "category": "ddg-bigbird_3m_high_tack_spray_adhesive",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_advil_liqui_gels",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_band_aid_sheer_strips",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_blue_clover_baby_toy",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_bumblebee_albacore",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_campbells_chicken_noodle_soup",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_campbells_soup_at_hand_creamy_tomato",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_canon_ack_e10_box",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_chewy_dipps_chocolate_chip",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_cholula_chipotle_hot_sauce",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_clif_crunch_chocolate_chip",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_clif_crunch_peanut_butter",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_clif_crunch_white_chocolate_macademia_nut",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_clif_z_bar_chocolate_chip",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_clif_zbar_chocolate_brownie",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_coffee_mate_french_vanilla",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_colgate_cool_mint",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_crayola_yellow_green",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_crest_complete_minty_fresh",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_crystal_hot_sauce",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_cup_noodles_chicken",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_cup_noodles_shrimp_picante",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_dove_beauty_cream_bar",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_dove_go_fresh_burst",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_dove_pink",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_expo_marker_red",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_fruit_by_the_foot",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_haagen_dazs_cookie_dough",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_hersheys_cocoa",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_hunts_paste",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_hunts_sauce",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_ikea_table_leg_blue",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_krylon_crystal_clear",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_krylon_matte_finish",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_krylon_short_cuts",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_mom_to_mom_butternut_squash_pear",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_mom_to_mom_sweet_potato_corn_apple",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nature_valley_crunchy_oats_n_honey",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nature_valley_crunchy_variety_pack",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nature_valley_granola_thins_dark_chocolate",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nature_valley_soft_baked_oatmeal_squares_cinnamon_brown_sugar",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nature_valley_soft_baked_oatmeal_squares_peanut_butter",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nature_valley_sweet_and_salty_nut_almond",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nature_valley_sweet_and_salty_nut_cashew",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nature_valley_sweet_and_salty_nut_peanut",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nature_valley_sweet_and_salty_nut_roasted_mix_nut",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nice_honey_roasted_almonds",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nutrigrain_blueberry",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nutrigrain_fruit_crunch_apple_cobbler",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nutrigrain_fruit_crunch_strawberry_parfait",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nutrigrain_harvest_country_strawberry",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_nutrigrain_toffee_crunch_chocolatey_toffee",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_pepto_bismol",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_pop_secret_butter",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_pop_secret_light_butter",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_pop_tarts_strawberry",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_pringles_bbq",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_progresso_new_england_clam_chowder",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_quaker_big_chewy_chocolate_chip",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_quaker_big_chewy_peanut_butter_chocolate_chip",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_quaker_chewy_dipps_peanut_butter_chocolate",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_quaker_chewy_low_fat_chocolate_chunk",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_quaker_chewy_peanut_butter",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_quaker_chewy_peanut_butter_chocolate_chip",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_quaker_chewy_smores",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_red_bull",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_red_cup",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_softsoap_gold",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_softsoap_white",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_south_beach_good_to_go_peanut_butter",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_spam",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_suave_sweet_guava_nectar_body_wash",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_tapatio_hot_sauce",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_v8_fusion_peach_mango",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_v8_fusion_strawberry_banana",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_vo5_split_ends_anti_breakage_shampoo",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_vo5_tea_therapy_healthful_green_tea_smoothing_shampoo",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_white_rain_sensations_apple_blossom_hydrating_body_wash",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_white_rain_sensations_ocean_mist_hydrating_body_wash",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_white_rain_sensations_ocean_mist_hydrating_conditioner",
+      "count": 1
+    },
+    {
+      "category": "ddg-bigbird_zilla_night_black_heat",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_avocado_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_avocado_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_banana_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_banana_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_banana_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_banana_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_banana_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_banana_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_binder_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_binder_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_binder_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_bottle_new_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_bowling_pin_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_new_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_009",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_010",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_011",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_013",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_014",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_015",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_016",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_017",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_018",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_019",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_020",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_021",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_022",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_023",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_024",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_025",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_box_poisson_026",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_010",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_011",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_012",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_013",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_014",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_015",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_016",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_017",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_camera_poisson_019",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_009",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_010",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_011",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_012",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_014",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_015",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_016",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_018",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_019",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_020",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_can_poisson_022",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_champagne_glass_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_croissant_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_cucumber_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_detergent_bottle_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_detergent_bottle_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_detergent_bottle_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_detergent_bottle_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_detergent_bottle_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_detergent_bottle_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_donut_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_donut_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_donut_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_donut_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_donut_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_donut_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_donut_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_donut_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_donut_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_donut_poisson_009",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_drill_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_dumpbell_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_dumpbell_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_009",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_010",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_011",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_egg_poisson_012",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_figurine_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_figurine_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_flashlight_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_flashlight_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_flashlight_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_flashlight_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_flashlight_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_flashlight_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_flashlight_poisson_009",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_flashlight_poisson_010",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_flashlight_poisson_013",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_flashlight_poisson_014",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_hammer_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_hammer_poisson_009",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_hammer_poisson_011",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_hammer_poisson_013",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_hammer_poisson_015",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_hammer_poisson_024",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_hammer_poisson_031",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_hammer_poisson_035",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_009",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_010",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_011",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_012",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_013",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_014",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_015",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_016",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_017",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_018",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_019",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_020",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_021",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_022",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_023",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_jar_poisson_024",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_kettle_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_kettle_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_kettle_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_kettle_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_kettle_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_lemon_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_lemon_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_lemon_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_lemon_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_lemon_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_light_bulb_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_light_bulb_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_light_bulb_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_light_bulb_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_light_bulb_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_light_bulb_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_light_bulb_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_light_bulb_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_light_bulb_poisson_009",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_light_bulb_poisson_010",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_light_bulb_poisson_011",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_lime_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_lime_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mug_new_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_010",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_011",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_012",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_013",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_mushroom_poisson_014",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_orange_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_orange_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pan_poisson_017",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pitcher_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pitcher_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pitcher_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pitcher_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pitcher_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pliers_poisson_015",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pliers_poisson_017",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pot_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pot_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pot_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pot_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_pumpkin_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_rubber_duck_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_rubber_duck_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_rubber_duck_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_rubik_cube_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_rubik_cube_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_saucepan_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_screwdriver_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_screwdriver_poisson_022",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_shampoo_new_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_shampoo_new_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_shampoo_new_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_shampoo_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_soccer_ball_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_soccer_ball_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_soccer_ball_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_soccer_ball_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_soccer_ball_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_soccer_ball_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_soccer_ball_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_soccer_ball_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_spray_bottle_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_spray_bottle_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_spray_bottle_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_spray_can_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_spray_can_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_spray_can_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_squash_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_010",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_011",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_012",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_017",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_018",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_022",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_023",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_024",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_025",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_stapler_poisson_028",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_starfruit_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_starfruit_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_sweet_corn_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tape_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tape_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tape_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tape_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tape_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tennis_ball_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_009",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_010",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_013",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_015",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_016",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_017",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_018",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_019",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_020",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_021",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_022",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_023",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_024",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tetra_pak_poisson_025",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toaster_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toaster_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toaster_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toaster_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toaster_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toaster_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toaster_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toaster_poisson_009",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toaster_poisson_010",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toilet_paper_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toilet_paper_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toilet_paper_poisson_002",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toilet_paper_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toilet_paper_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toilet_paper_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toilet_paper_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toilet_paper_poisson_007",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toilet_paper_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_tomato_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toothpaste_tube_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toy_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toy_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toy_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toy_poisson_005",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toy_poisson_006",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toy_poisson_008",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toy_poisson_011",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toy_poisson_016",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toy_poisson_022",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toy_poisson_024",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_toy_poisson_025",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_vase_poisson_004",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_watering_can_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_watering_can_poisson_003",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_watermelon_poisson_000",
+      "count": 1
+    },
+    {
+      "category": "ddg-gd_zucchini_poisson_001",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_bakingsoda",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_bakingvanilla",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_bathdetergent",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_bluesaltcube",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_broccolisoup",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_chickensoup",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_chocmarshmallows",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_chocoicing",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_chocolatebars",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_chocsticks",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_chocsticks2",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_choppedtomatoes",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_cleaningcloths",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_coffeebox",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_coffeecookies",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_coffeefilters",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_coffeefilters2",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_cokeplasticlarge",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_cokeplasticsmall",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_cokeplasticsmallgrasp",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_coughdropsberries",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_coughdropshoney",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_coughdropslemon",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_deodorant",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_dropscherry",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_dropsorange",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_fish",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_fruitbars",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_greensaltcylinder",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_hamburgersauce",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_heart1",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_herbsalt",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_heringtin",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_hotpot",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_hotpot2",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_hygienespray",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_instantdumplings",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_instantsauce2",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_instantsoup",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_instanttomatosoup",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_knaeckebrot",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_knaeckebrotrye",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_koalacandy",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_livioclassicoil",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_mashedpotatoes",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_melforbottle",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_milkrice",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_moon",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_nutellago",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_orangemarmelade",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_orgfruittea",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_orgherbtea",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_patches",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_patchessensitive",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_potatoedumplings",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_potatoesticks",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_powderedsugarmill",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_rice",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_rusk",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_ruskwholemeal",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_sardinescan",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_saucethickener",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_sauerkrautsmall",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_seal",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_shampoo",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_showergel",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_smackscereals",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_softcakeorange",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_softcheese",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_strawberryporridge",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_sweetener",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_tomatoherbsauce",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_vitaliscereals",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_yellowsaltcube",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_yellowsaltcube2",
+      "count": 1
+    },
+    {
+      "category": "ddg-kit_yellowsaltcylindersmall",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_002_master_chef_can",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_003_cracker_box",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_004_sugar_box",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_008_pudding_box",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_010_potted_meat_can",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_011_banana",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_012_strawberry",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_013_apple",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_014_lemon",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_015_peach",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_017_orange",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_018_plum",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_019_pitcher_base",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_021_bleach_cleanser",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_036_wood_block",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_038_padlock",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_040_large_marker",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_043_phillips_screwdriver",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_044_flat_screwdriver",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_050_medium_clamp",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_052_extra_large_clamp",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_054_softball",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_055_baseball",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_056_tennis_ball",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_057_racquetball",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_058_golf_ball",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_061_foam_brick",
+      "count": 1
+    },
+    {
+      "category": "ddg-ycb_077_rubiks_cube",
+      "count": 1
+    },
+    {
+      "category": "sem-aaabattery",
+      "count": 1
+    },
+    {
+      "category": "sem-canopener",
+      "count": 1
+    },
+    {
+      "category": "sem-compass",
+      "count": 1
+    },
+    {
+      "category": "sem-controller",
+      "count": 1
+    },
+    {
+      "category": "sem-donkey",
+      "count": 1
+    },
+    {
+      "category": "sem-harp",
+      "count": 1
+    },
+    {
+      "category": "sem-kettle",
+      "count": 1
+    },
+    {
+      "category": "sem-mediachest",
+      "count": 1
+    },
+    {
+      "category": "sem-mouse",
+      "count": 1
+    },
+    {
+      "category": "sem-mug",
+      "count": 1
+    },
+    {
+      "category": "sem-nintendods",
+      "count": 1
+    },
+    {
+      "category": "sem-psp",
+      "count": 1
+    },
+    {
+      "category": "sem-sheep",
+      "count": 1
+    },
+    {
+      "category": "sem-toothbrush",
+      "count": 1
+    },
+    {
+      "category": "sem-wallet",
+      "count": 1
+    }
+  ],
+  "category_samples": {
+    "mujoco": [
+      "mujoco-11pro_SL_TRX_FG",
+      "mujoco-2_of_Jenga_Classic_Game",
+      "mujoco-3D_Dollhouse_Happy_Brother",
+      "mujoco-3D_Dollhouse_Lamp",
+      "mujoco-3D_Dollhouse_Refrigerator",
+      "mujoco-3D_Dollhouse_Sink",
+      "mujoco-3D_Dollhouse_Sofa",
+      "mujoco-3D_Dollhouse_Swing",
+      "mujoco-3D_Dollhouse_TablePurple",
+      "mujoco-3M_Antislip_Surfacing_Light_Duty_White"
+    ],
+    "core-cellphone": [
+      "core-cellphone-1105c21040f11b4aec5c418afd946fad",
+      "core-cellphone-112cdf6f3466e35fa36266c295c27a25",
+      "core-cellphone-113303df7880cd71226bc3b9ce9ff2a1",
+      "core-cellphone-11e925e3ea180b583388c2584b2f0f90",
+      "core-cellphone-11f7613cae7d973fd7e59c29eb25f02f",
+      "core-cellphone-128bb46234d7250721844676433a0aca",
+      "core-cellphone-1292caa1282ad8cffc3c4ad908ac06f4",
+      "core-cellphone-136ef91c95ca5c2d4b9a4e1a888c5f59",
+      "core-cellphone-144d8038c1688e37ab3dd76bf33b0f5e",
+      "core-cellphone-1621e08661de948d7532dfb76fa58e9e"
+    ],
+    "core-bottle": [
+      "core-bottle-1071fa4cddb2da2fc8724d5673a063a6",
+      "core-bottle-109d55a137c042f5760315ac3bf2c13e",
+      "core-bottle-10dff3c43200a7a7119862dbccbaa609",
+      "core-bottle-10f709cecfbb8d59c2536abb1e8e5eab",
+      "core-bottle-114509277e76e413c8724d5673a063a6",
+      "core-bottle-11fc9827d6b467467d3aa3bae1f7b494",
+      "core-bottle-134c723696216addedee8d59893c8633",
+      "core-bottle-13544f09512952bbc9273c10871e1c3d",
+      "core-bottle-13d991326c6e8b14fce33f1a52ee07f2",
+      "core-bottle-14588e373cdb9143ca972ee98a070b3d"
+    ],
+    "core-jar": [
+      "core-jar-1168c9e9db2c1c5066639e628d6519b6",
+      "core-jar-12ec19e85b31e274725f67267e31c89",
+      "core-jar-133dc38c1316d9515dc3653f8341633a",
+      "core-jar-146f6702601f9c5d8bb41b82b15c6ac",
+      "core-jar-14ac8d866a8ea8b398910e50f05b8001",
+      "core-jar-151a80ff1ad2fe11c8c4893204f16cf",
+      "core-jar-1654250bf1bc5a0131fef20bb2ae787e",
+      "core-jar-1666ce5ced647ed25d878ba9ec3c0d6a",
+      "core-jar-166c3012a4b35768f51f77a6d7299806",
+      "core-jar-189996124312ea7430612f5c0ef21eb8"
+    ],
+    "core-pistol": [
+      "core-pistol-10640377f4eb9ecdadceecd3bc8bde14",
+      "core-pistol-10f7179292b04787cf335697521a6511",
+      "core-pistol-1115b4018238385ef1714763a5a5ab",
+      "core-pistol-115aa37af1a07d24a5a88312547ed863",
+      "core-pistol-1171db047e43948b40aa5b072f9ee3d1",
+      "core-pistol-1374e4af8a3ed46ea6766282ea8c438f",
+      "core-pistol-139ecc9b5ec25ea77a9772e56db4cd44",
+      "core-pistol-1568357acf75987586ecff2582325794",
+      "core-pistol-17e9d8c1b7e7be20213f0776ba8707b3",
+      "core-pistol-194195123b03cae8912fbf9a0eb12fea"
+    ],
+    "core-mug": [
+      "core-mug-1038e4eac0e18dcce02ae6d2a21d494a",
+      "core-mug-10f6e09036350e92b3f21f1137c3c347",
+      "core-mug-127944b6dabee1c9e20e92c5b8147e4a",
+      "core-mug-128ecbc10df5b05d96eaf1340564a4de",
+      "core-mug-1305b9266d38eb4d9f818dd0aa1a251",
+      "core-mug-141f1db25095b16dcfb3760e4293e310",
+      "core-mug-159e56c18906830278d8f8c02c47cde0",
+      "core-mug-15bd6225c209a8e3654b0ce7754570c8",
+      "core-mug-162201dfe14b73f0281365259d1cf342",
+      "core-mug-17952a204c0a9f526c69dceb67157a66"
+    ],
+    "core-bowl": [
+      "core-bowl-11547e8d8f143557525b133235812833",
+      "core-bowl-12ddb18397a816c8948bef6886fb4ac",
+      "core-bowl-154ab09c67b9d04fb4971a63df4b1d36",
+      "core-bowl-188281000adddc9977981b941eb4f5d1",
+      "core-bowl-1b4d7803a3298f8477bdcb8816a3fac9",
+      "core-bowl-1f910faf81555f8e664b3b9b23ddfcbc",
+      "core-bowl-24907349b2323824664b3b9b23ddfcbc",
+      "core-bowl-260545503087dc5186810055962d0a91",
+      "core-bowl-292d2dda9923752f3e275dc4ab785b9f",
+      "core-bowl-2c1df84ec01cea4e525b133235812833"
+    ],
+    "sem-fooditem": [
+      "sem-FoodItem-10a4e3c7c20cde9f3480e103b4cacefa",
+      "sem-FoodItem-118644ba80aa5048ac59fb466121cd17",
+      "sem-FoodItem-13add1d4cdcea59b73d0d75d212ea96b",
+      "sem-FoodItem-13b48456dad49f8762edbb9e1af21a03",
+      "sem-FoodItem-14d31ee208e1823f48b9fefd9341bfa",
+      "sem-FoodItem-16afaf11b6a9578444d3a157597f918b",
+      "sem-FoodItem-16d2017606945083324387582810ec10",
+      "sem-FoodItem-1719198de32dafe595bb1f2248dfce00",
+      "sem-FoodItem-186cf94ea79d2ce65d54757b2087f588",
+      "sem-FoodItem-198d36bcfacb1a7a4212ff51b27f0221"
+    ],
+    "sem-cellphone": [
+      "sem-CellPhone-136ef91c95ca5c2d4b9a4e1a888c5f59",
+      "sem-CellPhone-1376723fa98487933f197465f86dea52",
+      "sem-CellPhone-16c6403551e81a3eeedfca8b846d3b01",
+      "sem-CellPhone-18d6296006502cc7aa0a75782a86b0f3",
+      "sem-CellPhone-1984fb95afb6dae5804722305621f918",
+      "sem-CellPhone-1d7830c5d0322518d95aa859a460a9ec",
+      "sem-CellPhone-1f4e56064de606093e746e5f1700ce1a",
+      "sem-CellPhone-2333cb1bbf825467becc5889eb0cb75b",
+      "sem-CellPhone-24c665b954ccb8c26e4f3fb3ce0feb39",
+      "sem-CellPhone-25aced12e526ee7c156c6b2b0b4a3b8"
+    ],
+    "core-camera": [
+      "core-camera-147183af1ba4e97b8a94168388287ad5",
+      "core-camera-15e72ce7a8a328d1fd9cfa6c7f5305bc",
+      "core-camera-17a010f0ade4d1fd83a3e53900c6cbba",
+      "core-camera-1967344f80da29618d342172201b8d8c",
+      "core-camera-1ab3abb5c090d9b68e940c4e64a94e1e",
+      "core-camera-1cc93f96ad5e16a85d3f270c1c35f1c7",
+      "core-camera-2153bc743019671ae60635d9e388f801",
+      "core-camera-21f65f53f74f1b58de8982fc28ddacc3",
+      "core-camera-22217d5660444eeeca93934e5f39869",
+      "core-camera-235a6dd25c0a6f7b66f19f26ac490096"
+    ],
+    "core-pillow": [
+      "core-pillow-121f2fa5ec7a7db47df4feb40f08ca17",
+      "core-pillow-1332172ba896e1c2a40f4c396e0c7dce",
+      "core-pillow-1399af537cd5f80723a295070ca176a0",
+      "core-pillow-15c98bfa322106a0d291861d5bc3e7c8",
+      "core-pillow-20655268b1709c8cc75ea4b124a227b",
+      "core-pillow-24b7f744e060522993450a6db2a946b4",
+      "core-pillow-24dfe6ef933ae9692257a9702919f3a",
+      "core-pillow-2805a2c180bdebfa38071eaa0d0d49bf",
+      "core-pillow-2873ef9354972727b376ecd25749b977",
+      "core-pillow-2b627f36c6777472f51f77a6d7299806"
+    ],
+    "core-can": [
+      "core-can-10c9a321485711a88051229d056d81db",
+      "core-can-129880fda38f3f2ba1ab68e159bfb347",
+      "core-can-147901ede668deb7d8d848cc867b0bc8",
+      "core-can-17ef524ca4e382dd9d2ad28276314523",
+      "core-can-19fa6044dd31aa8e9487fa707cec1558",
+      "core-can-203c5e929d588d07c6754428123c8a7b",
+      "core-can-28c17225887339bd6193d9e76bb15876",
+      "core-can-295be2a01cb9f29b716714dd1fd945b7",
+      "core-can-297b1ba8efcbb6a86128527957a7bb1",
+      "core-can-2eeefdfc9b70b89eeb153e9a37e99fa5"
+    ],
+    "sem-drinkingutensil": [
+      "sem-DrinkingUtensil-11705ed6a5b1ed37f83d00225df18677",
+      "sem-DrinkingUtensil-128ecbc10df5b05d96eaf1340564a4de",
+      "sem-DrinkingUtensil-159e56c18906830278d8f8c02c47cde0",
+      "sem-DrinkingUtensil-181846dba8cfa3e91fc277ccdec7582",
+      "sem-DrinkingUtensil-187859d3c3a2fd23f54e1b6f41fdd78a",
+      "sem-DrinkingUtensil-1e227771ef66abdb4212ff51b27f0221",
+      "sem-DrinkingUtensil-1ea9ea99ac8ed233bf355ac8109b9988",
+      "sem-DrinkingUtensil-23fb2a2231263e261a9ac99425d3b306",
+      "sem-DrinkingUtensil-24651c3767aa5089e19f4cee87249aca",
+      "sem-DrinkingUtensil-28ad16d5e8987f7f9599371049c32d38"
+    ],
+    "sem-bottle": [
+      "sem-Bottle-109d55a137c042f5760315ac3bf2c13e",
+      "sem-Bottle-10d3d5961e00b2133ff038bc77759685",
+      "sem-Bottle-114509277e76e413c8724d5673a063a6",
+      "sem-Bottle-15787789482f045d8add95bf56d3d2fa",
+      "sem-Bottle-1d4093ad2dfad9df24be2e4f911ee4af",
+      "sem-Bottle-1d4480abe9aa45ce51a99c0e19a8a54",
+      "sem-Bottle-1ef68777bfdb7d6ba7a07ee616e34cd7",
+      "sem-Bottle-20b7adb178ea2c71d8892a9c05c4aa0e",
+      "sem-Bottle-244894af3ba967ccd957eaf7f4edb205",
+      "sem-Bottle-24feb92770933b1663995fb119e59971"
+    ],
+    "sem-toyfigure": [
+      "sem-ToyFigure-12ddd9e1fa8912ae1bfccceeaa1b7669",
+      "sem-ToyFigure-1a5327b328cd97d084c3569473be6c23",
+      "sem-ToyFigure-1e23d88e517b711567ff608a5fbe6aa8",
+      "sem-ToyFigure-21272fcb242e4e85a4312dac0c0f355c",
+      "sem-ToyFigure-2180c4770b8c4fce951b9c885c695a12",
+      "sem-ToyFigure-2936cf91218a53dee04e4d5188c661b9",
+      "sem-ToyFigure-2acb67458c17af08c4b494041bc63422",
+      "sem-ToyFigure-2cd9ec4e736d25ed57ecc706f7088340",
+      "sem-ToyFigure-2daedbac8e1ee36f57467549cdfd9eb3",
+      "sem-ToyFigure-2e64972982a073ff8359e487c70b625e"
+    ],
+    "sem-book": [
+      "sem-Book-11183af410a81c186f525e79a05bbcb3",
+      "sem-Book-13335c01414d6fd85af897847a7513ca",
+      "sem-Book-19f04c7aecfb05a3cc639cc85c8f16df",
+      "sem-Book-1d493a57a21833f2d92c7cdc3939488b",
+      "sem-Book-1e2dcb130b75c6c09251ef7f51226942",
+      "sem-Book-1fd8d3cdf525532b5b5a685c28abd3e",
+      "sem-Book-20dec770602a8ac2331999dc8823fe0d",
+      "sem-Book-22b7066166d83798876972681d7d64db",
+      "sem-Book-2394aad19bdb0ca8e751791317b66d8c",
+      "sem-Book-25dd6051429b804430a87f4918e4b66"
+    ],
+    "sem-vase": [
+      "sem-Vase-1654250bf1bc5a0131fef20bb2ae787e",
+      "sem-Vase-1666ce5ced647ed25d878ba9ec3c0d6a",
+      "sem-Vase-1a8f9295b44b48895e8c5748ca5ef3ea",
+      "sem-Vase-1ee405020c96221ec3648f83bb1262ce",
+      "sem-Vase-20ed6a41058e6b2659f9892433e1b1f4",
+      "sem-Vase-2fc5fff977ac930050b92125e5fcb8ac",
+      "sem-Vase-3183e96eceaa30252ac50ece4c6b57b0",
+      "sem-Vase-324c9045843b9470d29670d38a4c9e7e",
+      "sem-Vase-32dc55c3e945384dbc5e533ab711fd24",
+      "sem-Vase-38e712afedf758c355db916689d826c1"
+    ],
+    "core-remote": [
+      "core-remote-1941c37c6db30e481ef53acb6e05e27a",
+      "core-remote-1aa78ce410bdbcd92530f02db7e9157e",
+      "core-remote-2053bdd83749adcc1e5c09d9fe5c0c76",
+      "core-remote-226078581cd4efd755c5278938766a05",
+      "core-remote-240456647fbca47396d8609ec76a915b",
+      "core-remote-25182f6e03375c9e7b6fd5468f603b31",
+      "core-remote-259539bd48513e3410d32c800df6e3dd",
+      "core-remote-28f2a5df4a926c3e140a527375fd6757",
+      "core-remote-29310c9b5bc234155eec6d8d24f1fde1",
+      "core-remote-2c6493d31849c15a75f1efca97bee05a"
+    ],
+    "sem-camera": [
+      "sem-Camera-1221201ed6aac041745b4b48c30a506e",
+      "sem-Camera-155ffb08fba5df33f0c6f578f0594c3",
+      "sem-Camera-1ab3abb5c090d9b68e940c4e64a94e1e",
+      "sem-Camera-1cc93f96ad5e16a85d3f270c1c35f1c7",
+      "sem-Camera-235a6dd25c0a6f7b66f19f26ac490096",
+      "sem-Camera-25c02ff35176dd9b693204b85bb5df03",
+      "sem-Camera-2693df58698a2ca29c723bc28575d785",
+      "sem-Camera-277d39e828e52f276f6efea42bf79478",
+      "sem-Camera-2fc6168fba3ef6953ada8db96f6d95a3",
+      "sem-Camera-3008d608438d62a96e70c97582b58466"
+    ],
+    "sem-piano": [
+      "sem-Piano-14755c2ee8e693aba508f621166382b0",
+      "sem-Piano-1b76644af9341db74a630b59d0e937b5",
+      "sem-Piano-1f7301bb64526ce9d4cdf759998ef5c2",
+      "sem-Piano-20a71ec7fe4d6e714a0f38cf5755278",
+      "sem-Piano-231a265be57b08cd521f9db09805b6c5",
+      "sem-Piano-2438bd71546c804b908ba8c20ec611cc",
+      "sem-Piano-2d830fc20d8095cac2cc019b058015",
+      "sem-Piano-35259e9bb2669df79bad64a9c6516f06",
+      "sem-Piano-39497e0b303106f8fe0c8f2952376ac2",
+      "sem-Piano-3d39280abb766789bfb22bcd76dbb033"
+    ],
+    "sem-videogameconsole": [
+      "sem-VideoGameConsole-156b55cd3d9a6757d239d19077185143",
+      "sem-VideoGameConsole-1bda25a8eeb4e3a4f38b08e8728ece50",
+      "sem-VideoGameConsole-1fb628f164cd9061eddf855432d54f76",
+      "sem-VideoGameConsole-2cd14a3a14c7b060eedfca8b846d3b01",
+      "sem-VideoGameConsole-34fbbfd72d2ff245a22181eaae22bac2",
+      "sem-VideoGameConsole-3544d641456573185c4fb5e81cca7196",
+      "sem-VideoGameConsole-35cbb4482d488567622451d092ef467e",
+      "sem-VideoGameConsole-47267d5efe13508c566636e42679cc7f",
+      "sem-VideoGameConsole-49ba4f628a955bf03742135a31826a22",
+      "sem-VideoGameConsole-4b684cba87483cdd5e07d9ea9f6e91c8"
+    ],
+    "sem-ipod": [
+      "sem-Ipod-197cd6122af749233cd2494a82e84da",
+      "sem-Ipod-1b068453f00a45df79a3e6d653b9cf50",
+      "sem-Ipod-1b770536109f699e3f99b006c29193b0",
+      "sem-Ipod-20f7a7b5c9ab4bf95e014a070b5e3ea0",
+      "sem-Ipod-26ef635a1dd041026960990b76be3cd",
+      "sem-Ipod-2f72c12b95057e4debbef56ea25e4b3",
+      "sem-Ipod-33502931b1dbbcc5153bcbf7454a9c",
+      "sem-Ipod-3359a25b359f71c6591c6b1cab31f6b9",
+      "sem-Ipod-387b38bb1959c658d091feadff64dbfd",
+      "sem-Ipod-39318878f6e98ed2150eaf7a4ddb8bec"
+    ],
+    "sem-videogamecontroller": [
+      "sem-VideoGameController-1046b3d5a381a8902e5ae31c6c631a39",
+      "sem-VideoGameController-1684b58103c2f3cb1e85aace27a943de",
+      "sem-VideoGameController-1b6ba5a1d8498ff223330fbe0ef32590",
+      "sem-VideoGameController-1b971a37985c66c2605859953aa3a288",
+      "sem-VideoGameController-1cacad634bbf93595e02677d620b73fd",
+      "sem-VideoGameController-1ce1db5e6f9b9accf3ddd47627ca960",
+      "sem-VideoGameController-1ddf7826d6dff2cccffdc5bf87b1e5e2",
+      "sem-VideoGameController-2581265a7c81684b9141c153bb8dff6e",
+      "sem-VideoGameController-25d7e6f3a56202aa872865ea0c4f831",
+      "sem-VideoGameController-29e9ba2e86a2fd8ecf3ddd47627ca960"
+    ],
+    "sem-bowl": [
+      "sem-Bowl-1be987c137d37f0b7c15f7bdb6fa82dd",
+      "sem-Bowl-2eb4cfc59205bb3a147c505998f546dd",
+      "sem-Bowl-374acae5bbe12d94906d9b38ee33fcd2",
+      "sem-Bowl-38af522494d535151f6a5b0146bf3030",
+      "sem-Bowl-4845731dbf7522b07492cbf7d8bec255",
+      "sem-Bowl-49a0a84ee5a91344b11c5cce13f76151",
+      "sem-Bowl-4be4184845972fba5ea36d5a57a5a3bb",
+      "sem-Bowl-4eefe941048189bdb8046e84ebdc62d2",
+      "sem-Bowl-50ad83141272138a606b9bf35534b61b",
+      "sem-Bowl-53476e51e6bb59eaf35de0153a1c1eca"
+    ],
+    "sem-wallclock": [
+      "sem-WallClock-1e2ea05e566e315c35836c728d324152",
+      "sem-WallClock-247ca61022a4f47e8a94168388287ad5",
+      "sem-WallClock-2eac0b7ef110349235836c728d324152",
+      "sem-WallClock-3521751471b748ff2846fa729d90e125",
+      "sem-WallClock-4e979d296586eeb880aaaa0b0a5c59dc",
+      "sem-WallClock-51b07fb2a039850c384368499a680cf1",
+      "sem-WallClock-5bbaf43f2f86ba638b33d3087add7a4c",
+      "sem-WallClock-646bad2b62b63a4320bac12279fdf33e",
+      "sem-WallClock-67a508f171d450b735836c728d324152",
+      "sem-WallClock-686a205c36f5c85443ee5a34155b4f2b"
+    ],
+    "sem-calculator": [
+      "sem-Calculator-1195f3e9e2d20c31af2bcf0b16fddd8f",
+      "sem-Calculator-1cdb3ab817e6cefdc0dc668541bf405a",
+      "sem-Calculator-28c54e8b42c04eab47a3c30e38e33df7",
+      "sem-Calculator-28cae57a8d9f858b92eb9b3d545b01bd",
+      "sem-Calculator-387e59aec6f5fdc04b836f408176a54c",
+      "sem-Calculator-3b947648cfb77c92dc6e31f308657eca",
+      "sem-Calculator-473ea02038078433988af32f989056a2",
+      "sem-Calculator-52ffe1a907d8349bd48efd896a2846bc",
+      "sem-Calculator-57f8d6a2c733c5795bbea6ee257e41cc",
+      "sem-Calculator-58787f4e0d10d8eee04b0ea419de85e"
+    ],
+    "sem-tableclock": [
+      "sem-TableClock-1d5a354ee3e977d7ce57d3de4658a486",
+      "sem-TableClock-1d693a6c9c67857f86d9ac00cacf663a",
+      "sem-TableClock-24b5dbb43ebc21d351a3cde61844b03f",
+      "sem-TableClock-293a741396ed3cb45341654902142cca",
+      "sem-TableClock-299832be465f4037485059ffe7a2f9c7",
+      "sem-TableClock-3ac855eb532ed682fa58e2c43125b2bb",
+      "sem-TableClock-4dc5a3cc6eb1e3b75497d5aec9fa2efe",
+      "sem-TableClock-55ebdbdd7c63ffa4cb1a45efda434120",
+      "sem-TableClock-5df886f701ee337d1504c0466e77b005",
+      "sem-TableClock-667f4b67f95790b975ffe5b08493cffc"
+    ],
+    "sem-stapler": [
+      "sem-Stapler-1324cdd76d94a6cec7a3afc566c84174",
+      "sem-Stapler-1874f7fc154c7c35c66e88e7ffc39f1a",
+      "sem-Stapler-1a4daa4904bb4a0949684e7f0bb99f9c",
+      "sem-Stapler-20c5096ea98cc955920de219c00d1c3b",
+      "sem-Stapler-277d71a934d2560bd8c1a9f93afff81e",
+      "sem-Stapler-31138325cfdf65f7dc0a8ae190d19bd8",
+      "sem-Stapler-376eb047b40ef4f6a480e3d8fdbd4a92",
+      "sem-Stapler-471b51bcbbce70c22f81cb887dc35578",
+      "sem-Stapler-4dbb5a6cd26d13067964ba700cd97f5",
+      "sem-Stapler-4e89486413a767511b4363a46debc223"
+    ],
+    "sem-sodacan": [
+      "sem-SodaCan-16526d147e837c386829bf9ee210f5e7",
+      "sem-SodaCan-1b36df7ed7ddd974c538fbfc1e40dbe0",
+      "sem-SodaCan-295be2a01cb9f29b716714dd1fd945b7",
+      "sem-SodaCan-2eeefdfc9b70b89eeb153e9a37e99fa5",
+      "sem-SodaCan-343287cd508a798d38df439574e01b2",
+      "sem-SodaCan-3703ada8cc31df4337b00c4c2fbe82aa",
+      "sem-SodaCan-38dd2a8d2c984e2b6c1cd53dbc9f7b8e",
+      "sem-SodaCan-3a9041d7aa0b4b9ad9802f6365035049",
+      "sem-SodaCan-3c8af6b0aeaf13c2abf4b6b757f4f768",
+      "sem-SodaCan-3d4416f9ea426b76d9b6e49730554b10"
+    ],
+    "sem-telephone": [
+      "sem-Telephone-1b1969121f2d099b27192dc5dc6ab252",
+      "sem-Telephone-1be8addaf7585689216c1a3231f5bcb1",
+      "sem-Telephone-202fd2497d2e85f0dd6c14adedcbd4c3",
+      "sem-Telephone-2216e78a43c5d587b8e1b99345a5afd4",
+      "sem-Telephone-26f4aa1be6ff59ecc77d45d65dc3714",
+      "sem-Telephone-283e3f79ecc4b74d1e4e60ebd003a0c9",
+      "sem-Telephone-2af54326431866e8c47a35332c17cce2",
+      "sem-Telephone-2def1b8f8dfb298f5c351e299b24e355",
+      "sem-Telephone-34ee6b5a1403ef4a261fdcb864bca54a",
+      "sem-Telephone-3f95b3ecbe55c83e9c3a7294039d408"
+    ],
+    "sem-usbstick": [
+      "sem-USBStick-1342351a82465eeef2cdad303f49c9f9",
+      "sem-USBStick-191d35d8b238316dbe938435307744f3",
+      "sem-USBStick-1baa93373407c8924315bea999e66ce3",
+      "sem-USBStick-27721f92f4f94ae2c5243a0ab191990d",
+      "sem-USBStick-353fe70ec5633fc5e05878fff8971272",
+      "sem-USBStick-3718e003ccc6bea69089ddf94eaf510e",
+      "sem-USBStick-3d15f0b93dc94909ce92f6b720939174",
+      "sem-USBStick-46e3e18fd10b6fb3c5eb3ae2e8bb1ef5",
+      "sem-USBStick-56f49e3cd0d16824b2bf4f773fe0e622",
+      "sem-USBStick-612b2d68208011b35bda1d8d3c2c6b0a"
+    ],
+    "sem-toiletpaper": [
+      "sem-ToiletPaper-176c87aa66fcf8116ea2d79f658bbae7",
+      "sem-ToiletPaper-1f272d022ffe6e79fccf04aa26d69912",
+      "sem-ToiletPaper-260949513aaba2eb90cadbd65232985b",
+      "sem-ToiletPaper-3585a9ea9a1c40d5533775ea6714a372",
+      "sem-ToiletPaper-39ee1fdc9b314b4c8ad12ca6224f4ace",
+      "sem-ToiletPaper-3ae42af85250afde9e40e3e25a634011",
+      "sem-ToiletPaper-44e96b3ccbfc0620bcf87cf50cf0a3e4",
+      "sem-ToiletPaper-466c299a4bb1e811f4866cc150dbacda",
+      "sem-ToiletPaper-4cb7f01f85a3bc343321831d2245cf06",
+      "sem-ToiletPaper-6658857ea89df65ea35a7666f0cfa5bb"
+    ],
+    "sem-candle": [
+      "sem-Candle-187d89b0c436d0edc8ab9067fbd9681d",
+      "sem-Candle-1be58678b919b12bc5fe7f65b41f3b19",
+      "sem-Candle-2109b61533489495c4cbe5e698cebc61",
+      "sem-Candle-2bdb2518ad90f679e86918abaa615eee",
+      "sem-Candle-2d08ccee14ca7781d8eae9bce48bbeed",
+      "sem-Candle-34117514b86512e7c2920de4c5efc2ee",
+      "sem-Candle-3e6473aeac7d240bcbdb36da0ec8fda6",
+      "sem-Candle-489e6b1f8f38b7d8839a84b4ae4862d3",
+      "sem-Candle-5011b1ad67248d6431e7ccd4db190c0d",
+      "sem-Candle-58043f9f005df7ac165fd9581927b6ad"
+    ],
+    "sem-cerealbox": [
+      "sem-CerealBox-12a565f8aecaafcbce41b639931f9ca1",
+      "sem-CerealBox-1bc88814b90df8c45a17ac5e1b4e4a4b",
+      "sem-CerealBox-1dd407598b5850959b1500745a428d00",
+      "sem-CerealBox-2a60f4a6abc7d1541b42cc426459cc26",
+      "sem-CerealBox-2ee85d45fe615a734322eb6f7ad3b3a2",
+      "sem-CerealBox-45628e5fceff8eda39f3410d5f76299b",
+      "sem-CerealBox-5062771877ee2a229eeafe87febc2d14",
+      "sem-CerealBox-6427d2444772e7e057dd31f6f059fc37",
+      "sem-CerealBox-7685495f6e5aac1339a00425b5e3771a",
+      "sem-CerealBox-a15f43d04b3d5256c9ea91c70932c737"
+    ],
+    "sem-pillow": [
+      "sem-Pillow-15c98bfa322106a0d291861d5bc3e7c8",
+      "sem-Pillow-2a385185a799fe08f2c0658ad22a9a9b",
+      "sem-Pillow-343e3dedabdb067193e60794f9200b7",
+      "sem-Pillow-359576c82de003cf96907985b34a7ba3",
+      "sem-Pillow-361e0796bd364244741e88434245c899",
+      "sem-Pillow-397d66329fcf4b862bf863b361489dad",
+      "sem-Pillow-4c617e5be0596ee2685998681d42efb8",
+      "sem-Pillow-4e201f6977ee4c046e64f74fd8a65f82",
+      "sem-Pillow-57540783188a9cc98b424343280aeccb",
+      "sem-Pillow-7600e8f31b6734dc32381107ee7a567e"
+    ],
+    "sem-clock": [
+      "sem-Clock-10a200395145c61aea2f5d52559debc",
+      "sem-Clock-16296c688e1c7fb9aa1091dc2d565d62",
+      "sem-Clock-1710033fefac979deed60df91eb05a5b",
+      "sem-Clock-191812cf4abfd6166e71174964d90e49",
+      "sem-Clock-1944938643bdb1dd56538cee362f80d0",
+      "sem-Clock-1ce45a951007b5948ead471f0d2cadc0",
+      "sem-Clock-217b47212a5a521ec6870dc41f78676b",
+      "sem-Clock-2b326c82b14dcdcfaf0affed7cfb91de",
+      "sem-Clock-478b406f1129e45c2af8f9e3bba03961",
+      "sem-Clock-5924dd5aeb057e576ef2faffa907bc32"
+    ],
+    "sem-tissuebox": [
+      "sem-TissueBox-13a913b33fb29f7741f9f28bc4fa9522",
+      "sem-TissueBox-266911058f9345d8c6e01b363ae6db1b",
+      "sem-TissueBox-5128910785490905c58e834f0b160845",
+      "sem-TissueBox-670be347dc6411cd3504403c94a7689",
+      "sem-TissueBox-734fb9603548dded66c0c88d96ba938f",
+      "sem-TissueBox-78f9f10fde0ae0bcd2673f5dfbf4ce1",
+      "sem-TissueBox-8808de6ba868499bb8183a4a81361b94",
+      "sem-TissueBox-8fb58f8ea50060d9815d24802381b56b",
+      "sem-TissueBox-9505d30e01e1525d425a1ac5e9c74c52",
+      "sem-TissueBox-a19094fc7dd93bf430766aa6197a119f"
+    ],
+    "sem-ball": [
+      "sem-Ball-29830fb806fe23b29ccf01d06bf2094d",
+      "sem-Ball-2f486fc43af412df22ebff72a57eff4",
+      "sem-Ball-38bda8fa453447d9b4d73e4449062b04",
+      "sem-Ball-393a08555452068ba90a5838c2d9f88e",
+      "sem-Ball-486009e471801c289c34dbeaca7cf15",
+      "sem-Ball-5282380eb4e3a59ae5d0f8fc72c65994",
+      "sem-Ball-61cb3e7649feb86453f643b503c5b67d",
+      "sem-Ball-624ed7cb7a0744f8d75375a7df333495",
+      "sem-Ball-629e40743d6958111f6a5b0146bf3030",
+      "sem-Ball-6e5293cc109eb6a3a06399e706688398"
+    ],
+    "sem-headphones": [
+      "sem-Headphones-190fc461bd1e0759ee2a04c68bc263be",
+      "sem-Headphones-2b28e2a5080101d245af43a64155c221",
+      "sem-Headphones-53433f3e15014d831220240e825d0985",
+      "sem-Headphones-63179fbdf2db65fff325ea98afcb29f9",
+      "sem-Headphones-6475d0da1bfe0006c78df40cf2e9097a",
+      "sem-Headphones-64c7ed011cb25eb5f9df692fb910a2fa",
+      "sem-Headphones-6bf1559769018cbb354b166143712fb3",
+      "sem-Headphones-8f000f5a05ebffc5275a90d0cd7aaf64",
+      "sem-Headphones-937cdf200b33bdfd1aec2282dd8bc87a",
+      "sem-Headphones-98eb96633935d994c38ed9bce4ed5d0f"
+    ],
+    "sem-personstanding": [
+      "sem-PersonStanding-123c5debc3bed09f1fdc97905708b8ea",
+      "sem-PersonStanding-14e3023f03787b204a736b2733b8d89e",
+      "sem-PersonStanding-158b64ae73f514045071967803b3d7cf",
+      "sem-PersonStanding-1a0710af081df737c50a037462bade42",
+      "sem-PersonStanding-4a6b7b8de43bf3925c8e7963449f8577",
+      "sem-PersonStanding-4b611ee8e34d07bbb967dfac36a4949b",
+      "sem-PersonStanding-6cfe8fd7ccf9134260cd62660d6a2c7d",
+      "sem-PersonStanding-7a82cf87328b77b52ed153b7904cd067",
+      "sem-PersonStanding-8123f469a08a88e7761dc3477e65a72",
+      "sem-PersonStanding-84adb1e10894013b66e189d791440661"
+    ],
+    "core-knife": [
+      "core-knife-2676cb39be54c6e1bafba8433f5e7ea2",
+      "core-knife-35233c0d786b5956d25d105fdf500c48",
+      "core-knife-3fb80a70e65eff5dd65ee87f16099336",
+      "core-knife-42d9f9c31522d61e8cf144cdbb59254f",
+      "core-knife-444e269649312fa20005c20ac894a3b",
+      "core-knife-57a636a6a66cd955f16c469ffeb982e",
+      "core-knife-7725d5d2067f8fc0dd9394cb5004b836",
+      "core-knife-80f0436251c2108fb6bde4b7e6c6613",
+      "core-knife-850cc847a23896206cde72e597358f67",
+      "core-knife-925bb684816592ce35f686496653f774"
+    ],
+    "sem-filecabinet": [
+      "sem-FileCabinet-1880ed173d662f92c78621ab7e0ef193",
+      "sem-FileCabinet-1f13b46cbc4741b3c2e50348f23d3d",
+      "sem-FileCabinet-2a9fe1253f9433d1a2651abaf391628e",
+      "sem-FileCabinet-2f449bf1b7eade5772594f16694be05",
+      "sem-FileCabinet-34e0bcd04523ae59d477567e8c8a6c59",
+      "sem-FileCabinet-3711f7ae4f528f7963f393abca61510",
+      "sem-FileCabinet-4eb71352a56f7771b64d8f926cb286b4",
+      "sem-FileCabinet-6633b658534938ded02b906026bee536",
+      "sem-FileCabinet-75fe06475f7b7241920de219c00d1c3b",
+      "sem-FileCabinet-839996ad49bfe12aaee45fb27ad3a6fe"
+    ],
+    "sem-battery": [
+      "sem-Battery-1d8fb5872696c64b62fb74d013fec4f1",
+      "sem-Battery-351927882f2dcd2b3a7b57717d183d7e",
+      "sem-Battery-3f16a24e0f77a392f7aa33a9774f16af",
+      "sem-Battery-55bd81649a4685ebca46627d6e5395f5",
+      "sem-Battery-62733b55e76a3b718c9d9ab13336021b",
+      "sem-Battery-630dd3e061ddbb38592b368dd25aa8a7",
+      "sem-Battery-7ecc6a361de0128ec8de11d571206924",
+      "sem-Battery-830285a269a59ea498fc5f87a7f37aac",
+      "sem-Battery-97b155f96786759b958a354b52bd2c29",
+      "sem-Battery-9ef02f2ccd82f254a780807144cc58d9"
+    ],
+    "sem-pizza": [
+      "sem-Pizza-2780abdb71c9db68f2c30c174d7b3e07",
+      "sem-Pizza-29fe6bf8e9c364a545004a22a9d35958",
+      "sem-Pizza-2b59988661c55c682e27d4b6979a4b81",
+      "sem-Pizza-2d89a3594a33a4a8d81345019d0d7fb2",
+      "sem-Pizza-2ec5cf929da01dbe829f996f73431f83",
+      "sem-Pizza-5f980765137a083b2705e23c3b836e97",
+      "sem-Pizza-6690bde1159376df33f2ccb4064f11c5",
+      "sem-Pizza-6f95c4a222fe84b69de3846f6829ce95",
+      "sem-Pizza-99dadb83b9bcf2498af30108ea9ccb6c",
+      "sem-Pizza-b3a8ebcf6e9ca5852721058c5c629b05"
+    ],
+    "sem-bear": [
+      "sem-Bear-1629215db795111ba649bd1425725662",
+      "sem-Bear-1a0312faac503f7dc2c1a442b53fa053",
+      "sem-Bear-1d8d5e96803c04e3f21c57f8caa5d803",
+      "sem-Bear-2f55f20282971f7125c70fb1df3f879b",
+      "sem-Bear-345b945db322120d4cccbece4754c7cf",
+      "sem-Bear-3695cb6bc925dfa1f6a5b0146bf3030",
+      "sem-Bear-51edeb8280ab94c8a597ad25be21334",
+      "sem-Bear-52f9a230c400bddd55330ea4156a425f",
+      "sem-Bear-5c9d0645958d19ec881d4c49e3031458",
+      "sem-Bear-66dfcafd1ca29817de1afe4c8aa3dcce"
+    ],
+    "sem-car": [
+      "sem-Car-27e267f0570f121869a949ac99a843c4",
+      "sem-Car-2f28e2bd754977da8cfac9da0ff28f62",
+      "sem-Car-58379002fbdaf20e61a47cff24512a0",
+      "sem-Car-669043a8ce40d9d78781f76a6db4ab62",
+      "sem-Car-71ecab71f04e7cd235c52f8f88910645",
+      "sem-Car-8d25182a83eadf3b65656a35467c62d7",
+      "sem-Car-aeeb2fb31215f3249acee38782dd9680",
+      "sem-Car-b7645cf6a5951d83ea20189afcde525",
+      "sem-Car-bf6e89e4fef8c547ff23af07d9064736",
+      "sem-Car-d4586d32eec8134cba6d6cddf62a644b"
+    ],
+    "sem-gun": [
+      "sem-Gun-22f63b4d311339bc357baa13baa16351",
+      "sem-Gun-370251fb9ab3240a2a23d93958262ccc",
+      "sem-Gun-4030809eb34e18c6ffeb4ecfde76572d",
+      "sem-Gun-414c390128a57fb1de0e2ea00b1b12dd",
+      "sem-Gun-4745991e7c0c7966a93f1ea6ebdeec6f",
+      "sem-Gun-4beaa2ddef83fdbb36d68c98a2069458",
+      "sem-Gun-5b99d3c4f8c1af8124adc0b4355a9827",
+      "sem-Gun-5dfed385de1d8d56eae5cab1248d1ec6",
+      "sem-Gun-83e9b444f0c80f1b984073992e3ee8e4",
+      "sem-Gun-8834a85c572d88802a23d93958262ccc"
+    ],
+    "sem-truck": [
+      "sem-Truck-1771bb5839afabd712b362dc2411f439",
+      "sem-Truck-31118f4245343b70c84b95bddf75b22d",
+      "sem-Truck-353262788fa31d485e8d9410f9a74fa5",
+      "sem-Truck-40597e0ca3a8eca9a1cba95c26616410",
+      "sem-Truck-47f92f099bea6f2b2c75f7ae6d27015e",
+      "sem-Truck-5502f76ce18c9059578b14cd14f51f45",
+      "sem-Truck-623f58e97b32cd9bce27281f3b76d1f5",
+      "sem-Truck-6a87e2fda2b22030bc2f4fd97ddfb2e6",
+      "sem-Truck-6c8707d2fd87946937e5d0c5b4892f98",
+      "sem-Truck-929b988c79fcc34a8b9c5bfdb1fdd04e"
+    ],
+    "sem-milkcarton": [
+      "sem-MilkCarton-114f65a1635af7f862237730c52678c5",
+      "sem-MilkCarton-1c30b1102303f27ef690049a092c5efc",
+      "sem-MilkCarton-2546e080ae36044d25924baa64fe1af2",
+      "sem-MilkCarton-313026b3dd934a8c66ab797924e689f7",
+      "sem-MilkCarton-357348cf087fb03898feb9a919eb17de",
+      "sem-MilkCarton-3c426552b9df786b3f7f3ed2c3c690fe",
+      "sem-MilkCarton-49bdc6bed3f233eb3789e8d58849675c",
+      "sem-MilkCarton-64018b545e9088303dd0d6160c4dfd18",
+      "sem-MilkCarton-673d78d408bf142b9642f282fb76cb9",
+      "sem-MilkCarton-6ea87d3f4498448b3571657dafc7119"
+    ],
+    "sem-pillbottle": [
+      "sem-PillBottle-11a0f60b9baaaf59968608843530f3d7",
+      "sem-PillBottle-484648c451f60f6aff7cb57cb6633326",
+      "sem-PillBottle-6230f6c8fb4987db4489e8d156e61135",
+      "sem-PillBottle-6aba175c988c8bec9fac57ed2e044778",
+      "sem-PillBottle-6bfcacdff00d57c633774da3deff863",
+      "sem-PillBottle-776502db6e2e680e5e4f0d37557f3953",
+      "sem-PillBottle-81bbf3134d1ca27a58449bd132e3a3fe",
+      "sem-PillBottle-8e6277003de9770a7c35d3c5d3b1fcf7",
+      "sem-PillBottle-bb234652525a68498d969821a85884b2",
+      "sem-PillBottle-c02a6e68b14b86f2b4f9bce692e6278d"
+    ],
+    "sem-eraser": [
+      "sem-Eraser-15f3b5aaac0a62ddd81f0237e26901c3",
+      "sem-Eraser-1abb4ccbe039353a546ea36237e6eeeb",
+      "sem-Eraser-1becba69a6c26be02c0f5b5b20a5a506",
+      "sem-Eraser-203ebd20b1546f318de5f815e8387cfc",
+      "sem-Eraser-5624a19e813963ccc50bcbf8f9ed39a4",
+      "sem-Eraser-710d1956e3cbcd8e9f691c76e6f0f71d",
+      "sem-Eraser-8fd8bde573f8478f2c267af44846be1a",
+      "sem-Eraser-a2c4b079ee4b2750bbda4bd2b976d8f7",
+      "sem-Eraser-a829645a9e2957bb2fb534e18cb8cca",
+      "sem-Eraser-c840d9dff65a24253cbb9b2355ce3eb8"
+    ],
+    "sem-flashlight": [
+      "sem-Flashlight-20c138d9e8a6bf24d84b8ba651dfb8ac",
+      "sem-Flashlight-5c7bf45b0f847489181be2d6e974dccd",
+      "sem-Flashlight-614c2672926d86d96b84415a3f1393b",
+      "sem-Flashlight-6182be9b916ade25dd25a522583661aa",
+      "sem-Flashlight-70cfc22ffe0e9835fc3223d52c1f21a9",
+      "sem-Flashlight-7981d1894a5b3c371b92a1339af2f7ce",
+      "sem-Flashlight-915540c9c81ddc63a5901d93c937a07e",
+      "sem-Flashlight-9ae9f213879cd73ebbe43d356df0e955",
+      "sem-Flashlight-9b8eef439813d9945322b45f6e8d738b",
+      "sem-Flashlight-b8a2d0816b4e4dd9be0355c8334334a8"
+    ],
+    "sem-horse": [
+      "sem-Horse-18277a2b26cce4945932aa8e4205e707",
+      "sem-Horse-275ae350bed8f38470a43c2d978e502e",
+      "sem-Horse-2a05d3998ba1582ce80df3c23687288a",
+      "sem-Horse-41fa184c56e07387139f158558905250",
+      "sem-Horse-4e301737d057917e25c70fb1df3f879b",
+      "sem-Horse-7987a84c94c628ebc6a4becbc6f010a5",
+      "sem-Horse-85f535b5ff34d58e452f233142155aa6",
+      "sem-Horse-b00d28860f3611bde80df3c23687288a",
+      "sem-Horse-b8b6d7374044b9f651917a251ae2982",
+      "sem-Horse-bd880918b6c669cf5d4e52dd52abcb3d"
+    ],
+    "sem-planet": [
+      "sem-Planet-2435588dc03652d7b6253bd44e1abf33",
+      "sem-Planet-28d7d4d42ce2b4c46dc49355f7db19ae",
+      "sem-Planet-3c61c97d97f1848972fdb400fad0978d",
+      "sem-Planet-3e97d91fda31a1c56ab57877a8c22e14",
+      "sem-Planet-474bb9237d276f5d6a12484fa9d9be10",
+      "sem-Planet-5685e23e5e3d78b2936ffc5dabd7b5ce",
+      "sem-Planet-65929d262a58d9e8fdaa51cdb5785d22",
+      "sem-Planet-72bb6e0148b63b4eecdb9c9d1f5570fd",
+      "sem-Planet-84457e1cd572678623f8c03ebe588da7",
+      "sem-Planet-9d2b057fcac1b7f29298f4102a91aef2"
+    ],
+    "sem-fruit": [
+      "sem-Fruit-147cc06e62a3020e3401ec7170d72c6e",
+      "sem-Fruit-1d9b04c979dfbddca84874d9f682ce6c",
+      "sem-Fruit-3a92a256ad1e060ec048697b91f69d2",
+      "sem-Fruit-4719ac40462cb01850e961cdc6fb5c30",
+      "sem-Fruit-473758ca6cb0506ee7697d561711bd2b",
+      "sem-Fruit-5647fb465e36a65f7698a203d9aba6a",
+      "sem-Fruit-5b102f0f4ceccf3aec8b4278552324cf",
+      "sem-Fruit-7d78e217e0ba160fe2b248b8bb97d290",
+      "sem-Fruit-a62129fa3fe48f0197d8a3751675d89f",
+      "sem-Fruit-b095a1c41447e9da887d2d6e4a6617b3"
+    ],
+    "sem-computermouse": [
+      "sem-ComputerMouse-2a9343e04fa85d132109d639e99c4886",
+      "sem-ComputerMouse-41a047710c6f0fa1cad45966cda6cfb6",
+      "sem-ComputerMouse-4ca610046b322197fd93c2ac42357c74",
+      "sem-ComputerMouse-5622a18c1ca2a53a3728518db8bc5c6d",
+      "sem-ComputerMouse-6ff315614cde9b42e58e58ea74bf6c0a",
+      "sem-ComputerMouse-787bf704109ef23b89c1825c188af072",
+      "sem-ComputerMouse-8ffc9e567e5af31a563b10b1d8090f9f",
+      "sem-ComputerMouse-90490d506c40f6b344ebbc705ad8c07",
+      "sem-ComputerMouse-be0e483839b977f1ce8bf8bfdf6340e2",
+      "sem-ComputerMouse-c3814bd41e0273f621001e6372ea21bf"
+    ],
+    "sem-fish": [
+      "sem-Fish-2f6c35724496931e4b794094c38db310",
+      "sem-Fish-467293688a8ce5b31f6a5b0146bf3030",
+      "sem-Fish-4829cc6d03ae190f9c5ef1b2c5cedd88",
+      "sem-Fish-589d2eb42f3f66d83a042ac5fff3239b",
+      "sem-Fish-5e6656b0f124e0f38af30108ea9ccb6c",
+      "sem-Fish-6f1eb86e7e5c5dfdeeb8629a38fdd4b4",
+      "sem-Fish-82d688dc2943b9fffc69f56958b7ca9d",
+      "sem-Fish-8456c4a8189a91fb27eb00c151c6f711",
+      "sem-Fish-8e08d0309eeaea3391837c6e444d6d63",
+      "sem-Fish-aacfe11dc944cee2fb6607aaed47575"
+    ],
+    "sem-tank": [
+      "sem-Tank-187b8cfebe4e9257ccec770873355bd5",
+      "sem-Tank-46b4d1c0ee560d6f68090cded41dd5cd",
+      "sem-Tank-52eb26e5a71f2c8fc36c7821ad0d5a86",
+      "sem-Tank-681ab828f572596716b34c3751bc447d",
+      "sem-Tank-79abfbd42cb5a78f0985368fed75674",
+      "sem-Tank-9037fb8643165a0f543fc9b228fa4afd",
+      "sem-Tank-971582976064edab2c4683dd00deec1",
+      "sem-Tank-9fa6e6c5e5ea5821e86077f6afe582d2",
+      "sem-Tank-ca1190ff827af8c4dbe62544818af5a6",
+      "sem-Tank-cca0b9a74f1e341386459c315bdea98e"
+    ],
+    "sem-thumbtack": [
+      "sem-Thumbtack-17aa537d3f70e0998c5d696f6e844329",
+      "sem-Thumbtack-234178eff23a44a9f93949907e492e5e",
+      "sem-Thumbtack-42ece945238a9f7a8877c667ba5c2021",
+      "sem-Thumbtack-58823e7be75befa9b2b6352649b85133",
+      "sem-Thumbtack-673393cb60908c9da909cd1ba5751669",
+      "sem-Thumbtack-6e8faa670023eca66b3e7713f8f94dd8",
+      "sem-Thumbtack-720e0967d45b10692233c3c1e9cf18e1",
+      "sem-Thumbtack-7796072d01d00f173d1894dacd1107d7",
+      "sem-Thumbtack-85b5858701c7103ceb1b1cfd9c64ee4",
+      "sem-Thumbtack-87ced92ffec180dece2fdea99c5936e8"
+    ],
+    "sem-coin": [
+      "sem-Coin-3114a48018c1b0ba316e398e79bfa21a",
+      "sem-Coin-3268b978e9e5efebd3fb018caad1b802",
+      "sem-Coin-3d218ab9b3ecba8c4768b491c2c6e170",
+      "sem-Coin-49b886b4423ca29c18af33eada386f49",
+      "sem-Coin-88b7181e1b7ff59251ddf7810ac75c3",
+      "sem-Coin-b748261bf05afa1e4dec1b3e5b450774",
+      "sem-Coin-c2817372ece2a8c4b746bebe89abd6b4",
+      "sem-Coin-cb826e0205ac0134316e398e79bfa21a",
+      "sem-Coin-d85d70ee773585b4158f0afc845a367",
+      "sem-Coin-e777985e27af0ec5b581cc9c4410f841"
+    ],
+    "sem-plate": [
+      "sem-Plate-1389e932a2c776d83c143af07c12991a",
+      "sem-Plate-17079f40cfdc719a3f7d5255ff865380",
+      "sem-Plate-17e958fa60740e4c3c143af07c12991a",
+      "sem-Plate-3b8cd62e5842a4c98870030ed2672a1d",
+      "sem-Plate-49675b82efc7dd0536c38c6865b8d471",
+      "sem-Plate-6372c4d2e046d0fd7d3aa3bae1f7b494",
+      "sem-Plate-6907973366e2d8ca7f181d2694cd239b",
+      "sem-Plate-9969f6178dcd67101c75d484f9069623",
+      "sem-Plate-cc87e29afe238126e20e92c5b8147e4a",
+      "sem-Plate-f151b5b32400054bebe0518a81e2c5c8"
+    ],
+    "sem-rubikscube": [
+      "sem-RubiksCube-1e3d89eb3b5427053bdd31f1cd9eec98",
+      "sem-RubiksCube-2b78edd5bc31b19ae0681a1280473149",
+      "sem-RubiksCube-4e7bd9db2fcdc6e01a092e6cb6aaf525",
+      "sem-RubiksCube-4e9447dfd2b56527fc7a8e315c9ddc8",
+      "sem-RubiksCube-519c4e78191acdcae2a5d596858e729c",
+      "sem-RubiksCube-549a209480960894fd1b46bc39a18482",
+      "sem-RubiksCube-cdda3ea70d829d5baa9ba8e71ae84fd3",
+      "sem-RubiksCube-d060362a42a3ef0af0a72b757e578a97",
+      "sem-RubiksCube-d7d3dc14748ec6d347cd142fcccd1cc2",
+      "sem-RubiksCube-dba37de1080c048f4f32009f59473bea"
+    ],
+    "sem-disccase": [
+      "sem-DiscCase-2e36b4ec329c0cfe27152572287f9903",
+      "sem-DiscCase-30bbf4c0046123dad8d2e2560dfff359",
+      "sem-DiscCase-3b17040c0ed9d9fc8b763cbe52396380",
+      "sem-DiscCase-3ce52bd08c33e1eadffde7f53a4e1a2",
+      "sem-DiscCase-527f99b597b9eef9b89c32e5ba005b86",
+      "sem-DiscCase-5aeb80c9c9ed4c955fae600f2d0e29",
+      "sem-DiscCase-6268862d43393bdfab0b172d4dea80cd",
+      "sem-DiscCase-7f3791a9931ed296d9b40382485f92",
+      "sem-DiscCase-8a2cfe964083ef3fbb01628f533af3ce",
+      "sem-DiscCase-d0d103de6609d3ff94d0c8d8af3cd8ea"
+    ],
+    "sem-hammer": [
+      "sem-Hammer-31340e691294a750d30ee0b5a9888c0b",
+      "sem-Hammer-369593e48bdb2208419a349e9c699f76",
+      "sem-Hammer-405f308492a6f40d2c3380317c2cc450",
+      "sem-Hammer-4502bbd24057ac99c2ca1dbfbac7f449",
+      "sem-Hammer-59baa2f1fbb371beafde329224c7ac14",
+      "sem-Hammer-5d4da30b8c0eaae46d7014c7d6ce68fc",
+      "sem-Hammer-6683cadf1d45d69a3a3cbcf1ae739c36",
+      "sem-Hammer-6a78ea13e605452c8ee45bd8e008284e",
+      "sem-Hammer-94dbb6874c576ee428bcb63ced82086c",
+      "sem-Hammer-f39a52112040a4c3b90880542dbc824b"
+    ],
+    "sem-ipad": [
+      "sem-Ipad-18049cb71646955253d7642eccaa932a",
+      "sem-Ipad-35f584cf8fd22794e4b68d3b17c43658",
+      "sem-Ipad-474af011baf759749393793f9cf3dbea",
+      "sem-Ipad-5a476554ce6f1b8bbd6868ef6592b424",
+      "sem-Ipad-805a9bf3d265c408d9869786ff7f6a46",
+      "sem-Ipad-834a37ff2966a7aab059c0a0cc66b765",
+      "sem-Ipad-9c6434fe8f328812cdfafe3e224c6d1",
+      "sem-Ipad-b4d5e6283a72759f68e67c91633baa10",
+      "sem-Ipad-c195fc63cf5961c1561dce3fe08634b7",
+      "sem-Ipad-d6a512373ed0cab27298d33994ff64ac"
+    ],
+    "sem-lock": [
+      "sem-Lock-1b66cd553dc2ebf0cf5a37a70014c623",
+      "sem-Lock-2036b7caa21802ae2a40bb58e14b2f89",
+      "sem-Lock-5b4e505f85879e4baf0b75abe6dfe88a",
+      "sem-Lock-648154d1f8113a502a40bb58e14b2f89",
+      "sem-Lock-6d692e728f8f2a39cec31cf0a48f0eaf",
+      "sem-Lock-705fb2b5cb4d5c012a40bb58e14b2f89",
+      "sem-Lock-77491c6e16cbe9a8ea9b15e3702bc79",
+      "sem-Lock-856b24cbdfb69fafcb0c0d433974e32b",
+      "sem-Lock-b6b8011a945519cc20b5d66d1b626d9c",
+      "sem-Lock-db38660f389cf70ecb0c0d433974e32b"
+    ],
+    "sem-pencil": [
+      "sem-Pencil-370867e6cf6f4ef8b5f19880cadbe491",
+      "sem-Pencil-4a06b2376ec1d05b3fd75834ebd059c4",
+      "sem-Pencil-5db4780fb3202c845cf9a6bcc38ca7cc",
+      "sem-Pencil-6f14cba33c58664eccaa71a506b07337",
+      "sem-Pencil-839923a17af633dfb29a5ca18b250f3b",
+      "sem-Pencil-8bf01717c0d166fd271f8bae2df0a074",
+      "sem-Pencil-8c84c47315c6f4422e46c5f5500a7c31",
+      "sem-Pencil-8e41e635833699d72eb0505088d40b01",
+      "sem-Pencil-8fe50e032e11a11ec55ebd33a2e21af7",
+      "sem-Pencil-a7787ba523465ea1ef2e227a41551d79"
+    ],
+    "sem-radio": [
+      "sem-Radio-215ce10da9e958ae4c40f34de8f3bdb8",
+      "sem-Radio-21983e6ee8a6992c9d151674c6eace6c",
+      "sem-Radio-278964940bbd742bf260956be71b3917",
+      "sem-Radio-4bc977c07357c3be452f233142155aa6",
+      "sem-Radio-52fbb082b3d28d369715146e52a0621c",
+      "sem-Radio-7d1f7561729128f41f8d5edb17ddb332",
+      "sem-Radio-ab673912c47afe0afb8c9814b98c66d7",
+      "sem-Radio-bcd74bede1defe392b67f63784d6db5b",
+      "sem-Radio-cd2d11cd92ee82589ebe905ef4009f84",
+      "sem-Radio-e713415e4a6b3307ddc7cb5aa929cbf"
+    ],
+    "sem-dog": [
+      "sem-Dog-2526b1f358f773034203f59b4fda924b",
+      "sem-Dog-35f73ca2716aefcfbeccafa1b3b5f850",
+      "sem-Dog-42eca48d3d77f69fd1b60ecd8be23ba6",
+      "sem-Dog-666e9c3ff214f7a661c1d97b345c8391",
+      "sem-Dog-a39484a9d57d1b149fdc03fc6d14c305",
+      "sem-Dog-b03a3694d83c03c3edec1057e3d29143",
+      "sem-Dog-d6ee5fee4374b404ea7973eb2e95e6f1",
+      "sem-Dog-e5cf3055d4dbe35c6cee5c93a7be9401",
+      "sem-Dog-f2bcfa3ef5f2494ca76cd3c14a882cc8"
+    ],
+    "sem-lightbulb": [
+      "sem-LightBulb-3e6a9ddc9159137e8191e9edf6f057a7",
+      "sem-LightBulb-5df07d30abe9dcd3fa91d2d1ed04294c",
+      "sem-LightBulb-73d4a23613b495536a0e6dae50b30045",
+      "sem-LightBulb-8338a18d589c26d21c648623457982d0",
+      "sem-LightBulb-9bc4b599b49a85f4cb1aec8410bf4988",
+      "sem-LightBulb-b47923bd2dc4db91bcdcba55d507f72b",
+      "sem-LightBulb-e19e45f9d13f05a4bfae4699de9cb91a",
+      "sem-LightBulb-f16f59cbfaa7de05ff2eead8e091e281",
+      "sem-LightBulb-f84d7f1f93824635445e8a9f7056c268"
+    ],
+    "sem-tapedispenser": [
+      "sem-TapeDispenser-4674032e53b9fd37c1935c9110af1bff",
+      "sem-TapeDispenser-495b0f006c6133ef4f782ac57aea97b",
+      "sem-TapeDispenser-52ea6fedbd33a6ae6a6ce77a145d1d18",
+      "sem-TapeDispenser-66b281a91f4da81d749d52b3e269018",
+      "sem-TapeDispenser-844516b6fe304dafe36f6f37ca7926",
+      "sem-TapeDispenser-b5f9032272607f5e635f2989c7524167",
+      "sem-TapeDispenser-c8fa10f7ae935b042825656dc457df78",
+      "sem-TapeDispenser-cd4b3d3c0882d34c55fa258228485acf",
+      "sem-TapeDispenser-e888f8a58bcc4d0d5ae27c0a612d86c1"
+    ],
+    "sem-xbox360": [
+      "sem-Xbox360-14e5dba73b283dc7fe0939859a0b15ea",
+      "sem-Xbox360-33c76a59e0f2a38cbf4723a8638af381",
+      "sem-Xbox360-435f39e98d2260f0d6e21b8525c3f8bb",
+      "sem-Xbox360-51dffafed887361d5c1d98e8ba18818b",
+      "sem-Xbox360-605f66221c1da5c53b1ca30c6f5a0300",
+      "sem-Xbox360-65fa6b739bf4ad8aa85cfef42aa9df43",
+      "sem-Xbox360-72e4d858c9356150a8db05c665c242d0",
+      "sem-Xbox360-b3f2ab41ab5458364df9841039a93756",
+      "sem-Xbox360-d0dff348985d4f8e65ca1b579a4b8d2"
+    ],
+    "sem-bird": [
+      "sem-Bird-41c002793fb78ecd73b3b0e3e8724599",
+      "sem-Bird-6229c3883a77a702a0cd627c4ce0de5e",
+      "sem-Bird-6d5fce8f0e0f97c0b123e15f13846450",
+      "sem-Bird-6f15389d26f166488976b8df93909268",
+      "sem-Bird-80d3f59a24d8ca5bd2642d1110fc45b5",
+      "sem-Bird-c40c0001176913ad966682ff0be3efee",
+      "sem-Bird-dbeed75ee99096cf62f6f4c0c94a99e1",
+      "sem-Bird-fd1da95e820f2332f8dcb632aa65da28"
+    ],
+    "sem-snowman": [
+      "sem-Snowman-2595386004cec68b80a3636218306f06",
+      "sem-Snowman-56e9167d8d9c2b8416cec6679796546",
+      "sem-Snowman-7f61e44bc06805a6902fd4061dc1e02d",
+      "sem-Snowman-a9c5a1150d8e2bfe79f0be73913de469",
+      "sem-Snowman-bf2384e841ca61805b2ecd212557fda0",
+      "sem-Snowman-dee9e56b9946037a226eabe1cca3e850",
+      "sem-Snowman-def36b8e4538fb74d449cd634c927922",
+      "sem-Snowman-e57005090a392849320d4939a0975e7d"
+    ],
+    "sem-tapemeasure": [
+      "sem-TapeMeasure-2a56903c620c0ea8214eb5a22e115fe",
+      "sem-TapeMeasure-68c411e8b84a6f16ca6895dabdbc0ada",
+      "sem-TapeMeasure-8e032ae0d6bf11795b8aa067abf14878",
+      "sem-TapeMeasure-8f0a948bdcf8a65d43a73aba20837492",
+      "sem-TapeMeasure-948850694831c2644fdfafc90a1f296",
+      "sem-TapeMeasure-ab9253297bfa8db3724d867867ccd9fb",
+      "sem-TapeMeasure-d7ae45c05243250fb85d7b26e23c80bf",
+      "sem-TapeMeasure-e8951611e2c25ac1314b44839465ec00"
+    ],
+    "sem-airplane": [
+      "sem-Airplane-68ff153952368948b4eba5f9f157d8c8",
+      "sem-Airplane-704645aab47a7523eeffd0b15e05669b",
+      "sem-Airplane-866180a3962eb78526acd17789ec9c7b",
+      "sem-Airplane-8e47730a471abb7f43afdb9c81ff2967",
+      "sem-Airplane-98a84003006d3c7142a4fe95eae396be",
+      "sem-Airplane-9a0f4dd21a4ca19bf1cb19f636b1c2bd",
+      "sem-Airplane-d0198fd427a58492dd8dc6d5a969eed"
+    ],
+    "sem-beanbag": [
+      "sem-BeanBag-231fc7a5fee77fb49d033c6b39a97cb6",
+      "sem-BeanBag-4c1d6b12b48a80b0ebd10747ca93b13b",
+      "sem-BeanBag-4fa3a2c2b7ff8766a1c637e821f12a67",
+      "sem-BeanBag-5aeefb539699524044b2fa2cac0778f5",
+      "sem-BeanBag-7263fe53bb4601efa37f3fc191551700",
+      "sem-BeanBag-b5a0c927213ba01dc39a00da16746b95",
+      "sem-BeanBag-de862f78d1412e5268d4f5a3519f61be"
+    ],
+    "sem-motorcycle": [
+      "sem-Motorcycle-68af758e75c830d22ba9876b378f34a6",
+      "sem-Motorcycle-6d4ee0be5746095d7c088bd2a4124c69",
+      "sem-Motorcycle-748e994cf5beeb7ec9e6d67e63729156",
+      "sem-Motorcycle-97bb8c467f0efadaf2b5d20b1742ee75",
+      "sem-Motorcycle-9dfb09bbadf812938640da3b661bbd47",
+      "sem-Motorcycle-9f5286f2bd2abcaab4e8c1a281d48fc8",
+      "sem-Motorcycle-b1bb49d472fa7a39e0dbf31b32c641d1"
+    ],
+    "sem-showerhead": [
+      "sem-Showerhead-1522e8a4da7c05bd76d20e73c57c9a03",
+      "sem-Showerhead-24e539b4aafc1ac476d20e73c57c9a03",
+      "sem-Showerhead-6b940f85e82457d28a1b73194a8a176f",
+      "sem-Showerhead-a07befe4a4173cc33321831d2245cf06",
+      "sem-Showerhead-ab2ff40742ca8e589a4bfcf0c77e631c",
+      "sem-Showerhead-ac2cca058aadcea43321831d2245cf06",
+      "sem-Showerhead-c04fd0df2310b7653321831d2245cf06"
+    ],
+    "ddg-ycb_065": [
+      "ddg-ycb_065-a_cups",
+      "ddg-ycb_065-b_cups",
+      "ddg-ycb_065-c_cups",
+      "ddg-ycb_065-e_cups",
+      "ddg-ycb_065-f_cups",
+      "ddg-ycb_065-h_cups"
+    ],
+    "ddg-ycb_073": [
+      "ddg-ycb_073-a_lego_duplo",
+      "ddg-ycb_073-b_lego_duplo",
+      "ddg-ycb_073-c_lego_duplo",
+      "ddg-ycb_073-d_lego_duplo",
+      "ddg-ycb_073-f_lego_duplo",
+      "ddg-ycb_073-g_lego_duplo"
+    ],
+    "sem-detergent": [
+      "sem-Detergent-266dd42d5c571ee65af983a27c524ad0",
+      "sem-Detergent-2d9be843d39a545f5af983a27c524ad0",
+      "sem-Detergent-547fa0085800c5c3846564a8a219239b",
+      "sem-Detergent-91235f7d65aec958ca972daa503b3095",
+      "sem-Detergent-c02d623423a67ed9bda72093f9b5aa73",
+      "sem-Detergent-eded10bf44a2571a911cff0cb398f845"
+    ],
+    "sem-mediadiscs": [
+      "sem-MediaDiscs-51a2c9c96543daa5d4045ce83dea1af",
+      "sem-MediaDiscs-949b5b3e53e1cf6340b559ef47048b86",
+      "sem-MediaDiscs-bf93619ce0afeb987351883da7cc5907",
+      "sem-MediaDiscs-c03989366097952a284d7307f93a6e6",
+      "sem-MediaDiscs-ca05e4cfb246b6fe522fcc08b7c3238",
+      "sem-MediaDiscs-ee0653d46effbe279041477a84c33d16"
+    ],
+    "sem-ship": [
+      "sem-Ship-3f31208bf7adf03610aa1fb812b74966",
+      "sem-Ship-426dad839f0b0ce8cad9e942409f4e39",
+      "sem-Ship-59a52738f436b3c39b1ee006baec41ea",
+      "sem-Ship-876a4bea4fc35db067fd6c1ab7f8324",
+      "sem-Ship-87e1eda2a99c713d4fbe64e9d0fe42b6",
+      "sem-Ship-aac3a05346084a9a500068134ac23942"
+    ],
+    "sem-teapot": [
+      "sem-Teapot-139af10e719186bddaa266217a65f9d7",
+      "sem-Teapot-3d2cafbf9a6a2da44212ff51b27f0221",
+      "sem-Teapot-5a471458da447600fea9cf313bd7758b",
+      "sem-Teapot-93c6553dc3f2ad11012cc02986a86c3",
+      "sem-Teapot-c7a70db33a8c900dab5b523beb03efcd",
+      "sem-Teapot-ef16485d8a6750e84212ff51b27f0221"
+    ],
+    "ddg-ycb_072": [
+      "ddg-ycb_072-a_toy_airplane",
+      "ddg-ycb_072-b_toy_airplane",
+      "ddg-ycb_072-c_toy_airplane",
+      "ddg-ycb_072-d_toy_airplane",
+      "ddg-ycb_072-e_toy_airplane"
+    ],
+    "sem-cookie": [
+      "sem-Cookie-2ec24ca1dd42c39f6ad0370a38d43358",
+      "sem-Cookie-6a4bcdda0de2810190a3f8bc630957a8",
+      "sem-Cookie-a8e3118bec4c495f737a00f007529fbf",
+      "sem-Cookie-ccfa74e5574678325cde8c99e4b182f9",
+      "sem-Cookie-e1bc84ee7b9ef7f331999dc8823fe0d"
+    ],
+    "sem-hat": [
+      "sem-Hat-5d4d91f11de1556a4e1245a3408a191",
+      "sem-Hat-78ffdd0f1440161ca7591d4119c4254f",
+      "sem-Hat-a8ddbd8c9cdb3088d2eebe596133133e",
+      "sem-Hat-ada0226531f7affd45b86923d8b21783",
+      "sem-Hat-d0919880bdf7eec8fe5dfc44db6ed8eb"
+    ],
+    "sem-notepad": [
+      "sem-Notepad-1ae8ed2f5bf117f067994ca435825ef",
+      "sem-Notepad-491731fae7b58f4cc2e054c56e9a85a",
+      "sem-Notepad-806a00311afae8e9397a5ce25ba881c1",
+      "sem-Notepad-a20afd7d3f1c0f51e652fa812161367",
+      "sem-Notepad-d2c752b71ef5a7fa58fe5738991208f7"
+    ],
+    "sem-pan": [
+      "sem-Pan-436e1ae9112384fbf4cc5d95933e54b",
+      "sem-Pan-c8b06a6cb1a910c38e43a810a63361f0",
+      "sem-Pan-d9560bfc0c051109f54e1b6f41fdd78a",
+      "sem-Pan-e8cd2c495f1a33cdd068168ae86ef29a",
+      "sem-Pan-f6710739e3bcab8250e961cdc6fb5c30"
+    ],
+    "sem-phonebooth": [
+      "sem-Phonebooth-5f600251394fabe6808ca88aece2e3dc",
+      "sem-Phonebooth-6da737a8cd2144f63b5480c483585b14",
+      "sem-Phonebooth-9badf6421f292a1927eb00c151c6f711",
+      "sem-Phonebooth-a5616ee37a8126a3b3389a2ff5594ee1",
+      "sem-Phonebooth-b98ce5dc7c3a5594364b8778b9ddcd13"
+    ],
+    "sem-soapbar": [
+      "sem-SoapBar-351dec75ac0619b1827473663798726a",
+      "sem-SoapBar-5aba32dba149598911f4f6c1a9b8e604",
+      "sem-SoapBar-8da3c818adf836fcf2c4595240954986",
+      "sem-SoapBar-b3718bdc7025004813f5ec8466b8a488",
+      "sem-SoapBar-c96bfdeccb6d92d141b965cb8ba50814"
+    ],
+    "sem-telescope": [
+      "sem-Telescope-4789d91c52c2847a79c0e593f920268b",
+      "sem-Telescope-95658a9218dd8fd2c313565ece0cdda",
+      "sem-Telescope-a230fd500f22980ea4e0807819d752ad",
+      "sem-Telescope-a682f5f91e0821fccc34b900bb2492e",
+      "sem-Telescope-b1acf9192edcc9e8c6762ceda62c6ff0"
+    ],
+    "sem-blender": [
+      "sem-Blender-1a6960ddfdd323ec494dc7b475c330b5",
+      "sem-Blender-482ae495439fca7ef5afb395b99ae069",
+      "sem-Blender-48bddfc383e475583f36fda0f70067c5",
+      "sem-Blender-dd06add5426f69ddc9c603cb0476780f"
+    ],
+    "sem-cap": [
+      "sem-Cap-60104a0945f83b063f30fadefd6911f2",
+      "sem-Cap-90c6bffdc81cedbeb80102c6e0a7618a",
+      "sem-Cap-c2cf2cf35d08662945c5fa74440a4519",
+      "sem-Cap-ed52d2c2a9c1b606cf9bbc203a5cff99"
+    ],
+    "sem-ricecooker": [
+      "sem-RiceCooker-1f00a773e33908a3abb564bb0657e0d6",
+      "sem-RiceCooker-5aa24fc0f25b61abb564bb0657e0d6",
+      "sem-RiceCooker-86175eb31a23a452757a72d9e80d1698",
+      "sem-RiceCooker-b3bbd60c89f54f1231a50841704a69bf"
+    ],
+    "sem-scale": [
+      "sem-Scale-47edf107b3ac00aae43969badba53c7b",
+      "sem-Scale-c8c28c8b9ca64290118ddfdb81cc6068",
+      "sem-Scale-cae39ade25a37c3c67964ba700cd97f5",
+      "sem-Scale-d57586d19f114143f7f3ed2c3c690fe"
+    ],
+    "sem-shampoo": [
+      "sem-Shampoo-2956aa89a775941267510767535a263a",
+      "sem-Shampoo-2ba1891e2b354b219617cbc6647fc553",
+      "sem-Shampoo-f483d21f78a9d355ca6af78bbbd6d20",
+      "sem-Shampoo-f919431276935ea05d8eba92952b9366"
+    ],
+    "sem-skateboard": [
+      "sem-SkateBoard-689fe527c10a9618c27eeaf34d145098",
+      "sem-SkateBoard-6e76a333d9fc9a2972e15b580d9a5b3",
+      "sem-SkateBoard-b140249e4615f0db6d8b6ba513969afe",
+      "sem-SkateBoard-d31aaca67fd8ef1827d17dabad15093"
+    ],
+    "sem-watch": [
+      "sem-Watch-3a5351666689a7b2b788559e93c74a0f",
+      "sem-Watch-9f7be3718a4ce14fa9b896e91fe8701d",
+      "sem-Watch-e743856943ce4fa49a9248bc70f7492",
+      "sem-Watch-f57628258e99f63c5cd95682b31d27c1"
+    ],
+    "sem-ashtray": [
+      "sem-Ashtray-2b210ae3bfa1abe43da807e9c1c58ac0",
+      "sem-Ashtray-cace60b05eee02e1476198bed2ee6497",
+      "sem-Ashtray-d0c87fd06d3b89faace168ea8ead0df6"
+    ],
+    "sem-bus": [
+      "sem-Bus-28d8eafb888cd457e8784f880dac0f61",
+      "sem-Bus-418ecddf4297b8051138452c33de4a3d",
+      "sem-Bus-e299444f1a4c7457fa9ee9b3a7eba069"
+    ],
+    "sem-cat": [
+      "sem-Cat-13af92fb42fdc0d774d5a6a8a8e5a2e",
+      "sem-Cat-2163e8058aaa96a771879a51f4bce289",
+      "sem-Cat-f0b4f696e91f59af18b14db3b83de9ff"
+    ],
+    "sem-cup": [
+      "sem-Cup-d8ea3aa39bcb162798910e50f05b8001",
+      "sem-Cup-dc1c220c8ef89a5d1a57566a9a7e5976",
+      "sem-Cup-e1a88aaf815c847d7d2b35f495afbe58"
+    ],
+    "sem-elephant": [
+      "sem-Elephant-41f793f8e68ec13ad59349122c0b3482",
+      "sem-Elephant-7a3f9539418a3e00208be694d330e44e",
+      "sem-Elephant-ea9abec0575c368c2849c1bb7e14c774"
+    ],
+    "sem-key": [
+      "sem-Key-13ce46c3ba8951bf4fb6842b3610149",
+      "sem-Key-41128930ff1e7a85763ffa228e9509c8",
+      "sem-Key-82e7cf38cd8894fcfb9daed3fcd5f1b9"
+    ],
+    "sem-soapbottle": [
+      "sem-SoapBottle-43762b28fb40088f724d867867ccd9fb",
+      "sem-SoapBottle-657c79b83ab8d3079a85260e38aed309",
+      "sem-SoapBottle-a5912dff7ed43650cf6ede117dc51e3d"
+    ],
+    "sem-statue": [
+      "sem-Statue-114aff55d9933650a83967b36ab91a2e",
+      "sem-Statue-5843ac18799f8970f9fced92afcb9866",
+      "sem-Statue-c2f594f29b86cb8fcad6a699dd685278"
+    ],
+    "sem-wii": [
+      "sem-Wii-246fe9e6391b8ab1d6ceefe6d23b06bb",
+      "sem-Wii-84f45a5c3f9de48ae1c30bc7caf261be",
+      "sem-Wii-effdc659515ff747eb2c6725049f8f"
+    ],
+    "ddg-ycb_063": [
+      "ddg-ycb_063-a_marbles",
+      "ddg-ycb_063-b_marbles"
+    ],
+    "ddg-ycb_070": [
+      "ddg-ycb_070-a_colored_wood_blocks",
+      "ddg-ycb_070-b_colored_wood_blocks"
+    ],
+    "sem-canister": [
+      "sem-Canister-714320da4aafcb4a47be2353d2b2403b",
+      "sem-Canister-abeaed132c7266b73e9c38134dedd15c"
+    ],
+    "sem-cassette": [
+      "sem-Cassette-54878d2b00d673b1819c4700f82fab78",
+      "sem-Cassette-c294fbb74defe9ea58bc52a3cb9ad93d"
+    ],
+    "sem-chocolate": [
+      "sem-Chocolate-27f8f22fea3cc34219cd7d4b344db6b9",
+      "sem-Chocolate-c79da9bcb5c6f6a5a544d74fd0364407"
+    ],
+    "sem-cow": [
+      "sem-Cow-67d466a374e88c3de80df3c23687288a",
+      "sem-Cow-720025ba8f1ca815bec6be80de02c183"
+    ],
+    "sem-knife": [
+      "sem-Knife-444e269649312fa20005c20ac894a3b",
+      "sem-Knife-8d6ea5f31ad77a5581fbe2a60fd5a955"
+    ],
+    "sem-marker": [
+      "sem-Marker-220efd4f31815e176d445d819c3f9214",
+      "sem-Marker-a5ebdd190b3cc8f125f2fde927e4b52e"
+    ],
+    "sem-microscope": [
+      "sem-Microscope-3a6cd06d50e0f37e59ceafb827a4418d",
+      "sem-Microscope-c111643047f34e8c84fc81a3117e11ad"
+    ],
+    "sem-palette": [
+      "sem-Palette-992b09034e11bba395d70476ddcdc14",
+      "sem-Palette-bfe01d3ec17f9ef7db4673379779bfbf"
+    ],
+    "sem-pen": [
+      "sem-Pen-47e0235a83058335782611375da5ea9a",
+      "sem-Pen-aaea1d42fe3de1b0eeed1ac073f42256"
+    ],
+    "sem-picnictableset": [
+      "sem-PicnicTableSet-27a6dc6d930db4bf5da6aef87fc49e72",
+      "sem-PicnicTableSet-66add7facfc1942886b3f898d28dd325"
+    ],
+    "sem-powerstrip": [
+      "sem-PowerStrip-6cb9ba94a63ff60888bf39e10d433fc8",
+      "sem-PowerStrip-c3f1944d562738f7daaccab222ac90bc"
+    ],
+    "sem-rock": [
+      "sem-Rock-386c91ddd48b956f85b5e1f7eb9f2b9c",
+      "sem-Rock-f7b2c1368b2c6f9a8b43e675a8d9c006"
+    ],
+    "sem-tape": [
+      "sem-Tape-81fd4ab44df90d8ad84b8ba651dfb8ac",
+      "sem-Tape-de31538db6b382cc1c0f52f4ec8b820b"
+    ],
+    "sem-thermostat": [
+      "sem-Thermostat-c2b73966ca4024ef38b28f94c165f833",
+      "sem-Thermostat-e5a96400ffb51cc464c33a5741e8e076"
+    ],
+    "sem-toaster": [
+      "sem-Toaster-2fb52b43697b9341b785a4ac4a0dbd73",
+      "sem-Toaster-3ffbb0ab0f8da32f86271197b958e3d5"
+    ],
+    "sem-toasteroven": [
+      "sem-ToasterOven-3c357d1352d2d1811fddae104d1cd00e",
+      "sem-ToasterOven-95b4eee44e668dfb87a77620548f66e9"
+    ],
+    "sem-winebottle": [
+      "sem-WineBottle-1c79735033726294724d5ee7f09ab66b",
+      "sem-WineBottle-f331ad8d0e6654ef8f992b1fe7075c8f"
+    ],
+    "ddg-bigbird_3m_high_tack_spray_adhesive": [
+      "ddg-bigbird_3m_high_tack_spray_adhesive"
+    ],
+    "ddg-bigbird_advil_liqui_gels": [
+      "ddg-bigbird_advil_liqui_gels"
+    ],
+    "ddg-bigbird_band_aid_sheer_strips": [
+      "ddg-bigbird_band_aid_sheer_strips"
+    ],
+    "ddg-bigbird_blue_clover_baby_toy": [
+      "ddg-bigbird_blue_clover_baby_toy"
+    ],
+    "ddg-bigbird_bumblebee_albacore": [
+      "ddg-bigbird_bumblebee_albacore"
+    ],
+    "ddg-bigbird_campbells_chicken_noodle_soup": [
+      "ddg-bigbird_campbells_chicken_noodle_soup"
+    ],
+    "ddg-bigbird_campbells_soup_at_hand_creamy_tomato": [
+      "ddg-bigbird_campbells_soup_at_hand_creamy_tomato"
+    ],
+    "ddg-bigbird_canon_ack_e10_box": [
+      "ddg-bigbird_canon_ack_e10_box"
+    ],
+    "ddg-bigbird_chewy_dipps_chocolate_chip": [
+      "ddg-bigbird_chewy_dipps_chocolate_chip"
+    ],
+    "ddg-bigbird_cholula_chipotle_hot_sauce": [
+      "ddg-bigbird_cholula_chipotle_hot_sauce"
+    ],
+    "ddg-bigbird_clif_crunch_chocolate_chip": [
+      "ddg-bigbird_clif_crunch_chocolate_chip"
+    ],
+    "ddg-bigbird_clif_crunch_peanut_butter": [
+      "ddg-bigbird_clif_crunch_peanut_butter"
+    ],
+    "ddg-bigbird_clif_crunch_white_chocolate_macademia_nut": [
+      "ddg-bigbird_clif_crunch_white_chocolate_macademia_nut"
+    ],
+    "ddg-bigbird_clif_z_bar_chocolate_chip": [
+      "ddg-bigbird_clif_z_bar_chocolate_chip"
+    ],
+    "ddg-bigbird_clif_zbar_chocolate_brownie": [
+      "ddg-bigbird_clif_zbar_chocolate_brownie"
+    ],
+    "ddg-bigbird_coffee_mate_french_vanilla": [
+      "ddg-bigbird_coffee_mate_french_vanilla"
+    ],
+    "ddg-bigbird_colgate_cool_mint": [
+      "ddg-bigbird_colgate_cool_mint"
+    ],
+    "ddg-bigbird_crayola_yellow_green": [
+      "ddg-bigbird_crayola_yellow_green"
+    ],
+    "ddg-bigbird_crest_complete_minty_fresh": [
+      "ddg-bigbird_crest_complete_minty_fresh"
+    ],
+    "ddg-bigbird_crystal_hot_sauce": [
+      "ddg-bigbird_crystal_hot_sauce"
+    ],
+    "ddg-bigbird_cup_noodles_chicken": [
+      "ddg-bigbird_cup_noodles_chicken"
+    ],
+    "ddg-bigbird_cup_noodles_shrimp_picante": [
+      "ddg-bigbird_cup_noodles_shrimp_picante"
+    ],
+    "ddg-bigbird_dove_beauty_cream_bar": [
+      "ddg-bigbird_dove_beauty_cream_bar"
+    ],
+    "ddg-bigbird_dove_go_fresh_burst": [
+      "ddg-bigbird_dove_go_fresh_burst"
+    ],
+    "ddg-bigbird_dove_pink": [
+      "ddg-bigbird_dove_pink"
+    ],
+    "ddg-bigbird_expo_marker_red": [
+      "ddg-bigbird_expo_marker_red"
+    ],
+    "ddg-bigbird_fruit_by_the_foot": [
+      "ddg-bigbird_fruit_by_the_foot"
+    ],
+    "ddg-bigbird_haagen_dazs_cookie_dough": [
+      "ddg-bigbird_haagen_dazs_cookie_dough"
+    ],
+    "ddg-bigbird_hersheys_cocoa": [
+      "ddg-bigbird_hersheys_cocoa"
+    ],
+    "ddg-bigbird_hunts_paste": [
+      "ddg-bigbird_hunts_paste"
+    ],
+    "ddg-bigbird_hunts_sauce": [
+      "ddg-bigbird_hunts_sauce"
+    ],
+    "ddg-bigbird_ikea_table_leg_blue": [
+      "ddg-bigbird_ikea_table_leg_blue"
+    ],
+    "ddg-bigbird_krylon_crystal_clear": [
+      "ddg-bigbird_krylon_crystal_clear"
+    ],
+    "ddg-bigbird_krylon_matte_finish": [
+      "ddg-bigbird_krylon_matte_finish"
+    ],
+    "ddg-bigbird_krylon_short_cuts": [
+      "ddg-bigbird_krylon_short_cuts"
+    ],
+    "ddg-bigbird_mom_to_mom_butternut_squash_pear": [
+      "ddg-bigbird_mom_to_mom_butternut_squash_pear"
+    ],
+    "ddg-bigbird_mom_to_mom_sweet_potato_corn_apple": [
+      "ddg-bigbird_mom_to_mom_sweet_potato_corn_apple"
+    ],
+    "ddg-bigbird_nature_valley_crunchy_oats_n_honey": [
+      "ddg-bigbird_nature_valley_crunchy_oats_n_honey"
+    ],
+    "ddg-bigbird_nature_valley_crunchy_variety_pack": [
+      "ddg-bigbird_nature_valley_crunchy_variety_pack"
+    ],
+    "ddg-bigbird_nature_valley_granola_thins_dark_chocolate": [
+      "ddg-bigbird_nature_valley_granola_thins_dark_chocolate"
+    ],
+    "ddg-bigbird_nature_valley_soft_baked_oatmeal_squares_cinnamon_brown_sugar": [
+      "ddg-bigbird_nature_valley_soft_baked_oatmeal_squares_cinnamon_brown_sugar"
+    ],
+    "ddg-bigbird_nature_valley_soft_baked_oatmeal_squares_peanut_butter": [
+      "ddg-bigbird_nature_valley_soft_baked_oatmeal_squares_peanut_butter"
+    ],
+    "ddg-bigbird_nature_valley_sweet_and_salty_nut_almond": [
+      "ddg-bigbird_nature_valley_sweet_and_salty_nut_almond"
+    ],
+    "ddg-bigbird_nature_valley_sweet_and_salty_nut_cashew": [
+      "ddg-bigbird_nature_valley_sweet_and_salty_nut_cashew"
+    ],
+    "ddg-bigbird_nature_valley_sweet_and_salty_nut_peanut": [
+      "ddg-bigbird_nature_valley_sweet_and_salty_nut_peanut"
+    ],
+    "ddg-bigbird_nature_valley_sweet_and_salty_nut_roasted_mix_nut": [
+      "ddg-bigbird_nature_valley_sweet_and_salty_nut_roasted_mix_nut"
+    ],
+    "ddg-bigbird_nice_honey_roasted_almonds": [
+      "ddg-bigbird_nice_honey_roasted_almonds"
+    ],
+    "ddg-bigbird_nutrigrain_blueberry": [
+      "ddg-bigbird_nutrigrain_blueberry"
+    ],
+    "ddg-bigbird_nutrigrain_fruit_crunch_apple_cobbler": [
+      "ddg-bigbird_nutrigrain_fruit_crunch_apple_cobbler"
+    ],
+    "ddg-bigbird_nutrigrain_fruit_crunch_strawberry_parfait": [
+      "ddg-bigbird_nutrigrain_fruit_crunch_strawberry_parfait"
+    ],
+    "ddg-bigbird_nutrigrain_harvest_country_strawberry": [
+      "ddg-bigbird_nutrigrain_harvest_country_strawberry"
+    ],
+    "ddg-bigbird_nutrigrain_toffee_crunch_chocolatey_toffee": [
+      "ddg-bigbird_nutrigrain_toffee_crunch_chocolatey_toffee"
+    ],
+    "ddg-bigbird_pepto_bismol": [
+      "ddg-bigbird_pepto_bismol"
+    ],
+    "ddg-bigbird_pop_secret_butter": [
+      "ddg-bigbird_pop_secret_butter"
+    ],
+    "ddg-bigbird_pop_secret_light_butter": [
+      "ddg-bigbird_pop_secret_light_butter"
+    ],
+    "ddg-bigbird_pop_tarts_strawberry": [
+      "ddg-bigbird_pop_tarts_strawberry"
+    ],
+    "ddg-bigbird_pringles_bbq": [
+      "ddg-bigbird_pringles_bbq"
+    ],
+    "ddg-bigbird_progresso_new_england_clam_chowder": [
+      "ddg-bigbird_progresso_new_england_clam_chowder"
+    ],
+    "ddg-bigbird_quaker_big_chewy_chocolate_chip": [
+      "ddg-bigbird_quaker_big_chewy_chocolate_chip"
+    ],
+    "ddg-bigbird_quaker_big_chewy_peanut_butter_chocolate_chip": [
+      "ddg-bigbird_quaker_big_chewy_peanut_butter_chocolate_chip"
+    ],
+    "ddg-bigbird_quaker_chewy_dipps_peanut_butter_chocolate": [
+      "ddg-bigbird_quaker_chewy_dipps_peanut_butter_chocolate"
+    ],
+    "ddg-bigbird_quaker_chewy_low_fat_chocolate_chunk": [
+      "ddg-bigbird_quaker_chewy_low_fat_chocolate_chunk"
+    ],
+    "ddg-bigbird_quaker_chewy_peanut_butter": [
+      "ddg-bigbird_quaker_chewy_peanut_butter"
+    ],
+    "ddg-bigbird_quaker_chewy_peanut_butter_chocolate_chip": [
+      "ddg-bigbird_quaker_chewy_peanut_butter_chocolate_chip"
+    ],
+    "ddg-bigbird_quaker_chewy_smores": [
+      "ddg-bigbird_quaker_chewy_smores"
+    ],
+    "ddg-bigbird_red_bull": [
+      "ddg-bigbird_red_bull"
+    ],
+    "ddg-bigbird_red_cup": [
+      "ddg-bigbird_red_cup"
+    ],
+    "ddg-bigbird_softsoap_gold": [
+      "ddg-bigbird_softsoap_gold"
+    ],
+    "ddg-bigbird_softsoap_white": [
+      "ddg-bigbird_softsoap_white"
+    ],
+    "ddg-bigbird_south_beach_good_to_go_peanut_butter": [
+      "ddg-bigbird_south_beach_good_to_go_peanut_butter"
+    ],
+    "ddg-bigbird_spam": [
+      "ddg-bigbird_spam"
+    ],
+    "ddg-bigbird_suave_sweet_guava_nectar_body_wash": [
+      "ddg-bigbird_suave_sweet_guava_nectar_body_wash"
+    ],
+    "ddg-bigbird_tapatio_hot_sauce": [
+      "ddg-bigbird_tapatio_hot_sauce"
+    ],
+    "ddg-bigbird_v8_fusion_peach_mango": [
+      "ddg-bigbird_v8_fusion_peach_mango"
+    ],
+    "ddg-bigbird_v8_fusion_strawberry_banana": [
+      "ddg-bigbird_v8_fusion_strawberry_banana"
+    ],
+    "ddg-bigbird_vo5_split_ends_anti_breakage_shampoo": [
+      "ddg-bigbird_vo5_split_ends_anti_breakage_shampoo"
+    ],
+    "ddg-bigbird_vo5_tea_therapy_healthful_green_tea_smoothing_shampoo": [
+      "ddg-bigbird_vo5_tea_therapy_healthful_green_tea_smoothing_shampoo"
+    ],
+    "ddg-bigbird_white_rain_sensations_apple_blossom_hydrating_body_wash": [
+      "ddg-bigbird_white_rain_sensations_apple_blossom_hydrating_body_wash"
+    ],
+    "ddg-bigbird_white_rain_sensations_ocean_mist_hydrating_body_wash": [
+      "ddg-bigbird_white_rain_sensations_ocean_mist_hydrating_body_wash"
+    ],
+    "ddg-bigbird_white_rain_sensations_ocean_mist_hydrating_conditioner": [
+      "ddg-bigbird_white_rain_sensations_ocean_mist_hydrating_conditioner"
+    ],
+    "ddg-bigbird_zilla_night_black_heat": [
+      "ddg-bigbird_zilla_night_black_heat"
+    ],
+    "ddg-gd_avocado_poisson_000": [
+      "ddg-gd_avocado_poisson_000"
+    ],
+    "ddg-gd_avocado_poisson_001": [
+      "ddg-gd_avocado_poisson_001"
+    ],
+    "ddg-gd_banana_poisson_000": [
+      "ddg-gd_banana_poisson_000"
+    ],
+    "ddg-gd_banana_poisson_001": [
+      "ddg-gd_banana_poisson_001"
+    ],
+    "ddg-gd_banana_poisson_002": [
+      "ddg-gd_banana_poisson_002"
+    ],
+    "ddg-gd_banana_poisson_003": [
+      "ddg-gd_banana_poisson_003"
+    ],
+    "ddg-gd_banana_poisson_004": [
+      "ddg-gd_banana_poisson_004"
+    ],
+    "ddg-gd_banana_poisson_005": [
+      "ddg-gd_banana_poisson_005"
+    ],
+    "ddg-gd_binder_poisson_000": [
+      "ddg-gd_binder_poisson_000"
+    ],
+    "ddg-gd_binder_poisson_003": [
+      "ddg-gd_binder_poisson_003"
+    ],
+    "ddg-gd_binder_poisson_004": [
+      "ddg-gd_binder_poisson_004"
+    ],
+    "ddg-gd_bottle_new_poisson_000": [
+      "ddg-gd_bottle_new_poisson_000"
+    ],
+    "ddg-gd_bowling_pin_poisson_000": [
+      "ddg-gd_bowling_pin_poisson_000"
+    ],
+    "ddg-gd_box_new_poisson_000": [
+      "ddg-gd_box_new_poisson_000"
+    ],
+    "ddg-gd_box_poisson_000": [
+      "ddg-gd_box_poisson_000"
+    ],
+    "ddg-gd_box_poisson_001": [
+      "ddg-gd_box_poisson_001"
+    ],
+    "ddg-gd_box_poisson_002": [
+      "ddg-gd_box_poisson_002"
+    ],
+    "ddg-gd_box_poisson_003": [
+      "ddg-gd_box_poisson_003"
+    ],
+    "ddg-gd_box_poisson_005": [
+      "ddg-gd_box_poisson_005"
+    ],
+    "ddg-gd_box_poisson_006": [
+      "ddg-gd_box_poisson_006"
+    ],
+    "ddg-gd_box_poisson_008": [
+      "ddg-gd_box_poisson_008"
+    ],
+    "ddg-gd_box_poisson_009": [
+      "ddg-gd_box_poisson_009"
+    ],
+    "ddg-gd_box_poisson_010": [
+      "ddg-gd_box_poisson_010"
+    ],
+    "ddg-gd_box_poisson_011": [
+      "ddg-gd_box_poisson_011"
+    ],
+    "ddg-gd_box_poisson_013": [
+      "ddg-gd_box_poisson_013"
+    ],
+    "ddg-gd_box_poisson_014": [
+      "ddg-gd_box_poisson_014"
+    ],
+    "ddg-gd_box_poisson_015": [
+      "ddg-gd_box_poisson_015"
+    ],
+    "ddg-gd_box_poisson_016": [
+      "ddg-gd_box_poisson_016"
+    ],
+    "ddg-gd_box_poisson_017": [
+      "ddg-gd_box_poisson_017"
+    ],
+    "ddg-gd_box_poisson_018": [
+      "ddg-gd_box_poisson_018"
+    ],
+    "ddg-gd_box_poisson_019": [
+      "ddg-gd_box_poisson_019"
+    ],
+    "ddg-gd_box_poisson_020": [
+      "ddg-gd_box_poisson_020"
+    ],
+    "ddg-gd_box_poisson_021": [
+      "ddg-gd_box_poisson_021"
+    ],
+    "ddg-gd_box_poisson_022": [
+      "ddg-gd_box_poisson_022"
+    ],
+    "ddg-gd_box_poisson_023": [
+      "ddg-gd_box_poisson_023"
+    ],
+    "ddg-gd_box_poisson_024": [
+      "ddg-gd_box_poisson_024"
+    ],
+    "ddg-gd_box_poisson_025": [
+      "ddg-gd_box_poisson_025"
+    ],
+    "ddg-gd_box_poisson_026": [
+      "ddg-gd_box_poisson_026"
+    ],
+    "ddg-gd_camera_poisson_000": [
+      "ddg-gd_camera_poisson_000"
+    ],
+    "ddg-gd_camera_poisson_002": [
+      "ddg-gd_camera_poisson_002"
+    ],
+    "ddg-gd_camera_poisson_003": [
+      "ddg-gd_camera_poisson_003"
+    ],
+    "ddg-gd_camera_poisson_004": [
+      "ddg-gd_camera_poisson_004"
+    ],
+    "ddg-gd_camera_poisson_006": [
+      "ddg-gd_camera_poisson_006"
+    ],
+    "ddg-gd_camera_poisson_007": [
+      "ddg-gd_camera_poisson_007"
+    ],
+    "ddg-gd_camera_poisson_010": [
+      "ddg-gd_camera_poisson_010"
+    ],
+    "ddg-gd_camera_poisson_011": [
+      "ddg-gd_camera_poisson_011"
+    ],
+    "ddg-gd_camera_poisson_012": [
+      "ddg-gd_camera_poisson_012"
+    ],
+    "ddg-gd_camera_poisson_013": [
+      "ddg-gd_camera_poisson_013"
+    ],
+    "ddg-gd_camera_poisson_014": [
+      "ddg-gd_camera_poisson_014"
+    ],
+    "ddg-gd_camera_poisson_015": [
+      "ddg-gd_camera_poisson_015"
+    ],
+    "ddg-gd_camera_poisson_016": [
+      "ddg-gd_camera_poisson_016"
+    ],
+    "ddg-gd_camera_poisson_017": [
+      "ddg-gd_camera_poisson_017"
+    ],
+    "ddg-gd_camera_poisson_019": [
+      "ddg-gd_camera_poisson_019"
+    ],
+    "ddg-gd_can_poisson_000": [
+      "ddg-gd_can_poisson_000"
+    ],
+    "ddg-gd_can_poisson_002": [
+      "ddg-gd_can_poisson_002"
+    ],
+    "ddg-gd_can_poisson_003": [
+      "ddg-gd_can_poisson_003"
+    ],
+    "ddg-gd_can_poisson_006": [
+      "ddg-gd_can_poisson_006"
+    ],
+    "ddg-gd_can_poisson_007": [
+      "ddg-gd_can_poisson_007"
+    ],
+    "ddg-gd_can_poisson_009": [
+      "ddg-gd_can_poisson_009"
+    ],
+    "ddg-gd_can_poisson_010": [
+      "ddg-gd_can_poisson_010"
+    ],
+    "ddg-gd_can_poisson_011": [
+      "ddg-gd_can_poisson_011"
+    ],
+    "ddg-gd_can_poisson_012": [
+      "ddg-gd_can_poisson_012"
+    ],
+    "ddg-gd_can_poisson_014": [
+      "ddg-gd_can_poisson_014"
+    ],
+    "ddg-gd_can_poisson_015": [
+      "ddg-gd_can_poisson_015"
+    ],
+    "ddg-gd_can_poisson_016": [
+      "ddg-gd_can_poisson_016"
+    ],
+    "ddg-gd_can_poisson_018": [
+      "ddg-gd_can_poisson_018"
+    ],
+    "ddg-gd_can_poisson_019": [
+      "ddg-gd_can_poisson_019"
+    ],
+    "ddg-gd_can_poisson_020": [
+      "ddg-gd_can_poisson_020"
+    ],
+    "ddg-gd_can_poisson_022": [
+      "ddg-gd_can_poisson_022"
+    ],
+    "ddg-gd_champagne_glass_poisson_001": [
+      "ddg-gd_champagne_glass_poisson_001"
+    ],
+    "ddg-gd_croissant_poisson_000": [
+      "ddg-gd_croissant_poisson_000"
+    ],
+    "ddg-gd_cucumber_poisson_000": [
+      "ddg-gd_cucumber_poisson_000"
+    ],
+    "ddg-gd_detergent_bottle_poisson_001": [
+      "ddg-gd_detergent_bottle_poisson_001"
+    ],
+    "ddg-gd_detergent_bottle_poisson_002": [
+      "ddg-gd_detergent_bottle_poisson_002"
+    ],
+    "ddg-gd_detergent_bottle_poisson_003": [
+      "ddg-gd_detergent_bottle_poisson_003"
+    ],
+    "ddg-gd_detergent_bottle_poisson_004": [
+      "ddg-gd_detergent_bottle_poisson_004"
+    ],
+    "ddg-gd_detergent_bottle_poisson_006": [
+      "ddg-gd_detergent_bottle_poisson_006"
+    ],
+    "ddg-gd_detergent_bottle_poisson_007": [
+      "ddg-gd_detergent_bottle_poisson_007"
+    ],
+    "ddg-gd_donut_poisson_000": [
+      "ddg-gd_donut_poisson_000"
+    ],
+    "ddg-gd_donut_poisson_001": [
+      "ddg-gd_donut_poisson_001"
+    ],
+    "ddg-gd_donut_poisson_002": [
+      "ddg-gd_donut_poisson_002"
+    ],
+    "ddg-gd_donut_poisson_003": [
+      "ddg-gd_donut_poisson_003"
+    ],
+    "ddg-gd_donut_poisson_004": [
+      "ddg-gd_donut_poisson_004"
+    ],
+    "ddg-gd_donut_poisson_005": [
+      "ddg-gd_donut_poisson_005"
+    ],
+    "ddg-gd_donut_poisson_006": [
+      "ddg-gd_donut_poisson_006"
+    ],
+    "ddg-gd_donut_poisson_007": [
+      "ddg-gd_donut_poisson_007"
+    ],
+    "ddg-gd_donut_poisson_008": [
+      "ddg-gd_donut_poisson_008"
+    ],
+    "ddg-gd_donut_poisson_009": [
+      "ddg-gd_donut_poisson_009"
+    ],
+    "ddg-gd_drill_poisson_000": [
+      "ddg-gd_drill_poisson_000"
+    ],
+    "ddg-gd_dumpbell_poisson_000": [
+      "ddg-gd_dumpbell_poisson_000"
+    ],
+    "ddg-gd_dumpbell_poisson_001": [
+      "ddg-gd_dumpbell_poisson_001"
+    ],
+    "ddg-gd_egg_poisson_000": [
+      "ddg-gd_egg_poisson_000"
+    ],
+    "ddg-gd_egg_poisson_001": [
+      "ddg-gd_egg_poisson_001"
+    ],
+    "ddg-gd_egg_poisson_002": [
+      "ddg-gd_egg_poisson_002"
+    ],
+    "ddg-gd_egg_poisson_003": [
+      "ddg-gd_egg_poisson_003"
+    ],
+    "ddg-gd_egg_poisson_004": [
+      "ddg-gd_egg_poisson_004"
+    ],
+    "ddg-gd_egg_poisson_005": [
+      "ddg-gd_egg_poisson_005"
+    ],
+    "ddg-gd_egg_poisson_006": [
+      "ddg-gd_egg_poisson_006"
+    ],
+    "ddg-gd_egg_poisson_007": [
+      "ddg-gd_egg_poisson_007"
+    ],
+    "ddg-gd_egg_poisson_008": [
+      "ddg-gd_egg_poisson_008"
+    ],
+    "ddg-gd_egg_poisson_009": [
+      "ddg-gd_egg_poisson_009"
+    ],
+    "ddg-gd_egg_poisson_010": [
+      "ddg-gd_egg_poisson_010"
+    ],
+    "ddg-gd_egg_poisson_011": [
+      "ddg-gd_egg_poisson_011"
+    ],
+    "ddg-gd_egg_poisson_012": [
+      "ddg-gd_egg_poisson_012"
+    ],
+    "ddg-gd_figurine_poisson_004": [
+      "ddg-gd_figurine_poisson_004"
+    ],
+    "ddg-gd_figurine_poisson_005": [
+      "ddg-gd_figurine_poisson_005"
+    ],
+    "ddg-gd_flashlight_poisson_000": [
+      "ddg-gd_flashlight_poisson_000"
+    ],
+    "ddg-gd_flashlight_poisson_002": [
+      "ddg-gd_flashlight_poisson_002"
+    ],
+    "ddg-gd_flashlight_poisson_003": [
+      "ddg-gd_flashlight_poisson_003"
+    ],
+    "ddg-gd_flashlight_poisson_005": [
+      "ddg-gd_flashlight_poisson_005"
+    ],
+    "ddg-gd_flashlight_poisson_007": [
+      "ddg-gd_flashlight_poisson_007"
+    ],
+    "ddg-gd_flashlight_poisson_008": [
+      "ddg-gd_flashlight_poisson_008"
+    ],
+    "ddg-gd_flashlight_poisson_009": [
+      "ddg-gd_flashlight_poisson_009"
+    ],
+    "ddg-gd_flashlight_poisson_010": [
+      "ddg-gd_flashlight_poisson_010"
+    ],
+    "ddg-gd_flashlight_poisson_013": [
+      "ddg-gd_flashlight_poisson_013"
+    ],
+    "ddg-gd_flashlight_poisson_014": [
+      "ddg-gd_flashlight_poisson_014"
+    ],
+    "ddg-gd_hammer_poisson_005": [
+      "ddg-gd_hammer_poisson_005"
+    ],
+    "ddg-gd_hammer_poisson_009": [
+      "ddg-gd_hammer_poisson_009"
+    ],
+    "ddg-gd_hammer_poisson_011": [
+      "ddg-gd_hammer_poisson_011"
+    ],
+    "ddg-gd_hammer_poisson_013": [
+      "ddg-gd_hammer_poisson_013"
+    ],
+    "ddg-gd_hammer_poisson_015": [
+      "ddg-gd_hammer_poisson_015"
+    ],
+    "ddg-gd_hammer_poisson_024": [
+      "ddg-gd_hammer_poisson_024"
+    ],
+    "ddg-gd_hammer_poisson_031": [
+      "ddg-gd_hammer_poisson_031"
+    ],
+    "ddg-gd_hammer_poisson_035": [
+      "ddg-gd_hammer_poisson_035"
+    ],
+    "ddg-gd_jar_poisson_000": [
+      "ddg-gd_jar_poisson_000"
+    ],
+    "ddg-gd_jar_poisson_001": [
+      "ddg-gd_jar_poisson_001"
+    ],
+    "ddg-gd_jar_poisson_002": [
+      "ddg-gd_jar_poisson_002"
+    ],
+    "ddg-gd_jar_poisson_003": [
+      "ddg-gd_jar_poisson_003"
+    ],
+    "ddg-gd_jar_poisson_004": [
+      "ddg-gd_jar_poisson_004"
+    ],
+    "ddg-gd_jar_poisson_005": [
+      "ddg-gd_jar_poisson_005"
+    ],
+    "ddg-gd_jar_poisson_006": [
+      "ddg-gd_jar_poisson_006"
+    ],
+    "ddg-gd_jar_poisson_007": [
+      "ddg-gd_jar_poisson_007"
+    ],
+    "ddg-gd_jar_poisson_008": [
+      "ddg-gd_jar_poisson_008"
+    ],
+    "ddg-gd_jar_poisson_009": [
+      "ddg-gd_jar_poisson_009"
+    ],
+    "ddg-gd_jar_poisson_010": [
+      "ddg-gd_jar_poisson_010"
+    ],
+    "ddg-gd_jar_poisson_011": [
+      "ddg-gd_jar_poisson_011"
+    ],
+    "ddg-gd_jar_poisson_012": [
+      "ddg-gd_jar_poisson_012"
+    ],
+    "ddg-gd_jar_poisson_013": [
+      "ddg-gd_jar_poisson_013"
+    ],
+    "ddg-gd_jar_poisson_014": [
+      "ddg-gd_jar_poisson_014"
+    ],
+    "ddg-gd_jar_poisson_015": [
+      "ddg-gd_jar_poisson_015"
+    ],
+    "ddg-gd_jar_poisson_016": [
+      "ddg-gd_jar_poisson_016"
+    ],
+    "ddg-gd_jar_poisson_017": [
+      "ddg-gd_jar_poisson_017"
+    ],
+    "ddg-gd_jar_poisson_018": [
+      "ddg-gd_jar_poisson_018"
+    ],
+    "ddg-gd_jar_poisson_019": [
+      "ddg-gd_jar_poisson_019"
+    ],
+    "ddg-gd_jar_poisson_020": [
+      "ddg-gd_jar_poisson_020"
+    ],
+    "ddg-gd_jar_poisson_021": [
+      "ddg-gd_jar_poisson_021"
+    ],
+    "ddg-gd_jar_poisson_022": [
+      "ddg-gd_jar_poisson_022"
+    ],
+    "ddg-gd_jar_poisson_023": [
+      "ddg-gd_jar_poisson_023"
+    ],
+    "ddg-gd_jar_poisson_024": [
+      "ddg-gd_jar_poisson_024"
+    ],
+    "ddg-gd_kettle_poisson_000": [
+      "ddg-gd_kettle_poisson_000"
+    ],
+    "ddg-gd_kettle_poisson_004": [
+      "ddg-gd_kettle_poisson_004"
+    ],
+    "ddg-gd_kettle_poisson_005": [
+      "ddg-gd_kettle_poisson_005"
+    ],
+    "ddg-gd_kettle_poisson_006": [
+      "ddg-gd_kettle_poisson_006"
+    ],
+    "ddg-gd_kettle_poisson_008": [
+      "ddg-gd_kettle_poisson_008"
+    ],
+    "ddg-gd_lemon_poisson_000": [
+      "ddg-gd_lemon_poisson_000"
+    ],
+    "ddg-gd_lemon_poisson_001": [
+      "ddg-gd_lemon_poisson_001"
+    ],
+    "ddg-gd_lemon_poisson_002": [
+      "ddg-gd_lemon_poisson_002"
+    ],
+    "ddg-gd_lemon_poisson_003": [
+      "ddg-gd_lemon_poisson_003"
+    ],
+    "ddg-gd_lemon_poisson_004": [
+      "ddg-gd_lemon_poisson_004"
+    ],
+    "ddg-gd_light_bulb_poisson_000": [
+      "ddg-gd_light_bulb_poisson_000"
+    ],
+    "ddg-gd_light_bulb_poisson_001": [
+      "ddg-gd_light_bulb_poisson_001"
+    ],
+    "ddg-gd_light_bulb_poisson_003": [
+      "ddg-gd_light_bulb_poisson_003"
+    ],
+    "ddg-gd_light_bulb_poisson_004": [
+      "ddg-gd_light_bulb_poisson_004"
+    ],
+    "ddg-gd_light_bulb_poisson_005": [
+      "ddg-gd_light_bulb_poisson_005"
+    ],
+    "ddg-gd_light_bulb_poisson_006": [
+      "ddg-gd_light_bulb_poisson_006"
+    ],
+    "ddg-gd_light_bulb_poisson_007": [
+      "ddg-gd_light_bulb_poisson_007"
+    ],
+    "ddg-gd_light_bulb_poisson_008": [
+      "ddg-gd_light_bulb_poisson_008"
+    ],
+    "ddg-gd_light_bulb_poisson_009": [
+      "ddg-gd_light_bulb_poisson_009"
+    ],
+    "ddg-gd_light_bulb_poisson_010": [
+      "ddg-gd_light_bulb_poisson_010"
+    ],
+    "ddg-gd_light_bulb_poisson_011": [
+      "ddg-gd_light_bulb_poisson_011"
+    ],
+    "ddg-gd_lime_poisson_000": [
+      "ddg-gd_lime_poisson_000"
+    ],
+    "ddg-gd_lime_poisson_001": [
+      "ddg-gd_lime_poisson_001"
+    ],
+    "ddg-gd_mug_new_poisson_001": [
+      "ddg-gd_mug_new_poisson_001"
+    ],
+    "ddg-gd_mushroom_poisson_000": [
+      "ddg-gd_mushroom_poisson_000"
+    ],
+    "ddg-gd_mushroom_poisson_002": [
+      "ddg-gd_mushroom_poisson_002"
+    ],
+    "ddg-gd_mushroom_poisson_003": [
+      "ddg-gd_mushroom_poisson_003"
+    ],
+    "ddg-gd_mushroom_poisson_004": [
+      "ddg-gd_mushroom_poisson_004"
+    ],
+    "ddg-gd_mushroom_poisson_005": [
+      "ddg-gd_mushroom_poisson_005"
+    ],
+    "ddg-gd_mushroom_poisson_006": [
+      "ddg-gd_mushroom_poisson_006"
+    ],
+    "ddg-gd_mushroom_poisson_007": [
+      "ddg-gd_mushroom_poisson_007"
+    ],
+    "ddg-gd_mushroom_poisson_008": [
+      "ddg-gd_mushroom_poisson_008"
+    ],
+    "ddg-gd_mushroom_poisson_010": [
+      "ddg-gd_mushroom_poisson_010"
+    ],
+    "ddg-gd_mushroom_poisson_011": [
+      "ddg-gd_mushroom_poisson_011"
+    ],
+    "ddg-gd_mushroom_poisson_012": [
+      "ddg-gd_mushroom_poisson_012"
+    ],
+    "ddg-gd_mushroom_poisson_013": [
+      "ddg-gd_mushroom_poisson_013"
+    ],
+    "ddg-gd_mushroom_poisson_014": [
+      "ddg-gd_mushroom_poisson_014"
+    ],
+    "ddg-gd_orange_poisson_000": [
+      "ddg-gd_orange_poisson_000"
+    ],
+    "ddg-gd_orange_poisson_001": [
+      "ddg-gd_orange_poisson_001"
+    ],
+    "ddg-gd_pan_poisson_017": [
+      "ddg-gd_pan_poisson_017"
+    ],
+    "ddg-gd_pitcher_poisson_000": [
+      "ddg-gd_pitcher_poisson_000"
+    ],
+    "ddg-gd_pitcher_poisson_001": [
+      "ddg-gd_pitcher_poisson_001"
+    ],
+    "ddg-gd_pitcher_poisson_003": [
+      "ddg-gd_pitcher_poisson_003"
+    ],
+    "ddg-gd_pitcher_poisson_004": [
+      "ddg-gd_pitcher_poisson_004"
+    ],
+    "ddg-gd_pitcher_poisson_005": [
+      "ddg-gd_pitcher_poisson_005"
+    ],
+    "ddg-gd_pliers_poisson_015": [
+      "ddg-gd_pliers_poisson_015"
+    ],
+    "ddg-gd_pliers_poisson_017": [
+      "ddg-gd_pliers_poisson_017"
+    ],
+    "ddg-gd_pot_poisson_000": [
+      "ddg-gd_pot_poisson_000"
+    ],
+    "ddg-gd_pot_poisson_001": [
+      "ddg-gd_pot_poisson_001"
+    ],
+    "ddg-gd_pot_poisson_003": [
+      "ddg-gd_pot_poisson_003"
+    ],
+    "ddg-gd_pot_poisson_004": [
+      "ddg-gd_pot_poisson_004"
+    ],
+    "ddg-gd_pumpkin_poisson_000": [
+      "ddg-gd_pumpkin_poisson_000"
+    ],
+    "ddg-gd_rubber_duck_poisson_000": [
+      "ddg-gd_rubber_duck_poisson_000"
+    ],
+    "ddg-gd_rubber_duck_poisson_001": [
+      "ddg-gd_rubber_duck_poisson_001"
+    ],
+    "ddg-gd_rubber_duck_poisson_002": [
+      "ddg-gd_rubber_duck_poisson_002"
+    ],
+    "ddg-gd_rubik_cube_poisson_004": [
+      "ddg-gd_rubik_cube_poisson_004"
+    ],
+    "ddg-gd_rubik_cube_poisson_005": [
+      "ddg-gd_rubik_cube_poisson_005"
+    ],
+    "ddg-gd_saucepan_poisson_000": [
+      "ddg-gd_saucepan_poisson_000"
+    ],
+    "ddg-gd_screwdriver_poisson_006": [
+      "ddg-gd_screwdriver_poisson_006"
+    ],
+    "ddg-gd_screwdriver_poisson_022": [
+      "ddg-gd_screwdriver_poisson_022"
+    ],
+    "ddg-gd_shampoo_new_poisson_000": [
+      "ddg-gd_shampoo_new_poisson_000"
+    ],
+    "ddg-gd_shampoo_new_poisson_001": [
+      "ddg-gd_shampoo_new_poisson_001"
+    ],
+    "ddg-gd_shampoo_new_poisson_002": [
+      "ddg-gd_shampoo_new_poisson_002"
+    ],
+    "ddg-gd_shampoo_poisson_001": [
+      "ddg-gd_shampoo_poisson_001"
+    ],
+    "ddg-gd_soccer_ball_poisson_000": [
+      "ddg-gd_soccer_ball_poisson_000"
+    ],
+    "ddg-gd_soccer_ball_poisson_001": [
+      "ddg-gd_soccer_ball_poisson_001"
+    ],
+    "ddg-gd_soccer_ball_poisson_002": [
+      "ddg-gd_soccer_ball_poisson_002"
+    ],
+    "ddg-gd_soccer_ball_poisson_003": [
+      "ddg-gd_soccer_ball_poisson_003"
+    ],
+    "ddg-gd_soccer_ball_poisson_004": [
+      "ddg-gd_soccer_ball_poisson_004"
+    ],
+    "ddg-gd_soccer_ball_poisson_005": [
+      "ddg-gd_soccer_ball_poisson_005"
+    ],
+    "ddg-gd_soccer_ball_poisson_006": [
+      "ddg-gd_soccer_ball_poisson_006"
+    ],
+    "ddg-gd_soccer_ball_poisson_007": [
+      "ddg-gd_soccer_ball_poisson_007"
+    ],
+    "ddg-gd_spray_bottle_poisson_000": [
+      "ddg-gd_spray_bottle_poisson_000"
+    ],
+    "ddg-gd_spray_bottle_poisson_002": [
+      "ddg-gd_spray_bottle_poisson_002"
+    ],
+    "ddg-gd_spray_bottle_poisson_003": [
+      "ddg-gd_spray_bottle_poisson_003"
+    ],
+    "ddg-gd_spray_can_poisson_000": [
+      "ddg-gd_spray_can_poisson_000"
+    ],
+    "ddg-gd_spray_can_poisson_003": [
+      "ddg-gd_spray_can_poisson_003"
+    ],
+    "ddg-gd_spray_can_poisson_005": [
+      "ddg-gd_spray_can_poisson_005"
+    ],
+    "ddg-gd_squash_poisson_000": [
+      "ddg-gd_squash_poisson_000"
+    ],
+    "ddg-gd_stapler_poisson_000": [
+      "ddg-gd_stapler_poisson_000"
+    ],
+    "ddg-gd_stapler_poisson_002": [
+      "ddg-gd_stapler_poisson_002"
+    ],
+    "ddg-gd_stapler_poisson_003": [
+      "ddg-gd_stapler_poisson_003"
+    ],
+    "ddg-gd_stapler_poisson_004": [
+      "ddg-gd_stapler_poisson_004"
+    ],
+    "ddg-gd_stapler_poisson_007": [
+      "ddg-gd_stapler_poisson_007"
+    ],
+    "ddg-gd_stapler_poisson_008": [
+      "ddg-gd_stapler_poisson_008"
+    ],
+    "ddg-gd_stapler_poisson_010": [
+      "ddg-gd_stapler_poisson_010"
+    ],
+    "ddg-gd_stapler_poisson_011": [
+      "ddg-gd_stapler_poisson_011"
+    ],
+    "ddg-gd_stapler_poisson_012": [
+      "ddg-gd_stapler_poisson_012"
+    ],
+    "ddg-gd_stapler_poisson_017": [
+      "ddg-gd_stapler_poisson_017"
+    ],
+    "ddg-gd_stapler_poisson_018": [
+      "ddg-gd_stapler_poisson_018"
+    ],
+    "ddg-gd_stapler_poisson_022": [
+      "ddg-gd_stapler_poisson_022"
+    ],
+    "ddg-gd_stapler_poisson_023": [
+      "ddg-gd_stapler_poisson_023"
+    ],
+    "ddg-gd_stapler_poisson_024": [
+      "ddg-gd_stapler_poisson_024"
+    ],
+    "ddg-gd_stapler_poisson_025": [
+      "ddg-gd_stapler_poisson_025"
+    ],
+    "ddg-gd_stapler_poisson_028": [
+      "ddg-gd_stapler_poisson_028"
+    ],
+    "ddg-gd_starfruit_poisson_000": [
+      "ddg-gd_starfruit_poisson_000"
+    ],
+    "ddg-gd_starfruit_poisson_002": [
+      "ddg-gd_starfruit_poisson_002"
+    ],
+    "ddg-gd_sweet_corn_poisson_000": [
+      "ddg-gd_sweet_corn_poisson_000"
+    ],
+    "ddg-gd_tape_poisson_000": [
+      "ddg-gd_tape_poisson_000"
+    ],
+    "ddg-gd_tape_poisson_002": [
+      "ddg-gd_tape_poisson_002"
+    ],
+    "ddg-gd_tape_poisson_003": [
+      "ddg-gd_tape_poisson_003"
+    ],
+    "ddg-gd_tape_poisson_004": [
+      "ddg-gd_tape_poisson_004"
+    ],
+    "ddg-gd_tape_poisson_005": [
+      "ddg-gd_tape_poisson_005"
+    ],
+    "ddg-gd_tennis_ball_poisson_000": [
+      "ddg-gd_tennis_ball_poisson_000"
+    ],
+    "ddg-gd_tetra_pak_poisson_000": [
+      "ddg-gd_tetra_pak_poisson_000"
+    ],
+    "ddg-gd_tetra_pak_poisson_001": [
+      "ddg-gd_tetra_pak_poisson_001"
+    ],
+    "ddg-gd_tetra_pak_poisson_002": [
+      "ddg-gd_tetra_pak_poisson_002"
+    ],
+    "ddg-gd_tetra_pak_poisson_003": [
+      "ddg-gd_tetra_pak_poisson_003"
+    ],
+    "ddg-gd_tetra_pak_poisson_004": [
+      "ddg-gd_tetra_pak_poisson_004"
+    ],
+    "ddg-gd_tetra_pak_poisson_006": [
+      "ddg-gd_tetra_pak_poisson_006"
+    ],
+    "ddg-gd_tetra_pak_poisson_007": [
+      "ddg-gd_tetra_pak_poisson_007"
+    ],
+    "ddg-gd_tetra_pak_poisson_008": [
+      "ddg-gd_tetra_pak_poisson_008"
+    ],
+    "ddg-gd_tetra_pak_poisson_009": [
+      "ddg-gd_tetra_pak_poisson_009"
+    ],
+    "ddg-gd_tetra_pak_poisson_010": [
+      "ddg-gd_tetra_pak_poisson_010"
+    ],
+    "ddg-gd_tetra_pak_poisson_013": [
+      "ddg-gd_tetra_pak_poisson_013"
+    ],
+    "ddg-gd_tetra_pak_poisson_015": [
+      "ddg-gd_tetra_pak_poisson_015"
+    ],
+    "ddg-gd_tetra_pak_poisson_016": [
+      "ddg-gd_tetra_pak_poisson_016"
+    ],
+    "ddg-gd_tetra_pak_poisson_017": [
+      "ddg-gd_tetra_pak_poisson_017"
+    ],
+    "ddg-gd_tetra_pak_poisson_018": [
+      "ddg-gd_tetra_pak_poisson_018"
+    ],
+    "ddg-gd_tetra_pak_poisson_019": [
+      "ddg-gd_tetra_pak_poisson_019"
+    ],
+    "ddg-gd_tetra_pak_poisson_020": [
+      "ddg-gd_tetra_pak_poisson_020"
+    ],
+    "ddg-gd_tetra_pak_poisson_021": [
+      "ddg-gd_tetra_pak_poisson_021"
+    ],
+    "ddg-gd_tetra_pak_poisson_022": [
+      "ddg-gd_tetra_pak_poisson_022"
+    ],
+    "ddg-gd_tetra_pak_poisson_023": [
+      "ddg-gd_tetra_pak_poisson_023"
+    ],
+    "ddg-gd_tetra_pak_poisson_024": [
+      "ddg-gd_tetra_pak_poisson_024"
+    ],
+    "ddg-gd_tetra_pak_poisson_025": [
+      "ddg-gd_tetra_pak_poisson_025"
+    ],
+    "ddg-gd_toaster_poisson_000": [
+      "ddg-gd_toaster_poisson_000"
+    ],
+    "ddg-gd_toaster_poisson_001": [
+      "ddg-gd_toaster_poisson_001"
+    ],
+    "ddg-gd_toaster_poisson_002": [
+      "ddg-gd_toaster_poisson_002"
+    ],
+    "ddg-gd_toaster_poisson_005": [
+      "ddg-gd_toaster_poisson_005"
+    ],
+    "ddg-gd_toaster_poisson_006": [
+      "ddg-gd_toaster_poisson_006"
+    ],
+    "ddg-gd_toaster_poisson_007": [
+      "ddg-gd_toaster_poisson_007"
+    ],
+    "ddg-gd_toaster_poisson_008": [
+      "ddg-gd_toaster_poisson_008"
+    ],
+    "ddg-gd_toaster_poisson_009": [
+      "ddg-gd_toaster_poisson_009"
+    ],
+    "ddg-gd_toaster_poisson_010": [
+      "ddg-gd_toaster_poisson_010"
+    ],
+    "ddg-gd_toilet_paper_poisson_000": [
+      "ddg-gd_toilet_paper_poisson_000"
+    ],
+    "ddg-gd_toilet_paper_poisson_001": [
+      "ddg-gd_toilet_paper_poisson_001"
+    ],
+    "ddg-gd_toilet_paper_poisson_002": [
+      "ddg-gd_toilet_paper_poisson_002"
+    ],
+    "ddg-gd_toilet_paper_poisson_003": [
+      "ddg-gd_toilet_paper_poisson_003"
+    ],
+    "ddg-gd_toilet_paper_poisson_004": [
+      "ddg-gd_toilet_paper_poisson_004"
+    ],
+    "ddg-gd_toilet_paper_poisson_005": [
+      "ddg-gd_toilet_paper_poisson_005"
+    ],
+    "ddg-gd_toilet_paper_poisson_006": [
+      "ddg-gd_toilet_paper_poisson_006"
+    ],
+    "ddg-gd_toilet_paper_poisson_007": [
+      "ddg-gd_toilet_paper_poisson_007"
+    ],
+    "ddg-gd_toilet_paper_poisson_008": [
+      "ddg-gd_toilet_paper_poisson_008"
+    ],
+    "ddg-gd_tomato_poisson_000": [
+      "ddg-gd_tomato_poisson_000"
+    ],
+    "ddg-gd_toothpaste_tube_poisson_003": [
+      "ddg-gd_toothpaste_tube_poisson_003"
+    ],
+    "ddg-gd_toy_poisson_001": [
+      "ddg-gd_toy_poisson_001"
+    ],
+    "ddg-gd_toy_poisson_003": [
+      "ddg-gd_toy_poisson_003"
+    ],
+    "ddg-gd_toy_poisson_004": [
+      "ddg-gd_toy_poisson_004"
+    ],
+    "ddg-gd_toy_poisson_005": [
+      "ddg-gd_toy_poisson_005"
+    ],
+    "ddg-gd_toy_poisson_006": [
+      "ddg-gd_toy_poisson_006"
+    ],
+    "ddg-gd_toy_poisson_008": [
+      "ddg-gd_toy_poisson_008"
+    ],
+    "ddg-gd_toy_poisson_011": [
+      "ddg-gd_toy_poisson_011"
+    ],
+    "ddg-gd_toy_poisson_016": [
+      "ddg-gd_toy_poisson_016"
+    ],
+    "ddg-gd_toy_poisson_022": [
+      "ddg-gd_toy_poisson_022"
+    ],
+    "ddg-gd_toy_poisson_024": [
+      "ddg-gd_toy_poisson_024"
+    ],
+    "ddg-gd_toy_poisson_025": [
+      "ddg-gd_toy_poisson_025"
+    ],
+    "ddg-gd_vase_poisson_004": [
+      "ddg-gd_vase_poisson_004"
+    ],
+    "ddg-gd_watering_can_poisson_001": [
+      "ddg-gd_watering_can_poisson_001"
+    ],
+    "ddg-gd_watering_can_poisson_003": [
+      "ddg-gd_watering_can_poisson_003"
+    ],
+    "ddg-gd_watermelon_poisson_000": [
+      "ddg-gd_watermelon_poisson_000"
+    ],
+    "ddg-gd_zucchini_poisson_001": [
+      "ddg-gd_zucchini_poisson_001"
+    ],
+    "ddg-kit_bakingsoda": [
+      "ddg-kit_BakingSoda"
+    ],
+    "ddg-kit_bakingvanilla": [
+      "ddg-kit_BakingVanilla"
+    ],
+    "ddg-kit_bathdetergent": [
+      "ddg-kit_BathDetergent"
+    ],
+    "ddg-kit_bluesaltcube": [
+      "ddg-kit_BlueSaltCube"
+    ],
+    "ddg-kit_broccolisoup": [
+      "ddg-kit_BroccoliSoup"
+    ],
+    "ddg-kit_chickensoup": [
+      "ddg-kit_ChickenSoup"
+    ],
+    "ddg-kit_chocmarshmallows": [
+      "ddg-kit_ChocMarshmallows"
+    ],
+    "ddg-kit_chocoicing": [
+      "ddg-kit_ChocoIcing"
+    ],
+    "ddg-kit_chocolatebars": [
+      "ddg-kit_ChocolateBars"
+    ],
+    "ddg-kit_chocsticks": [
+      "ddg-kit_ChocSticks"
+    ],
+    "ddg-kit_chocsticks2": [
+      "ddg-kit_ChocSticks2"
+    ],
+    "ddg-kit_choppedtomatoes": [
+      "ddg-kit_ChoppedTomatoes"
+    ],
+    "ddg-kit_cleaningcloths": [
+      "ddg-kit_CleaningCloths"
+    ],
+    "ddg-kit_coffeebox": [
+      "ddg-kit_CoffeeBox"
+    ],
+    "ddg-kit_coffeecookies": [
+      "ddg-kit_CoffeeCookies"
+    ],
+    "ddg-kit_coffeefilters": [
+      "ddg-kit_CoffeeFilters"
+    ],
+    "ddg-kit_coffeefilters2": [
+      "ddg-kit_CoffeeFilters2"
+    ],
+    "ddg-kit_cokeplasticlarge": [
+      "ddg-kit_CokePlasticLarge"
+    ],
+    "ddg-kit_cokeplasticsmall": [
+      "ddg-kit_CokePlasticSmall"
+    ],
+    "ddg-kit_cokeplasticsmallgrasp": [
+      "ddg-kit_CokePlasticSmallGrasp"
+    ],
+    "ddg-kit_coughdropsberries": [
+      "ddg-kit_CoughDropsBerries"
+    ],
+    "ddg-kit_coughdropshoney": [
+      "ddg-kit_CoughDropsHoney"
+    ],
+    "ddg-kit_coughdropslemon": [
+      "ddg-kit_CoughDropsLemon"
+    ],
+    "ddg-kit_deodorant": [
+      "ddg-kit_Deodorant"
+    ],
+    "ddg-kit_dropscherry": [
+      "ddg-kit_DropsCherry"
+    ],
+    "ddg-kit_dropsorange": [
+      "ddg-kit_DropsOrange"
+    ],
+    "ddg-kit_fish": [
+      "ddg-kit_Fish"
+    ],
+    "ddg-kit_fruitbars": [
+      "ddg-kit_FruitBars"
+    ],
+    "ddg-kit_greensaltcylinder": [
+      "ddg-kit_GreenSaltCylinder"
+    ],
+    "ddg-kit_hamburgersauce": [
+      "ddg-kit_HamburgerSauce"
+    ],
+    "ddg-kit_heart1": [
+      "ddg-kit_Heart1"
+    ],
+    "ddg-kit_herbsalt": [
+      "ddg-kit_HerbSalt"
+    ],
+    "ddg-kit_heringtin": [
+      "ddg-kit_HeringTin"
+    ],
+    "ddg-kit_hotpot": [
+      "ddg-kit_HotPot"
+    ],
+    "ddg-kit_hotpot2": [
+      "ddg-kit_HotPot2"
+    ],
+    "ddg-kit_hygienespray": [
+      "ddg-kit_HygieneSpray"
+    ],
+    "ddg-kit_instantdumplings": [
+      "ddg-kit_InstantDumplings"
+    ],
+    "ddg-kit_instantsauce2": [
+      "ddg-kit_InstantSauce2"
+    ],
+    "ddg-kit_instantsoup": [
+      "ddg-kit_InstantSoup"
+    ],
+    "ddg-kit_instanttomatosoup": [
+      "ddg-kit_InstantTomatoSoup"
+    ],
+    "ddg-kit_knaeckebrot": [
+      "ddg-kit_Knaeckebrot"
+    ],
+    "ddg-kit_knaeckebrotrye": [
+      "ddg-kit_KnaeckebrotRye"
+    ],
+    "ddg-kit_koalacandy": [
+      "ddg-kit_KoalaCandy"
+    ],
+    "ddg-kit_livioclassicoil": [
+      "ddg-kit_LivioClassicOil"
+    ],
+    "ddg-kit_mashedpotatoes": [
+      "ddg-kit_MashedPotatoes"
+    ],
+    "ddg-kit_melforbottle": [
+      "ddg-kit_MelforBottle"
+    ],
+    "ddg-kit_milkrice": [
+      "ddg-kit_MilkRice"
+    ],
+    "ddg-kit_moon": [
+      "ddg-kit_Moon"
+    ],
+    "ddg-kit_nutellago": [
+      "ddg-kit_NutellaGo"
+    ],
+    "ddg-kit_orangemarmelade": [
+      "ddg-kit_OrangeMarmelade"
+    ],
+    "ddg-kit_orgfruittea": [
+      "ddg-kit_OrgFruitTea"
+    ],
+    "ddg-kit_orgherbtea": [
+      "ddg-kit_OrgHerbTea"
+    ],
+    "ddg-kit_patches": [
+      "ddg-kit_Patches"
+    ],
+    "ddg-kit_patchessensitive": [
+      "ddg-kit_PatchesSensitive"
+    ],
+    "ddg-kit_potatoedumplings": [
+      "ddg-kit_PotatoeDumplings"
+    ],
+    "ddg-kit_potatoesticks": [
+      "ddg-kit_PotatoeSticks"
+    ],
+    "ddg-kit_powderedsugarmill": [
+      "ddg-kit_PowderedSugarMill"
+    ],
+    "ddg-kit_rice": [
+      "ddg-kit_Rice"
+    ],
+    "ddg-kit_rusk": [
+      "ddg-kit_Rusk"
+    ],
+    "ddg-kit_ruskwholemeal": [
+      "ddg-kit_RuskWholemeal"
+    ],
+    "ddg-kit_sardinescan": [
+      "ddg-kit_SardinesCan"
+    ],
+    "ddg-kit_saucethickener": [
+      "ddg-kit_SauceThickener"
+    ],
+    "ddg-kit_sauerkrautsmall": [
+      "ddg-kit_SauerkrautSmall"
+    ],
+    "ddg-kit_seal": [
+      "ddg-kit_Seal"
+    ],
+    "ddg-kit_shampoo": [
+      "ddg-kit_Shampoo"
+    ],
+    "ddg-kit_showergel": [
+      "ddg-kit_ShowerGel"
+    ],
+    "ddg-kit_smackscereals": [
+      "ddg-kit_SmacksCereals"
+    ],
+    "ddg-kit_softcakeorange": [
+      "ddg-kit_SoftCakeOrange"
+    ],
+    "ddg-kit_softcheese": [
+      "ddg-kit_SoftCheese"
+    ],
+    "ddg-kit_strawberryporridge": [
+      "ddg-kit_StrawberryPorridge"
+    ],
+    "ddg-kit_sweetener": [
+      "ddg-kit_Sweetener"
+    ],
+    "ddg-kit_tomatoherbsauce": [
+      "ddg-kit_TomatoHerbSauce"
+    ],
+    "ddg-kit_vitaliscereals": [
+      "ddg-kit_VitalisCereals"
+    ],
+    "ddg-kit_yellowsaltcube": [
+      "ddg-kit_YellowSaltCube"
+    ],
+    "ddg-kit_yellowsaltcube2": [
+      "ddg-kit_YellowSaltCube2"
+    ],
+    "ddg-kit_yellowsaltcylindersmall": [
+      "ddg-kit_YellowSaltCylinderSmall"
+    ],
+    "ddg-ycb_002_master_chef_can": [
+      "ddg-ycb_002_master_chef_can"
+    ],
+    "ddg-ycb_003_cracker_box": [
+      "ddg-ycb_003_cracker_box"
+    ],
+    "ddg-ycb_004_sugar_box": [
+      "ddg-ycb_004_sugar_box"
+    ],
+    "ddg-ycb_008_pudding_box": [
+      "ddg-ycb_008_pudding_box"
+    ],
+    "ddg-ycb_010_potted_meat_can": [
+      "ddg-ycb_010_potted_meat_can"
+    ],
+    "ddg-ycb_011_banana": [
+      "ddg-ycb_011_banana"
+    ],
+    "ddg-ycb_012_strawberry": [
+      "ddg-ycb_012_strawberry"
+    ],
+    "ddg-ycb_013_apple": [
+      "ddg-ycb_013_apple"
+    ],
+    "ddg-ycb_014_lemon": [
+      "ddg-ycb_014_lemon"
+    ],
+    "ddg-ycb_015_peach": [
+      "ddg-ycb_015_peach"
+    ],
+    "ddg-ycb_017_orange": [
+      "ddg-ycb_017_orange"
+    ],
+    "ddg-ycb_018_plum": [
+      "ddg-ycb_018_plum"
+    ],
+    "ddg-ycb_019_pitcher_base": [
+      "ddg-ycb_019_pitcher_base"
+    ],
+    "ddg-ycb_021_bleach_cleanser": [
+      "ddg-ycb_021_bleach_cleanser"
+    ],
+    "ddg-ycb_036_wood_block": [
+      "ddg-ycb_036_wood_block"
+    ],
+    "ddg-ycb_038_padlock": [
+      "ddg-ycb_038_padlock"
+    ],
+    "ddg-ycb_040_large_marker": [
+      "ddg-ycb_040_large_marker"
+    ],
+    "ddg-ycb_043_phillips_screwdriver": [
+      "ddg-ycb_043_phillips_screwdriver"
+    ],
+    "ddg-ycb_044_flat_screwdriver": [
+      "ddg-ycb_044_flat_screwdriver"
+    ],
+    "ddg-ycb_050_medium_clamp": [
+      "ddg-ycb_050_medium_clamp"
+    ],
+    "ddg-ycb_052_extra_large_clamp": [
+      "ddg-ycb_052_extra_large_clamp"
+    ],
+    "ddg-ycb_054_softball": [
+      "ddg-ycb_054_softball"
+    ],
+    "ddg-ycb_055_baseball": [
+      "ddg-ycb_055_baseball"
+    ],
+    "ddg-ycb_056_tennis_ball": [
+      "ddg-ycb_056_tennis_ball"
+    ],
+    "ddg-ycb_057_racquetball": [
+      "ddg-ycb_057_racquetball"
+    ],
+    "ddg-ycb_058_golf_ball": [
+      "ddg-ycb_058_golf_ball"
+    ],
+    "ddg-ycb_061_foam_brick": [
+      "ddg-ycb_061_foam_brick"
+    ],
+    "ddg-ycb_077_rubiks_cube": [
+      "ddg-ycb_077_rubiks_cube"
+    ],
+    "sem-aaabattery": [
+      "sem-AAABattery-a924eb3037129eaff8095890d92b7d6c"
+    ],
+    "sem-canopener": [
+      "sem-CanOpener-ef6762a35438931aec2282dd8bc87a"
+    ],
+    "sem-compass": [
+      "sem-Compass-2add5d4bbef562f578832031b48c2b4d"
+    ],
+    "sem-controller": [
+      "sem-Controller-61c6c6a47e5b9d34496c7671bf276db5"
+    ],
+    "sem-donkey": [
+      "sem-Donkey-b09e0a52bd3b1b4eab2bd7322386ffd"
+    ],
+    "sem-harp": [
+      "sem-Harp-7cc130874942f2132e41f7ed9c5f7eed"
+    ],
+    "sem-kettle": [
+      "sem-Kettle-9c5b0553b7a7088759ac5a8e79274552"
+    ],
+    "sem-mediachest": [
+      "sem-MediaChest-9ac71997e9eee1c1af5ada3edc49839"
+    ],
+    "sem-mouse": [
+      "sem-Mouse-35dc51b265375d8ec57264eb88d91b63"
+    ],
+    "sem-mug": [
+      "sem-Mug-10f6e09036350e92b3f21f1137c3c347"
+    ],
+    "sem-nintendods": [
+      "sem-NintendoDS-91003d34def2ac4a8358026595a97ae9"
+    ],
+    "sem-psp": [
+      "sem-PSP-3695689074ea272ad9a849102f04049e"
+    ],
+    "sem-sheep": [
+      "sem-Sheep-554db91bf0835764fbb35151afcb9cd5"
+    ],
+    "sem-toothbrush": [
+      "sem-Toothbrush-3fd2220368ddb07112c1524f812438c7"
+    ],
+    "sem-wallet": [
+      "sem-Wallet-52431cf438b7a1c5606b049766a67fa3"
+    ]
+  }
+}

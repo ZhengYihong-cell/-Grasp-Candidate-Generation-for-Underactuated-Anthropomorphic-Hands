@@ -51,3 +51,17 @@ V1.1.1版本说明：
   --w_joints 1.0
 
 5. python main_o7.py   --batch_size 512   --n_iter 3000   --step_size 0.005   --starting_temperature 20.0   --temperature_decay 0.998   --w_dis 1000.0   --w_pen 10.0   --w_spen 10.0   --w_fc 200.0   --w_opp 50.0   --w_joints 1.0
+
+6. python scripts/validate_grasps.py \
+  --grasp_path ../data/experiments/o7_init_sync/latest/results \
+  --object_code core-cellphone-1105c21040f11b4aec5c418afd946fad \
+  --mesh_path ../data/meshdata \
+  --gpu 0 \
+  --val_batch 128
+
+7. python scripts/validate_grasps.py \
+  --grasp_path ../data/experiments/o7_init_sync/latest/results \
+  --object_code core-cellphone-1105c21040f11b4aec5c418afd946fad \
+  --mesh_path ../data/meshdata \
+  --gpu 0 \
+  --index 0

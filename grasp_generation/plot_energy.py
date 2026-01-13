@@ -1,304 +1,69 @@
-# #!/usr/bin/env python3
-# # -*- coding: utf-8 -*-
-
-# """
-# plot_energy.py (Multi-Object Support)
-
-# 功能升级：
-# 1. 自动扫描 logs 目录下所有的 energy_trace_*.npz 文件。
-# 2. 为每个物体单独生成能量分析图。
-# 3. 自动适配任意 Batch Size。
-# 4. 输出文件名包含物体名称，方便对应。
-# """
-
-# import numpy as np
-# import matplotlib.pyplot as plt
-# import os
-# import glob
-# import argparse
-# import re
-
-# def find_all_npz(search_dir: str):
-#     """
-#     找到目录下所有的 energy_trace_*.npz 文件
-#     """
-#     pattern = os.path.join(search_dir, "**", "energy_trace_*.npz")
-#     files = glob.glob(pattern, recursive=True)
-#     files.sort(key=os.path.getmtime, reverse=True) # 按时间倒序，最新的在前
-#     return files
-
-# def as_TB(x):
-#     x = np.array(x)
-#     if x.dtype == object:
-#         # 处理可能的不规则数组
-#         try:
-#             x = np.stack([np.asarray(v, dtype=np.float32).reshape(-1) for v in x], axis=0)
-#         except:
-#             pass # 尽力而为
-#     if x.ndim == 1:
-#         x = x[:, None]
-#     return x.astype(np.float32)
-
-# def safe_path(path: str):
-#     if not os.path.exists(path):
-#         return path
-#     k = 1
-#     root, ext = os.path.splitext(path)
-#     while True:
-#         alt = f"{root}_{k}{ext}"
-#         if not os.path.exists(alt):
-#             return alt
-#         k += 1
-
-# def plot_one_panel(ax, steps, values_TB, title, color,
-#                    yscale="linear",
-#                    alpha_all=0.18,
-#                    lw_all=0.9,
-#                    lw_mean=2.4):
-#     ax.set_title(title, fontsize=10)
-#     ax.grid(True, linewidth=0.6, alpha=0.35)
-    
-#     if yscale == "log":
-#         # 简单的保护：只对正数取 log
-#         valid_mask = values_TB > 1e-9
-#         if not valid_mask.any():
-#             yscale = "linear" # 如果全是0或负，回退到线性
-    
-#     ax.set_yscale(yscale)
-
-#     # 绘制所有 batch 的细线
-#     if values_TB.shape[1] > 0:
-#         ax.plot(steps, values_TB, color=color, linewidth=lw_all, alpha=alpha_all)
-        
-#         # 绘制均值粗线
-#         mean_val = values_TB.mean(axis=1)
-#         ax.plot(steps, mean_val, color=color, linewidth=lw_mean, alpha=0.95, label="Mean")
-    
-#     ax.legend(loc="upper right", fontsize=8, frameon=False)
-
-# def process_single_file(file_path, args):
-#     """
-#     处理单个 npz 文件并画图
-#     """
-#     filename = os.path.basename(file_path)
-#     print(f"📉 正在处理: {filename}")
-    
-#     try:
-#         data = np.load(file_path, allow_pickle=True)
-#     except Exception as e:
-#         print(f"❌ 无法加载 {filename}: {e}")
-#         return
-
-#     # 提取物体名称 (假设格式 energy_trace_{OBJ_CODE}_{TIMESTAMP}.npz)
-#     # 如果不是标准格式，就用文件名做 ID
-#     obj_code = "Unknown"
-#     # 尝试正则提取
-#     match = re.search(r"energy_trace_(.*?)_(\d{8}_\d{6})", filename)
-#     if match:
-#         obj_code = match.group(1)
-#     else:
-#         # 兼容旧格式 energy_trace_{TIMESTAMP}.npz
-#         obj_code = filename.replace("energy_trace_", "").replace(".npz", "")
-
-#     if "step" not in data:
-#         print(f"⚠️  文件 {filename} 缺少 'step' 数据，跳过。")
-#         return
-
-#     steps = data["step"].astype(np.int32)
-    
-#     # 读取权重
-#     weights = data["weights"].item() if "weights" in data else {}
-    
-#     # 检查字段
-#     needed = ["E_pen", "E_dis", "E_fc", "E_spen", "E_joints"]
-#     for k in needed:
-#         if k not in data.files:
-#             print(f"⚠️  文件 {filename} 缺少字段 {k}，跳过。")
-#             return
-
-#     # 读取数据 (T, B)
-#     E_pen    = as_TB(data["E_pen"])
-#     E_dis    = as_TB(data["E_dis"])
-#     E_fc     = as_TB(data["E_fc"])
-#     E_spen   = as_TB(data["E_spen"])
-#     E_joints = as_TB(data["E_joints"])
-
-#     batch_size = E_pen.shape[1]
-    
-#     # Total Raw
-#     Total_raw = E_pen + E_dis + E_fc + E_spen + E_joints
-
-#     # Weights
-#     w_pen    = float(weights.get("w_pen", 1.0))
-#     w_dis    = float(weights.get("w_dis", 1.0))
-#     w_fc     = float(weights.get("w_fc", 1.0))
-#     w_spen   = float(weights.get("w_spen", 1.0))
-#     w_joints = float(weights.get("w_joints", 1.0))
-
-#     # Weighted Components
-#     W_pen    = E_pen * w_pen
-#     W_dis    = E_dis * w_dis
-#     W_fc     = E_fc  * w_fc
-#     W_spen   = E_spen * w_spen
-#     W_joints = E_joints * w_joints
-#     Total_w  = W_pen + W_dis + W_fc + W_spen + W_joints
-
-#     # --- 绘图 ---
-#     fig, axes = plt.subplots(3, 4, figsize=(args.fig_w, args.fig_h), squeeze=False)
-    
-#     # 标题包含物体名和 Batch Size
-#     fig.suptitle(
-#         f"Object: {obj_code} | Batch={batch_size} | {filename}\n"
-#         f"Weights: w_pen={w_pen:g}, w_dis={w_dis:g}, w_fc={w_fc:g}",
-#         fontsize=13, fontweight='bold'
-#     )
-
-#     C_TOTAL = "black"
-#     C_PEN   = "red"
-#     C_DIS   = "blue"
-#     C_FC    = "green"
-#     C_SPEN  = "magenta"
-#     C_JOINT = "cyan"
-
-#     panels = [
-#         ("Total RAW",    Total_raw, C_TOTAL, "linear"),
-#         ("E_pen RAW",    E_pen,     C_PEN,   args.yscale_raw),
-#         ("E_dis RAW",    E_dis,     C_DIS,   args.yscale_raw),
-#         ("E_fc RAW",     E_fc,      C_FC,    args.yscale_raw),
-
-#         ("E_spen RAW",   E_spen,    C_SPEN,  args.yscale_raw),
-#         ("E_joints RAW", E_joints,  C_JOINT, args.yscale_raw),
-#         ("Total WEIGHTED", Total_w, C_TOTAL, "linear"),
-#         (f"w_pen*E_pen (x{w_pen:g})", W_pen, C_PEN, args.yscale_weighted),
-
-#         (f"w_dis*E_dis (x{w_dis:g})", W_dis, C_DIS, args.yscale_weighted),
-#         (f"w_fc*E_fc (x{w_fc:g})",    W_fc,  C_FC,  args.yscale_weighted),
-#         (f"w_spen*E_spen (x{w_spen:g})", W_spen, C_SPEN, args.yscale_weighted),
-#         (f"w_joints*E_joints (x{w_joints:g})", W_joints, C_JOINT, args.yscale_weighted),
-#     ]
-
-#     for idx, (title, vTB, color, yscale) in enumerate(panels):
-#         r = idx // 4
-#         c = idx % 4
-#         plot_one_panel(
-#             axes[r][c], steps, vTB, title=title, color=color, yscale=yscale,
-#             alpha_all=args.alpha_all, lw_all=args.lw_all, lw_mean=args.lw_mean
-#         )
-
-#     plt.tight_layout(rect=[0, 0.02, 1, 0.90])
-
-#     # 保存图片
-#     if args.out_dir is None:
-#         out_dir = os.path.dirname(file_path)
-#     else:
-#         out_dir = args.out_dir
-#     os.makedirs(out_dir, exist_ok=True)
-    
-#     # 图片名包含物体名
-#     out_png_name = filename.replace(".npz", ".png")
-#     if "energy_grid" not in out_png_name:
-#         out_png_name = "plot_" + out_png_name
-        
-#     out_png = os.path.join(out_dir, out_png_name)
-#     # out_png = safe_path(out_png) # 覆盖旧的也没关系，或者打开 safe_path
-    
-#     fig.savefig(out_png, dpi=150)
-#     plt.close(fig)
-#     print(f"   ✅ 已保存: {out_png}")
-
-
-# def main():
-#     ap = argparse.ArgumentParser()
-#     ap.add_argument("--exp_name", type=str, default="o7_init_sync")
-#     ap.add_argument("--log_dir", type=str, default=None, help="手动指定目录")
-#     ap.add_argument("--out_dir", type=str, default=None)
-
-#     ap.add_argument("--yscale_raw", type=str, default="linear", choices=["linear", "log"])
-#     ap.add_argument("--yscale_weighted", type=str, default="linear", choices=["linear", "log"])
-    
-#     ap.add_argument("--alpha_all", type=float, default=0.15)
-#     ap.add_argument("--lw_all", type=float, default=0.8)
-#     ap.add_argument("--lw_mean", type=float, default=2.0)
-#     ap.add_argument("--fig_w", type=float, default=22.0)
-#     ap.add_argument("--fig_h", type=float, default=10.5)
-
-#     args = ap.parse_args()
-
-#     # 1. 确定目录
-#     this_dir = os.path.dirname(os.path.abspath(__file__)) 
-#     repo_root = os.path.dirname(this_dir)                 
-    
-#     if args.log_dir is None:
-#         search_root = os.path.join(repo_root, "data", "experiments", args.exp_name, "latest", "logs")
-#     else:
-#         search_root = args.log_dir
-
-#     if not os.path.exists(search_root):
-#         print(f"❌ 目录不存在: {search_root}")
-#         return
-
-#     # 2. 找所有文件
-#     print(f"📂 正在扫描目录: {search_root}")
-#     files = find_all_npz(search_root)
-    
-#     if not files:
-#         print("❌ 未找到任何 energy_trace_*.npz 文件。")
-#         return
-
-#     print(f"🔍 找到 {len(files)} 个能量记录文件，开始绘图...")
-
-#     # 3. 循环处理
-#     for f in files:
-#         process_single_file(f, args)
-
-#     print("\n✅ 所有绘图任务完成！")
-
-# if __name__ == "__main__":
-#     main()
-
-
-
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
 """
-plot_energy.py (Multi-Object Support + E_opp)
+plot_energy.py (Auto Terms + Stable Colors)
 
-功能升级：
-1. 自动扫描 logs 目录下所有的 energy_trace_*.npz 文件。
-2. 为每个物体单独生成能量分析图。
-3. 自动适配任意 Batch Size。
-4. 输出文件名包含物体名称，方便对应。
-5. [新增] 支持绘制 E_opp (对指约束能量)。
+特性：
+1) 自动扫描 logs 下 energy_trace_*.npz
+2) 自动识别所有 E_* 能量项（新增 E_syn / E_thumb_dis / E_thumb_cov 无需改脚本）
+3) 自动从 weights 中匹配对应权重 w_*
+4) 自动排版子图数量
+5) 兼容不规则 array / object dtype / 任意 batch
+6) 输出文件名包含物体名称
+7) ✅ 不同能量项不同颜色；同一能量项 RAW/WEIGHTED 同色；Total 用黑色
 """
 
-import numpy as np
-import matplotlib.pyplot as plt
 import os
+import re
 import glob
 import argparse
-import re
+import numpy as np
+import matplotlib.pyplot as plt
 
-def find_all_npz(search_dir: str):
-    """
-    找到目录下所有的 energy_trace_*.npz 文件
-    """
+
+def find_all_npz(search_dir: str, newest_first=True):
     pattern = os.path.join(search_dir, "**", "energy_trace_*.npz")
     files = glob.glob(pattern, recursive=True)
-    files.sort(key=os.path.getmtime, reverse=True) # 按时间倒序，最新的在前
+    if newest_first:
+        files.sort(key=os.path.getmtime, reverse=True)
+    else:
+        files.sort()
     return files
 
+
 def as_TB(x):
-    x = np.array(x)
+    """把能量数组统一成 (T,B) float32."""
+    x = np.array(x, dtype=object) if isinstance(x, list) else np.array(x)
     if x.dtype == object:
-        # 处理可能的不规则数组
+        rows = []
+        for v in x:
+            v = np.asarray(v, dtype=np.float32).reshape(-1)
+            rows.append(v)
         try:
-            x = np.stack([np.asarray(v, dtype=np.float32).reshape(-1) for v in x], axis=0)
-        except:
-            pass # 尽力而为
+            x = np.stack(rows, axis=0)
+        except Exception:
+            x = np.array([float(np.asarray(v).reshape(-1)[0]) for v in x], dtype=np.float32)[:, None]
     if x.ndim == 1:
         x = x[:, None]
     return x.astype(np.float32)
+
+
+def safe_weights_item(w):
+    if isinstance(w, dict):
+        return w
+    try:
+        return w.item()
+    except Exception:
+        return {}
+
+
+def extract_obj_code(filename: str):
+    m = re.search(r"energy_trace_(.*?)_(\d{8}_\d{6})", filename)
+    if m:
+        return m.group(1)
+    return filename.replace("energy_trace_", "").replace(".npz", "")
+
 
 def plot_one_panel(ax, steps, values_TB, title, color,
                    yscale="linear",
@@ -307,171 +72,136 @@ def plot_one_panel(ax, steps, values_TB, title, color,
                    lw_mean=2.4):
     ax.set_title(title, fontsize=10)
     ax.grid(True, linewidth=0.6, alpha=0.35)
-    
+
     if yscale == "log":
-        # 简单的保护：只对正数取 log
-        valid_mask = values_TB > 1e-9
-        if not valid_mask.any():
-            yscale = "linear" # 如果全是0或负，回退到线性
-    
+        if np.all(values_TB <= 1e-12):
+            yscale = "linear"
     ax.set_yscale(yscale)
 
-    # 绘制所有 batch 的细线
-    if values_TB.shape[1] > 0:
-        ax.plot(steps, values_TB, color=color, linewidth=lw_all, alpha=alpha_all)
-        
-        # 绘制均值粗线
-        mean_val = values_TB.mean(axis=1)
-        ax.plot(steps, mean_val, color=color, linewidth=lw_mean, alpha=0.95, label="Mean")
-    
+    ax.plot(steps, values_TB, color=color, linewidth=lw_all, alpha=alpha_all)
+    mean_val = values_TB.mean(axis=1)
+    ax.plot(steps, mean_val, color=color, linewidth=lw_mean, alpha=0.95, label="Mean")
     ax.legend(loc="upper right", fontsize=8, frameon=False)
 
+
+def build_color_map(E_keys_sorted):
+    cmap = plt.get_cmap("tab20")
+    color_map = {}
+    for i, k in enumerate(E_keys_sorted):
+        color_map[k] = cmap(i % 20)
+    return color_map
+
+
 def process_single_file(file_path, args):
-    """
-    处理单个 npz 文件并画图
-    """
     filename = os.path.basename(file_path)
-    print(f"📉 正在处理: {filename}")
-    
+    print(f"📉 处理: {filename}")
+
     try:
         data = np.load(file_path, allow_pickle=True)
     except Exception as e:
         print(f"❌ 无法加载 {filename}: {e}")
         return
 
-    # 提取物体名称
-    obj_code = "Unknown"
-    match = re.search(r"energy_trace_(.*?)_(\d{8}_\d{6})", filename)
-    if match:
-        obj_code = match.group(1)
-    else:
-        obj_code = filename.replace("energy_trace_", "").replace(".npz", "")
-
-    if "step" not in data:
-        print(f"⚠️  文件 {filename} 缺少 'step' 数据，跳过。")
+    if "step" not in data.files:
+        print(f"⚠️ 缺少 step，跳过: {filename}")
         return
 
     steps = data["step"].astype(np.int32)
-    weights = data["weights"].item() if "weights" in data else {}
-    
-    # 基本字段检查
-    needed = ["E_pen", "E_dis", "E_fc", "E_spen", "E_joints"]
-    for k in needed:
-        if k not in data.files:
-            print(f"⚠️  文件 {filename} 缺少字段 {k}，跳过。")
-            return
+    obj_code = extract_obj_code(filename)
+    weights = safe_weights_item(data["weights"]) if "weights" in data.files else {}
 
-    # 读取数据 (T, B)
-    E_pen    = as_TB(data["E_pen"])
-    E_dis    = as_TB(data["E_dis"])
-    E_fc     = as_TB(data["E_fc"])
-    E_spen   = as_TB(data["E_spen"])
-    E_joints = as_TB(data["E_joints"])
-    
-    # [新增] 尝试读取 E_opp，兼容旧文件
-    if "E_opp" in data.files:
-        E_opp = as_TB(data["E_opp"])
-    else:
-        E_opp = np.zeros_like(E_pen) # 旧文件没有 E_opp，填 0
+    # 自动识别所有 E_* 项
+    E_keys = [k for k in data.files if k.startswith("E_")]
+    if not E_keys:
+        print(f"⚠️ 未发现任何 E_* 字段，跳过: {filename}")
+        return
 
-    batch_size = E_pen.shape[1]
-    
-    # Total Raw (包含 E_opp)
-    Total_raw = E_pen + E_dis + E_fc + E_spen + E_joints + E_opp
+    E = {}
+    for k in E_keys:
+        try:
+            E[k] = as_TB(data[k])
+        except Exception as e:
+            print(f"⚠️ 读取 {k} 失败，跳过该项: {e}")
+            continue
+    if not E:
+        print(f"⚠️ 所有 E_* 都无法读取，跳过: {filename}")
+        return
 
-    # Weights
-    w_pen    = float(weights.get("w_pen", 1.0))
-    w_dis    = float(weights.get("w_dis", 1.0))
-    w_fc     = float(weights.get("w_fc", 1.0))
-    w_spen   = float(weights.get("w_spen", 1.0))
-    w_joints = float(weights.get("w_joints", 1.0))
-    w_opp    = float(weights.get("w_opp", 1.0)) # [新增]
+    any_key = next(iter(E.keys()))
+    batch_size = E[any_key].shape[1]
 
-    # Weighted Components
-    W_pen    = E_pen * w_pen
-    W_dis    = E_dis * w_dis
-    W_fc     = E_fc  * w_fc
-    W_spen   = E_spen * w_spen
-    W_joints = E_joints * w_joints
-    W_opp    = E_opp * w_opp # [新增]
-    
-    Total_w  = W_pen + W_dis + W_fc + W_spen + W_joints + W_opp
-
-    # --- 绘图 ---
-    # 改为 4行 4列，共 16 个位置，足够放下所有图
-    fig, axes = plt.subplots(4, 4, figsize=(args.fig_w, args.fig_h * 1.3), squeeze=False)
-    
-    fig.suptitle(
-        f"Object: {obj_code} | Batch={batch_size} | {filename}\n"
-        f"Weights: w_pen={w_pen:g}, w_dis={w_dis:g}, w_fc={w_fc:g}, w_opp={w_opp:g}",
-        fontsize=13, fontweight='bold'
-    )
-
-    C_TOTAL = "black"
-    C_PEN   = "red"
-    C_DIS   = "blue"
-    C_FC    = "green"
-    C_SPEN  = "magenta"
-    C_JOINT = "cyan"
-    C_OPP   = "orange" # [新增颜色]
-
-    # 定义面板顺序 (Title, Data, Color, Scale)
-    panels = [
-        # Row 1: Raw Basics
-        ("Total RAW",    Total_raw, C_TOTAL, "linear"),
-        ("E_pen RAW",    E_pen,     C_PEN,   args.yscale_raw),
-        ("E_dis RAW",    E_dis,     C_DIS,   args.yscale_raw),
-        ("E_fc RAW",     E_fc,      C_FC,    args.yscale_raw),
-
-        # Row 2: Raw Others
-        ("E_spen RAW",   E_spen,    C_SPEN,  args.yscale_raw),
-        ("E_joints RAW", E_joints,  C_JOINT, args.yscale_raw),
-        ("E_opp RAW",    E_opp,     C_OPP,   args.yscale_raw), # [新增]
-        ("Total WEIGHTED", Total_w, C_TOTAL, "linear"),
-
-        # Row 3: Weighted Basics
-        (f"w_pen*E_pen (x{w_pen:g})", W_pen, C_PEN, args.yscale_weighted),
-        (f"w_dis*E_dis (x{w_dis:g})", W_dis, C_DIS, args.yscale_weighted),
-        (f"w_fc*E_fc (x{w_fc:g})",    W_fc,  C_FC,  args.yscale_weighted),
-        (f"w_spen*E_spen (x{w_spen:g})", W_spen, C_SPEN, args.yscale_weighted),
-
-        # Row 4: Weighted Others
-        (f"w_joints*E_joints (x{w_joints:g})", W_joints, C_JOINT, args.yscale_weighted),
-        (f"w_opp*E_opp (x{w_opp:g})",          W_opp,    C_OPP,   args.yscale_weighted), # [新增]
-        # 空位预留
+    priority = [
+        "E_fc", "E_dis", "E_pen", "E_spen", "E_joints",
+        "E_opp", "E_syn", "E_thumb_dis", "E_thumb_cov"
     ]
 
-    # 遍历画图
-    for idx, (title, vTB, color, yscale) in enumerate(panels):
-        r = idx // 4
-        c = idx % 4
+    def sort_key(k):
+        if k in priority:
+            return (0, priority.index(k))
+        return (1, k)
+
+    E_sorted = sorted(E.keys(), key=sort_key)
+
+    color_map = build_color_map(E_sorted)
+    C_TOTAL_RAW = "black"
+    C_TOTAL_W = "black"
+
+    Total_raw = None
+    for k in E_sorted:
+        Total_raw = E[k] if Total_raw is None else (Total_raw + E[k])
+
+    W = {}
+    Total_w = np.zeros_like(Total_raw)
+    weight_lines = []
+    for k in E_sorted:
+        wname = "w_" + k[2:]  # E_pen -> w_pen
+        wval = float(weights.get(wname, 1.0))
+        W[k] = E[k] * wval
+        Total_w += W[k]
+        weight_lines.append(f"{wname}={wval:g}")
+
+    panels = []
+    panels.append(("Total RAW", Total_raw, args.yscale_total, C_TOTAL_RAW))
+    for k in E_sorted:
+        panels.append((f"{k} RAW", E[k], args.yscale_raw, color_map[k]))
+
+    panels.append(("Total WEIGHTED", Total_w, args.yscale_total, C_TOTAL_W))
+    for k in E_sorted:
+        wname = "w_" + k[2:]
+        wval = float(weights.get(wname, 1.0))
+        panels.append((f"{wname}*{k} (x{wval:g})", W[k], args.yscale_weighted, color_map[k]))
+
+    n = len(panels)
+    ncol = args.ncol if args.ncol > 0 else 4
+    nrow = int(np.ceil(n / ncol))
+    fig_w = args.fig_w
+    fig_h = args.fig_h_per_row * nrow
+    fig, axes = plt.subplots(nrow, ncol, figsize=(fig_w, fig_h), squeeze=False)
+
+    show_weights = ", ".join(weight_lines[:10]) + (" ..." if len(weight_lines) > 10 else "")
+    fig.suptitle(
+        f"Object: {obj_code} | Batch={batch_size}\n{filename}\nWeights: {show_weights}",
+        fontsize=13, fontweight="bold"
+    )
+
+    for i, (title, vTB, yscale, color) in enumerate(panels):
+        r = i // ncol
+        c = i % ncol
         plot_one_panel(
             axes[r][c], steps, vTB, title=title, color=color, yscale=yscale,
             alpha_all=args.alpha_all, lw_all=args.lw_all, lw_mean=args.lw_mean
         )
 
-    # 隐藏多余的子图
-    total_panels = len(panels)
-    for idx in range(total_panels, 16):
-        r = idx // 4
-        c = idx % 4
-        axes[r][c].axis('off')
+    for i in range(n, nrow * ncol):
+        r = i // ncol
+        c = i % ncol
+        axes[r][c].axis("off")
 
-    plt.tight_layout(rect=[0, 0.02, 1, 0.95])
+    plt.tight_layout(rect=[0, 0.02, 1, 0.92])
 
-    # 保存图片
-    if args.out_dir is None:
-        out_dir = os.path.dirname(file_path)
-    else:
-        out_dir = args.out_dir
+    out_dir = args.out_dir if args.out_dir else os.path.dirname(file_path)
     os.makedirs(out_dir, exist_ok=True)
-    
-    out_png_name = filename.replace(".npz", ".png")
-    if "energy_grid" not in out_png_name:
-        out_png_name = "plot_" + out_png_name
-        
-    out_png = os.path.join(out_dir, out_png_name)
-    
+    out_png = os.path.join(out_dir, "plot_" + filename.replace(".npz", ".png"))
     fig.savefig(out_png, dpi=150)
     plt.close(fig)
     print(f"   ✅ 已保存: {out_png}")
@@ -479,50 +209,54 @@ def process_single_file(file_path, args):
 
 def main():
     ap = argparse.ArgumentParser()
-    # 默认实验名和你当前运行的一致
     ap.add_argument("--exp_name", type=str, default="o7_init_sync")
-    ap.add_argument("--log_dir", type=str, default=None, help="手动指定目录")
-    ap.add_argument("--out_dir", type=str, default=None)
+    ap.add_argument("--log_dir", type=str, default=None, help="手动指定 logs 目录")
+    ap.add_argument("--out_dir", type=str, default=None, help="输出目录（默认同 logs）")
 
     ap.add_argument("--yscale_raw", type=str, default="linear", choices=["linear", "log"])
     ap.add_argument("--yscale_weighted", type=str, default="linear", choices=["linear", "log"])
-    
+    ap.add_argument("--yscale_total", type=str, default="linear", choices=["linear", "log"])
+
     ap.add_argument("--alpha_all", type=float, default=0.15)
     ap.add_argument("--lw_all", type=float, default=0.8)
-    ap.add_argument("--lw_mean", type=float, default=2.0)
+    ap.add_argument("--lw_mean", type=float, default=2.2)
+
+    ap.add_argument("--ncol", type=int, default=4)
     ap.add_argument("--fig_w", type=float, default=22.0)
-    ap.add_argument("--fig_h", type=float, default=14.0) # 增加高度以适应 4行
+    ap.add_argument("--fig_h_per_row", type=float, default=3.6)
+
+    ap.add_argument("--max_files", type=int, default=0, help="最多处理多少个 npz（0=全部）")
+    ap.add_argument("--oldest_first", action="store_true", help="按时间正序处理（默认最新优先）")
 
     args = ap.parse_args()
 
-    # 1. 确定目录
-    this_dir = os.path.dirname(os.path.abspath(__file__)) 
-    repo_root = os.path.dirname(this_dir)                 
-    
+    this_dir = os.path.dirname(os.path.abspath(__file__))
+    repo_root = os.path.dirname(this_dir)
     if args.log_dir is None:
         search_root = os.path.join(repo_root, "data", "experiments", args.exp_name, "latest", "logs")
     else:
         search_root = args.log_dir
 
     if not os.path.exists(search_root):
-        print(f"❌ 目录不存在: {search_root}")
+        print(f"❌ logs 目录不存在: {search_root}")
         return
 
-    # 2. 找所有文件
-    print(f"📂 正在扫描目录: {search_root}")
-    files = find_all_npz(search_root)
-    
+    print(f"📂 扫描目录: {search_root}")
+    files = find_all_npz(search_root, newest_first=(not args.oldest_first))
     if not files:
-        print("❌ 未找到任何 energy_trace_*.npz 文件。")
+        print("❌ 未找到 energy_trace_*.npz")
         return
+
+    if args.max_files > 0:
+        files = files[:args.max_files]
 
     print(f"🔍 找到 {len(files)} 个能量记录文件，开始绘图...")
 
-    # 3. 循环处理
     for f in files:
         process_single_file(f, args)
 
-    print("\n✅ 所有绘图任务完成！")
+    print("\n✅ 绘图完成！")
+
 
 if __name__ == "__main__":
     main()

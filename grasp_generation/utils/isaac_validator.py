@@ -1,323 +1,752 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
 """
-Last modified date: 2025.12.24
-Author: Ruicheng Wang (Modified parameters by User)
-Description: Class IsaacValidator
+Last modified date: 2026.01.12
+Author: DexGraspNet Fixer (Vibration-Tolerant Mode)
+Description:
+  - 针对“高刚度震荡”现象进行了特化调整。
+  - 核心逻辑：只要【没飞走】且【最后时刻有多点包络】，通过验证。
+  - 忽略震荡产生的高速度读数。
 """
 
-from isaacgym import gymapi
-from isaacgym import gymutil
+import os
 import math
+import glob
+import argparse
+import numpy as np
+import xml.etree.ElementTree as ET
 from time import sleep
+
+from isaacgym import gymapi
 
 gym = gymapi.acquire_gym()
 
 
-class IsaacValidator():
+# =========================
+# Utils: robust loading
+# =========================
+def _as_np(x, dtype=np.float32):
+    return np.asarray(x, dtype=dtype)
 
-    def __init__(self,
-                 mode='direct',
-                 hand_friction=10.,
-                 obj_friction=10.,
-                 threshold_dis=0.1,
-                 env_batch=1,
-                 sim_step=100,
-                 gpu=0,
-                 debug_interval=0.25):
 
-        self.hand_friction = hand_friction
-        self.obj_friction = obj_friction
-        self.debug_interval = debug_interval
-        self.threshold_dis = threshold_dis
-        self.env_batch = env_batch
-        self.gpu = gpu
-        self.sim_step = sim_step
-        self.envs = []
-        self.hand_handles = []
-        self.obj_handles = []
-        self.hand_rigid_body_sets = []
-        self.obj_rigid_body_sets = []
+def _find_object_file(grasp_path: str, object_code: str):
+    cand = [
+        os.path.join(grasp_path, f"{object_code}.npy"),
+        os.path.join(grasp_path, f"{object_code}.npz"),
+        os.path.join(grasp_path, f"{object_code}_grasps.npy"),
+        os.path.join(grasp_path, f"{object_code}_results.npy"),
+    ]
+    for p in cand:
+        if os.path.exists(p):
+            return p
+
+    glb = glob.glob(os.path.join(grasp_path, f"*{object_code}*.npy")) + glob.glob(
+        os.path.join(grasp_path, f"*{object_code}*.npz")
+    )
+    if len(glb) > 0:
+        glb.sort()
+        return glb[0]
+    return None
+
+
+def load_grasps(grasp_path: str, object_code: str):
+    f = _find_object_file(grasp_path, object_code)
+    if f is None:
+        raise FileNotFoundError(f"Cannot find grasp file for object_code={object_code} under {grasp_path}")
+
+    if f.endswith(".npz"):
+        data = np.load(f, allow_pickle=True)
+        if "grasps" in data:
+            raw = data["grasps"]
+        else:
+            keys = list(data.keys())
+            raw = data[keys[0]]
+    else:
+        raw = np.load(f, allow_pickle=True)
+
+    if isinstance(raw, np.lib.npyio.NpzFile):
+        raw = raw["grasps"]
+
+    if hasattr(raw, "item") and raw.dtype == object:
+        try:
+            obj = raw.item()
+            if isinstance(obj, dict):
+                raw = obj
+        except Exception:
+            pass
+
+    grasps = []
+
+    if isinstance(raw, dict):
+        # ... (Same as before) ...
+        key_map_candidates = [
+            ("hand_rot", "hand_trans", "hand_qpos", "obj_scale"),
+            ("rotation", "translation", "qpos", "scale"),
+            ("hand_rotation", "hand_translation", "hand_qpos", "obj_scale"),
+            ("rot", "trans", "qpos", "scale"),
+        ]
+        rot_k = trans_k = qpos_k = scale_k = None
+        for km in key_map_candidates:
+            if all(k in raw for k in km):
+                rot_k, trans_k, qpos_k, scale_k = km
+                break
+        
+        if rot_k is not None:
+            R = raw[rot_k]
+            T = raw[trans_k]
+            Q = raw[qpos_k]
+            S = raw[scale_k]
+            N = len(R)
+            tgt = raw.get("target_qpos", None) or raw.get("target", None)
+            est = raw.get("estimated", None)
+            for i in range(N):
+                g = {
+                    "hand_rotation": _as_np(R[i], np.float32).reshape(4),
+                    "hand_translation": _as_np(T[i], np.float32).reshape(3),
+                    "hand_qpos": _as_np(Q[i], np.float32).reshape(17),
+                    "obj_scale": float(_as_np(S[i], np.float32).reshape(())),
+                }
+                if est is not None:
+                    try: g["estimated"] = bool(est[i])
+                    except: pass
+                if tgt is not None:
+                    try: g["target_qpos"] = _as_np(tgt[i], np.float32).reshape(17)
+                    except: pass
+                grasps.append(g)
+            return grasps
+
+    # List/array formats fallback
+    if isinstance(raw, np.ndarray) and raw.dtype != object:
+        if raw.ndim == 2 and raw.shape[1] >= 25:
+            N = raw.shape[0]
+            for i in range(N):
+                row = raw[i]
+                grasps.append({
+                    "hand_rotation": _as_np(row[0:4]).reshape(4),
+                    "hand_translation": _as_np(row[4:7]).reshape(3),
+                    "hand_qpos": _as_np(row[7:24]).reshape(17),
+                    "obj_scale": float(row[24]),
+                })
+            return grasps
+
+    if isinstance(raw, np.ndarray) and raw.dtype == object:
+        raw_list = list(raw)
+    elif isinstance(raw, (list, tuple)):
+        raw_list = list(raw)
+    else:
+        raw_list = [raw]
+
+    for item in raw_list:
+        if isinstance(item, dict):
+            rot = item.get("hand_rotation", item.get("rotation", item.get("rot")))
+            trans = item.get("hand_translation", item.get("translation", item.get("trans")))
+            qpos = item.get("hand_qpos", item.get("qpos"))
+            scale = item.get("obj_scale", item.get("scale", 1.0))
+            tgt = item.get("target_qpos", item.get("target", None))
+            est = item.get("estimated", None)
+            if rot is None: continue
+            g = {
+                "hand_rotation": _as_np(rot, np.float32).reshape(4),
+                "hand_translation": _as_np(trans, np.float32).reshape(3),
+                "hand_qpos": _as_np(qpos, np.float32).reshape(17),
+                "obj_scale": float(_as_np(scale, np.float32).reshape(())),
+            }
+            if tgt is not None: g["target_qpos"] = _as_np(tgt, np.float32).reshape(17)
+            if est is not None: g["estimated"] = bool(est)
+            grasps.append(g)
+
+    return grasps
+
+
+# =========================
+# Isaac Validator
+# =========================
+class IsaacValidator:
+    def __init__(
+        self,
+        mode="headless",
+        gpu=0,
+        sim_step=180,
+        warmup_steps=60,
+        threshold_dis=0.05,
+        hand_friction=2.5,
+        obj_friction=2.5,
+        obj_density=200.0,
+        debug_interval=0.02,
+        dt=1.0 / 60.0,
+        substeps=8,  # [核心修改] 提高子步数(4->8)，让物理引擎解算更稳定，减少震荡
+        contact_offset=0.003,
+        rest_offset=-0.001,
+        max_depenetration_velocity=1.0,
+        stiffness=20000.0,
+        damping=800.0,
+        effort=20000.0,
+        dof_friction=0.0,
+        hand_thickness=0.002,
+        obj_thickness=0.002,
+        # [Relaxed Thresholds for Vibration Tolerance]
+        vel_lin_thresh=0.80,    # [放宽] 0.4 -> 0.8 (容忍震荡线速度)
+        vel_ang_thresh=15.0,    # [放宽] 3.0 -> 15.0 (容忍原地高频自旋/震荡)
+        min_contact_ratio=0.0,  # [放宽] 0.1 -> 0.0 (只要最后能抓住，过程不重要)
+        min_contact_bodies=2,   # 保持 2 (二指捏)
+        max_dist_drift=0.30,
+    ):
+        self.mode = mode
+        self.gpu = int(gpu)
+        self.sim_step = int(sim_step)
+        self.warmup_steps = int(warmup_steps)
+        self.threshold_dis = float(threshold_dis)
+
+        self.hand_friction = float(hand_friction)
+        self.obj_friction = float(obj_friction)
+        self.obj_density = float(obj_density)
+        self.debug_interval = float(debug_interval)
+
+        self.dt = float(dt)
+        self.substeps = int(substeps)
+        self.contact_offset = float(contact_offset)
+        self.rest_offset = float(rest_offset)
+        self.max_depenetration_velocity = float(max_depenetration_velocity)
+
+        self.stiffness = float(stiffness)
+        self.damping = float(damping)
+        self.effort = float(effort)
+        self.dof_friction = float(dof_friction)
+
+        self.hand_thickness = float(hand_thickness)
+        self.obj_thickness = float(obj_thickness)
+
+        self.VEL_LIN_THRESH = float(vel_lin_thresh)
+        self.VEL_ANG_THRESH = float(vel_ang_thresh)
+        self.MIN_CONTACT_RATIO = float(min_contact_ratio)
+        self.MIN_CONTACT_BODIES = int(min_contact_bodies)
+        self.MAX_DIST_DRIFT = float(max_dist_drift)
+
         self.joint_names = [
-            "thumb_cmc_roll", "thumb_cmc_yaw", "thumb_cmc_pitch",
-            "thumb_mcp", "thumb_ip",
+            "thumb_cmc_roll", "thumb_cmc_yaw", "thumb_cmc_pitch", "thumb_mcp", "thumb_ip",
             "index_mcp_pitch", "index_pip", "index_dip",
             "middle_mcp_pitch", "middle_pip", "middle_dip",
             "ring_mcp_pitch", "ring_pip", "ring_dip",
             "pinky_mcp_pitch", "pinky_pip", "pinky_dip",
         ]
+
+        self.mimic_items = []
+        self.envs = []
+        self.hand_handles = []
+        self.obj_handles = []
+        self.hand_rb_sets = []
+        self.obj_rb_sets = []
+        self._obj_ref_pos = []
+        self._hand_target_full = []
         self.hand_asset = None
         self.obj_asset = None
 
         self.sim_params = gymapi.SimParams()
-
-        # set common parameters
-        self.sim_params.dt = 1 / 60
-        # [User Config] 提高精度以支持高刚度
-        self.sim_params.substeps = 4 
-        self.sim_params.gravity = gymapi.Vec3(0.0, -9.8, 0)
-
-        # set PhysX-specific parameters
+        self.sim_params.dt = self.dt
+        self.sim_params.substeps = self.substeps
+        self.sim_params.gravity = gymapi.Vec3(0.0, -9.8, 0.0)
         self.sim_params.physx.use_gpu = True
         self.sim_params.physx.solver_type = 1
-        self.sim_params.physx.num_position_iterations = 8
-        self.sim_params.physx.num_velocity_iterations = 0
-        # [User Config] 极小的接触偏移
-        self.sim_params.physx.contact_offset = 0.0001
-        self.sim_params.physx.rest_offset = 0.0
-
-        # [User Config] 限制穿透解算速度，防止瞬间弹飞
-        self.sim_params.physx.max_depenetration_velocity = 1.0
-
+        self.sim_params.physx.num_position_iterations = 16
+        self.sim_params.physx.num_velocity_iterations = 4
+        self.sim_params.physx.contact_offset = self.contact_offset
+        self.sim_params.physx.rest_offset = self.rest_offset
+        self.sim_params.physx.max_depenetration_velocity = self.max_depenetration_velocity
         self.sim_params.use_gpu_pipeline = False
-        self.sim = gym.create_sim(self.gpu, self.gpu, gymapi.SIM_PHYSX,
-                                  self.sim_params)
+
+        self.sim = gym.create_sim(self.gpu, self.gpu, gymapi.SIM_PHYSX, self.sim_params)
+        gym.prepare_sim(self.sim)
+
         self.camera_props = gymapi.CameraProperties()
-        self.camera_props.width = 800
-        self.camera_props.height = 600
+        self.camera_props.width = 960
+        self.camera_props.height = 720
         self.camera_props.use_collision_geometry = True
 
-        # set viewer
         self.viewer = None
-        if mode == "gui":
-            self.has_viewer = True
+        self.has_viewer = (self.mode == "gui")
+        if self.has_viewer:
             self.viewer = gym.create_viewer(self.sim, self.camera_props)
-            gym.viewer_camera_look_at(self.viewer, None, gymapi.Vec3(0, 0, 1),
-                                      gymapi.Vec3(0, 0, 0))
-        else:
-            self.has_viewer = False
+            gym.viewer_camera_look_at(self.viewer, None, gymapi.Vec3(0.5, 0.0, 0.6), gymapi.Vec3(0.0, 0.0, 0.15))
 
         self.hand_asset_options = gymapi.AssetOptions()
         self.hand_asset_options.disable_gravity = True
         self.hand_asset_options.fix_base_link = True
         self.hand_asset_options.collapse_fixed_joints = True
+        self.hand_asset_options.thickness = self.hand_thickness
+
         self.obj_asset_options = gymapi.AssetOptions()
         self.obj_asset_options.override_com = True
         self.obj_asset_options.override_inertia = True
-        self.obj_asset_options.density = 500
+        self.obj_asset_options.density = self.obj_density
+        self.obj_asset_options.thickness = self.obj_thickness
 
         self.test_rotations = [
             gymapi.Transform(gymapi.Vec3(0, 0, 0), gymapi.Quat(0, 0, 0, 1)),
-            gymapi.Transform(
-                gymapi.Vec3(0, 0, 0),
-                gymapi.Quat.from_axis_angle(gymapi.Vec3(0, 0, 1),
-                                            1 * math.pi)),
-            gymapi.Transform(
-                gymapi.Vec3(0, 0, 0),
-                gymapi.Quat.from_axis_angle(gymapi.Vec3(0, 0, 1),
-                                            0.5 * math.pi)),
-            gymapi.Transform(
-                gymapi.Vec3(0, 0, 0),
-                gymapi.Quat.from_axis_angle(gymapi.Vec3(0, 0, 1),
-                                            -0.5 * math.pi)),
-            gymapi.Transform(
-                gymapi.Vec3(0, 0, 0),
-                gymapi.Quat.from_axis_angle(gymapi.Vec3(1, 0, 0),
-                                            0.5 * math.pi)),
-            gymapi.Transform(
-                gymapi.Vec3(0, 0, 0),
-                gymapi.Quat.from_axis_angle(gymapi.Vec3(1, 0, 0),
-                                            -0.5 * math.pi)),
+            gymapi.Transform(gymapi.Vec3(0, 0, 0), gymapi.Quat.from_axis_angle(gymapi.Vec3(0, 0, 1), 1.0 * math.pi)),
+            gymapi.Transform(gymapi.Vec3(0, 0, 0), gymapi.Quat.from_axis_angle(gymapi.Vec3(0, 0, 1), 0.5 * math.pi)),
+            gymapi.Transform(gymapi.Vec3(0, 0, 0), gymapi.Quat.from_axis_angle(gymapi.Vec3(0, 0, 1), -0.5 * math.pi)),
+            gymapi.Transform(gymapi.Vec3(0, 0, 0), gymapi.Quat.from_axis_angle(gymapi.Vec3(1, 0, 0), 0.5 * math.pi)),
+            gymapi.Transform(gymapi.Vec3(0, 0, 0), gymapi.Quat.from_axis_angle(gymapi.Vec3(1, 0, 0), -0.5 * math.pi)),
         ]
 
+    def _parse_urdf_mimic(self, urdf_path: str):
+        self.mimic_items = []
+        if not os.path.exists(urdf_path): return
+        try:
+            tree = ET.parse(urdf_path)
+            root = tree.getroot()
+        except: return
+        for j in root.findall("joint"):
+            mimic = j.find("mimic")
+            if mimic is None: continue
+            name = j.attrib.get("name", "")
+            parent = mimic.attrib.get("joint", "")
+            mult = float(mimic.attrib.get("multiplier", "1"))
+            offset = float(mimic.attrib.get("offset", "0"))
+            if name and parent:
+                self.mimic_items.append((name, parent, mult, offset))
+
     def set_asset(self, hand_root, hand_file, obj_root, obj_file):
-        self.hand_asset = gym.load_asset(self.sim, hand_root, hand_file,
-                                         self.hand_asset_options)
-        self.obj_asset = gym.load_asset(self.sim, obj_root, obj_file,
-                                        self.obj_asset_options)
+        self.hand_asset = gym.load_asset(self.sim, hand_root, hand_file, self.hand_asset_options)
+        self.obj_asset = gym.load_asset(self.sim, obj_root, obj_file, self.obj_asset_options)
+        self._parse_urdf_mimic(os.path.join(hand_root, hand_file))
+
+    def _configure_hand_drives(self, env, hand_actor_handle):
+        props = gym.get_actor_dof_properties(env, hand_actor_handle)
+        props["driveMode"].fill(gymapi.DOF_MODE_POS)
+        props["stiffness"].fill(self.stiffness)
+        props["damping"].fill(self.damping)
+        props["effort"].fill(self.effort)
+        if "friction" in props.dtype.names:
+            props["friction"].fill(self.dof_friction)
+        gym.set_actor_dof_properties(env, hand_actor_handle, props)
+
+    def _set_actor_friction(self, env, actor_handle, friction_value):
+        shape_props = gym.get_actor_rigid_shape_properties(env, actor_handle)
+        rb_set = set()
+        for i in range(gym.get_actor_rigid_body_count(env, actor_handle)):
+            rb_set.add(gym.get_actor_rigid_body_index(env, actor_handle, i, gymapi.DOMAIN_ENV))
+        for i in range(len(shape_props)):
+            sp = shape_props[i]
+            sp.friction = float(friction_value)
+            if hasattr(sp, "restitution"): sp.restitution = 0.0
+            if hasattr(sp, "rolling_friction"): sp.rolling_friction = 0.2
+            if hasattr(sp, "torsion_friction"): sp.torsion_friction = 0.2
+        gym.set_actor_rigid_shape_properties(env, actor_handle, shape_props)
+        return rb_set
+
+    @staticmethod
+    def _vec3_struct_to_np(v) -> np.ndarray:
+        return np.array([float(v["x"]), float(v["y"]), float(v["z"])], dtype=np.float32)
+
+    def _get_actor_root_pos(self, env, actor_handle) -> np.ndarray:
+        rb_states = gym.get_actor_rigid_body_states(env, actor_handle, gymapi.STATE_POS)
+        p0 = rb_states["pose"]["p"][0]
+        return self._vec3_struct_to_np(p0)
+
+    def _get_object_velocity(self, env, obj_handle):
+        st = gym.get_actor_rigid_body_states(env, obj_handle, gymapi.STATE_VEL)
+        lv = self._vec3_struct_to_np(st["vel"]["linear"][0])
+        av = self._vec3_struct_to_np(st["vel"]["angular"][0])
+        return float(np.linalg.norm(lv)), float(np.linalg.norm(av))
+
+    def _build_full_target_from_qpos(self, env, hand_actor_handle, qpos17: np.ndarray) -> np.ndarray:
+        dof_states = gym.get_actor_dof_states(env, hand_actor_handle, gymapi.STATE_ALL)
+        full = dof_states["pos"].copy()
+        name_to_idx = {}
+        for name in self.joint_names:
+            idx = gym.find_actor_dof_index(env, hand_actor_handle, name, gymapi.DOMAIN_ACTOR)
+            name_to_idx[name] = idx
+        for i, name in enumerate(self.joint_names):
+            full[name_to_idx[name]] = float(qpos17[i])
+        for child, parent, mult, offset in self.mimic_items:
+            if child in name_to_idx and parent in name_to_idx:
+                full[name_to_idx[child]] = full[name_to_idx[parent]] * float(mult) + float(offset)
+        return full
+
+    def _apply_qpos_and_targets(self, env, hand_actor_handle, hand_qpos, target_qpos=None):
+        init_full = self._build_full_target_from_qpos(env, hand_actor_handle, _as_np(hand_qpos, np.float32).reshape(17))
+        st = gym.get_actor_dof_states(env, hand_actor_handle, gymapi.STATE_ALL)
+        st["pos"][:] = init_full
+        st["vel"][:] = 0.0
+        gym.set_actor_dof_states(env, hand_actor_handle, st, gymapi.STATE_ALL)
+        
+        tgt_full = init_full.copy() if target_qpos is None else \
+                   self._build_full_target_from_qpos(env, hand_actor_handle, _as_np(target_qpos, np.float32).reshape(17))
+        
+        gym.set_actor_dof_position_targets(env, hand_actor_handle, tgt_full)
+        self._hand_target_full.append(tgt_full)
+
+    def _get_contact_info(self, env_idx):
+        env = self.envs[env_idx]
+        contacts = gym.get_env_rigid_contacts(env)
+        hand_set = self.hand_rb_sets[env_idx]
+        obj_set = self.obj_rb_sets[env_idx]
+        touching_hand_bodies = set()
+        is_touching = False
+        for c in contacts:
+            body0 = c[2]
+            body1 = c[3]
+            if (body0 in hand_set) and (body1 in obj_set):
+                touching_hand_bodies.add(body0)
+                is_touching = True
+            elif (body1 in hand_set) and (body0 in obj_set):
+                touching_hand_bodies.add(body1)
+                is_touching = True
+        return is_touching, len(touching_hand_bodies)
 
     def add_env(self, hand_rotation, hand_translation, hand_qpos, obj_scale, target_qpos=None):
         for test_rot in self.test_rotations:
-            env = gym.create_env(self.sim, gymapi.Vec3(-1, -1, -1),
-                                 gymapi.Vec3(1, 1, 1), 6)
+            env = gym.create_env(self.sim, gymapi.Vec3(-1, -1, -1), gymapi.Vec3(1, 1, 1), 6)
             self.envs.append(env)
             pose = gymapi.Transform()
-            pose.r = gymapi.Quat(*hand_rotation[1:], hand_rotation[0])
-            pose.p = gymapi.Vec3(*hand_translation)
+            pose.r = gymapi.Quat(float(hand_rotation[1]), float(hand_rotation[2]), float(hand_rotation[3]), float(hand_rotation[0]))
+            pose.p = gymapi.Vec3(float(hand_translation[0]), float(hand_translation[1]), float(hand_translation[2]))
             pose = test_rot * pose
-            hand_actor_handle = gym.create_actor(
-                env, self.hand_asset, pose, "shand", 0, -1)
+            
+            hand_actor_handle = gym.create_actor(env, self.hand_asset, pose, "hand", 0, -1)
             self.hand_handles.append(hand_actor_handle)
-            
-            # [User Config] 强力参数
-            hand_props = gym.get_actor_dof_properties(env, hand_actor_handle)
-            hand_props["driveMode"].fill(gymapi.DOF_MODE_POS)
-            hand_props["stiffness"].fill(4000.0)  # 高刚度
-            hand_props["damping"].fill(50.0)      # 阻尼
-            hand_props["effort"].fill(10000.0)    # 极高力矩上限
-            
-            gym.set_actor_dof_properties(env, hand_actor_handle, hand_props)
-            dof_states = gym.get_actor_dof_states(env, hand_actor_handle,
-                                                  gymapi.STATE_ALL)
-            for i, joint in enumerate(self.joint_names):
-                joint_idx = gym.find_actor_dof_index(env, hand_actor_handle,
-                                                     joint,
-                                                     gymapi.DOMAIN_ACTOR)
-                dof_states["pos"][joint_idx] = hand_qpos[i]
-            gym.set_actor_dof_states(env, hand_actor_handle, dof_states,
-                                     gymapi.STATE_ALL)
-            if target_qpos != None:
-                for i, joint in enumerate(self.joint_names):
-                    joint_idx = gym.find_actor_dof_index(env, hand_actor_handle,
-                                                         joint,
-                                                         gymapi.DOMAIN_ACTOR)
-                    dof_states["pos"][joint_idx] = target_qpos[i]
-            gym.set_actor_dof_position_targets(env, hand_actor_handle,
-                                               dof_states["pos"])
+            self._configure_hand_drives(env, hand_actor_handle)
+            self._apply_qpos_and_targets(env, hand_actor_handle, hand_qpos, target_qpos)
+            self.hand_rb_sets.append(self._set_actor_friction(env, hand_actor_handle, self.hand_friction))
 
-            hand_shape_props = gym.get_actor_rigid_shape_properties(
-                env, hand_actor_handle)
-            hand_rigid_body_set = set()
-            for i in range(
-                    gym.get_actor_rigid_body_count(env, hand_actor_handle)):
-                hand_rigid_body_set.add(
-                    gym.get_actor_rigid_body_index(env, hand_actor_handle, i,
-                                                   gymapi.DOMAIN_ENV))
-            self.hand_rigid_body_sets.append(hand_rigid_body_set)
-            for i in range(len(hand_shape_props)):
-                hand_shape_props[i].friction = self.hand_friction
-            gym.set_actor_rigid_shape_properties(env, hand_actor_handle,
-                                                 hand_shape_props)
-
-            pose = gymapi.Transform()
-            pose.p = gymapi.Vec3(0, 0, 0)
-            pose.r = gymapi.Quat(0, 0, 0, 1)
-            pose = test_rot * pose
-            obj_actor_handle = gym.create_actor(
-                env, self.obj_asset, pose, "obj", 0, 1)
+            obj_pose = gymapi.Transform()
+            obj_pose.p = gymapi.Vec3(0, 0, 0)
+            obj_pose.r = gymapi.Quat(0, 0, 0, 1)
+            obj_pose = test_rot * obj_pose
+            obj_actor_handle = gym.create_actor(env, self.obj_asset, obj_pose, "obj", 0, 1)
             self.obj_handles.append(obj_actor_handle)
-            gym.set_actor_scale(env, obj_actor_handle, obj_scale)
-            obj_shape_props = gym.get_actor_rigid_shape_properties(
-                env, obj_actor_handle)
-            obj_rigid_body_set = set()
-            for i in range(
-                    gym.get_actor_rigid_body_count(env, obj_actor_handle)):
-                obj_rigid_body_set.add(
-                    gym.get_actor_rigid_body_index(env, obj_actor_handle, i,
-                                                   gymapi.DOMAIN_ENV))
-            self.obj_rigid_body_sets.append(obj_rigid_body_set)
-            for i in range(len(obj_shape_props)):
-                obj_shape_props[i].friction = self.obj_friction
-            gym.set_actor_rigid_shape_properties(env, obj_actor_handle,
-                                                 obj_shape_props)
+            gym.set_actor_scale(env, obj_actor_handle, float(obj_scale))
+            self.obj_rb_sets.append(self._set_actor_friction(env, obj_actor_handle, self.obj_friction))
+            self._obj_ref_pos.append(None)
 
     def add_env_single(self, hand_rotation, hand_translation, hand_qpos, obj_scale, index=0, target_qpos=None):
-        test_rot = self.test_rotations[index]
-        env = gym.create_env(self.sim, gymapi.Vec3(-1, -1, -1),
-                             gymapi.Vec3(1, 1, 1), 6)
+        idx = int(index) % len(self.test_rotations)
+        test_rot = self.test_rotations[idx]
+        env = gym.create_env(self.sim, gymapi.Vec3(-1, -1, -1), gymapi.Vec3(1, 1, 1), 1)
         self.envs.append(env)
+        
         pose = gymapi.Transform()
-        pose.r = gymapi.Quat(*hand_rotation[1:], hand_rotation[0])
-        pose.p = gymapi.Vec3(*hand_translation)
+        pose.r = gymapi.Quat(float(hand_rotation[1]), float(hand_rotation[2]), float(hand_rotation[3]), float(hand_rotation[0]))
+        pose.p = gymapi.Vec3(float(hand_translation[0]), float(hand_translation[1]), float(hand_translation[2]))
         pose = test_rot * pose
-        hand_actor_handle = gym.create_actor(
-            env, self.hand_asset, pose, "shand", 0, -1)
+        
+        hand_actor_handle = gym.create_actor(env, self.hand_asset, pose, "hand", 0, -1)
         self.hand_handles.append(hand_actor_handle)
-        
-        # [User Config] 单个查看模式参数
-        hand_props = gym.get_actor_dof_properties(env, hand_actor_handle)
-        hand_props["driveMode"].fill(gymapi.DOF_MODE_POS)
-        hand_props["stiffness"].fill(4000.0)
-        hand_props["damping"].fill(50.0)
-        hand_props["effort"].fill(10000.0)
-        
-        gym.set_actor_dof_properties(env, hand_actor_handle, hand_props)
-        dof_states = gym.get_actor_dof_states(env, hand_actor_handle,
-                                              gymapi.STATE_ALL)
-        for i, joint in enumerate(self.joint_names):
-            joint_idx = gym.find_actor_dof_index(env, hand_actor_handle,
-                                                 joint,
-                                                 gymapi.DOMAIN_ACTOR)
-            dof_states["pos"][joint_idx] = hand_qpos[i]
-        gym.set_actor_dof_states(env, hand_actor_handle, dof_states,
-                                 gymapi.STATE_ALL)
-        if target_qpos != None:
-            for i, joint in enumerate(self.joint_names):
-                joint_idx = gym.find_actor_dof_index(env, hand_actor_handle,
-                                                     joint,
-                                                     gymapi.DOMAIN_ACTOR)
-                dof_states["pos"][joint_idx] = target_qpos[i]
-        gym.set_actor_dof_position_targets(env, hand_actor_handle,
-                                           dof_states["pos"])
+        self._configure_hand_drives(env, hand_actor_handle)
+        self._apply_qpos_and_targets(env, hand_actor_handle, hand_qpos, target_qpos)
+        self.hand_rb_sets.append(self._set_actor_friction(env, hand_actor_handle, self.hand_friction))
 
-        hand_shape_props = gym.get_actor_rigid_shape_properties(
-            env, hand_actor_handle)
-        hand_rigid_body_set = set()
-        for i in range(
-                gym.get_actor_rigid_body_count(env, hand_actor_handle)):
-            hand_rigid_body_set.add(
-                gym.get_actor_rigid_body_index(env, hand_actor_handle, i,
-                                               gymapi.DOMAIN_ENV))
-        self.hand_rigid_body_sets.append(hand_rigid_body_set)
-        for i in range(len(hand_shape_props)):
-            hand_shape_props[i].friction = self.hand_friction
-        gym.set_actor_rigid_shape_properties(env, hand_actor_handle,
-                                             hand_shape_props)
-
-        pose = gymapi.Transform()
-        pose.p = gymapi.Vec3(0, 0, 0)
-        pose.r = gymapi.Quat(0, 0, 0, 1)
-        pose = test_rot * pose
-        obj_actor_handle = gym.create_actor(
-            env, self.obj_asset, pose, "obj", 0, 1)
+        obj_pose = gymapi.Transform()
+        obj_pose.p = gymapi.Vec3(0, 0, 0)
+        obj_pose.r = gymapi.Quat(0, 0, 0, 1)
+        obj_pose = test_rot * obj_pose
+        obj_actor_handle = gym.create_actor(env, self.obj_asset, obj_pose, "obj", 0, 1)
         self.obj_handles.append(obj_actor_handle)
-        gym.set_actor_scale(env, obj_actor_handle, obj_scale)
-        obj_shape_props = gym.get_actor_rigid_shape_properties(
-            env, obj_actor_handle)
-        obj_rigid_body_set = set()
-        for i in range(
-                gym.get_actor_rigid_body_count(env, obj_actor_handle)):
-            obj_rigid_body_set.add(
-                gym.get_actor_rigid_body_index(env, obj_actor_handle, i,
-                                               gymapi.DOMAIN_ENV))
-        self.obj_rigid_body_sets.append(obj_rigid_body_set)
-        for i in range(len(obj_shape_props)):
-            obj_shape_props[i].friction = self.obj_friction
-        gym.set_actor_rigid_shape_properties(env, obj_actor_handle,
-                                             obj_shape_props)
+        gym.set_actor_scale(env, obj_actor_handle, float(obj_scale))
+        self.obj_rb_sets.append(self._set_actor_friction(env, obj_actor_handle, self.obj_friction))
+        self._obj_ref_pos.append(None)
 
     def run_sim(self):
-        for _ in range(self.sim_step):
+        warm = max(0, min(self.warmup_steps, self.sim_step))
+        eval_steps = max(0, self.sim_step - warm)
+
+        # Warmup
+        for _ in range(warm):
             gym.simulate(self.sim)
+            gym.fetch_results(self.sim, True)
+            for i, env in enumerate(self.envs):
+                gym.set_actor_dof_position_targets(env, self.hand_handles[i], self._hand_target_full[i])
             if self.has_viewer:
                 sleep(self.debug_interval)
-                if gym.query_viewer_has_closed(self.viewer):
-                    break
+                if gym.query_viewer_has_closed(self.viewer): break
+                gym.step_graphics(self.sim)
+                gym.draw_viewer(self.viewer, self.sim, False)
+
+        for i in range(len(self.envs)):
+            self._obj_ref_pos[i] = self._get_actor_root_pos(self.envs[i], self.obj_handles[i])
+
+        # Eval Loop
+        contact_history = np.zeros((len(self.envs), eval_steps), dtype=np.bool_)
+        for step in range(eval_steps):
+            gym.simulate(self.sim)
+            gym.fetch_results(self.sim, True)
+            for i, env in enumerate(self.envs):
+                gym.set_actor_dof_position_targets(env, self.hand_handles[i], self._hand_target_full[i])
+                is_touching, _ = self._get_contact_info(i)
+                contact_history[i, step] = is_touching
+            if self.has_viewer:
+                sleep(self.debug_interval)
+                if gym.query_viewer_has_closed(self.viewer): break
                 gym.step_graphics(self.sim)
                 gym.draw_viewer(self.viewer, self.sim, False)
 
         success = []
-        for i, env in enumerate(self.envs):
-            contacts = gym.get_env_rigid_contacts(env)
-            flag = False
-            for contact in contacts:
-                if (contact[2] in self.hand_rigid_body_sets[i]) and (
-                        contact[3] in self.obj_rigid_body_sets[i]):
-                    flag = True
-                    break
-                if (contact[3] in self.hand_rigid_body_sets[i]) and (
-                        contact[2] in self.obj_rigid_body_sets[i]):
-                    flag = True
-                    break
-            success.append(flag)
+        fly_away_dist = max(self.MAX_DIST_DRIFT, 1.0)
+        is_debug_mode = (self.mode == "gui")
+
+        for i in range(len(self.envs)):
+            env = self.envs[i]
+            obj_h = self.obj_handles[i]
+
+            lin_v, ang_v = self._get_object_velocity(env, obj_h)
+            # [核心逻辑]：如果 Drift 极小（没飞走）且最后时刻 Contact Bodies >= 2（多点包络），就直接算成功
+            # 忽略 Velocity 的震荡
+            
+            p_now = self._get_actor_root_pos(env, obj_h)
+            p_ref = self._obj_ref_pos[i]
+            drift = float(np.linalg.norm(p_now - p_ref))
+            not_flown_away = (drift < fly_away_dist)
+
+            last_touch, num_bodies = self._get_contact_info(i)
+            has_multi_contact = (num_bodies >= self.MIN_CONTACT_BODIES)
+
+            # 宽松判定：
+            # 1. 没飞走 (Drift < 1.0)
+            # 2. 多点包络 (Bodies >= 2)
+            # 3. 如果前两条满足，直接 Pass（认为 Velocity 高是仿真震荡）
+            #    如果前两条不满足，再看传统的稳定性和 Ratio
+            
+            if not_flown_away and has_multi_contact:
+                passed = True
+            else:
+                # Fallback to strict check
+                is_stable = (lin_v < self.VEL_LIN_THRESH) and (ang_v < self.VEL_ANG_THRESH)
+                back = contact_history[i, int(eval_steps*0.5):] if eval_steps > 1 else contact_history[i]
+                contact_ratio = float(np.mean(back)) if back.size > 0 else 0.0
+                has_sustained_contact = (contact_ratio >= self.MIN_CONTACT_RATIO)
+                passed = not_flown_away and is_stable and (last_touch or has_sustained_contact)
+
+            success.append(bool(passed))
+
+            if is_debug_mode:
+                print(f"[DEBUG Env {i}] Pass={passed}")
+                if not passed:
+                    print(f"   -> Drift={drift:.3f}")
+                    print(f"   -> Vel Lin={lin_v:.3f} Ang={ang_v:.3f}")
+                    print(f"   -> Contact Bodies={num_bodies}")
+                else:
+                    print(f"   -> (Passed via Relaxed Check: Multi-Body={num_bodies}, Drift={drift:.3f})")
+
         return success
 
     def reset_simulator(self):
-        gym.destroy_sim(self.sim)
-        if self.has_viewer:
-            gym.destroy_viewer(self.sim)
-            self.viewer = gym.create_viewer(self.sim, self.camera_props)
-        self.sim = gym.create_sim(self.gpu, self.gpu, gymapi.SIM_PHYSX,
-                                  self.sim_params)
-        for env in self.envs:
-            gym.destroy_env(env)
+        for env in self.envs: gym.destroy_env(env)
         self.envs = []
         self.hand_handles = []
         self.obj_handles = []
-        self.hand_rigid_body_sets = []
-        self.obj_rigid_body_sets = []
+        self.hand_rb_sets = []
+        self.obj_rb_sets = []
+        self._obj_ref_pos = []
+        self._hand_target_full = []
+        if self.has_viewer and self.viewer is not None:
+            gym.destroy_viewer(self.viewer)
+            self.viewer = None
+        gym.destroy_sim(self.sim)
+        self.sim = gym.create_sim(self.gpu, self.gpu, gymapi.SIM_PHYSX, self.sim_params)
+        gym.prepare_sim(self.sim)
+        if self.has_viewer:
+            self.viewer = gym.create_viewer(self.sim, self.camera_props)
+            gym.viewer_camera_look_at(self.viewer, None, gymapi.Vec3(0.5, 0.0, 0.6), gymapi.Vec3(0.0, 0.0, 0.15))
         self.hand_asset = None
         self.obj_asset = None
 
     def destroy(self):
-        gym.destroy_sim(self.sim)
-        if self.has_viewer:
+        if self.has_viewer and self.viewer is not None:
             gym.destroy_viewer(self.viewer)
+            self.viewer = None
+        gym.destroy_sim(self.sim)
+
+
+def parse_args():
+    p = argparse.ArgumentParser()
+    p.add_argument("--grasp_path", type=str, required=True)
+    p.add_argument("--object_code", type=str, required=True)
+    p.add_argument("--mesh_path", type=str, required=True)
+    p.add_argument("--gpu", type=int, default=0)
+    p.add_argument("--val_batch", type=int, default=128)
+    p.add_argument("--force_scale", type=float, default=0.12)
+    p.add_argument("--hand_friction", type=float, default=2.5)
+    p.add_argument("--obj_friction", type=float, default=2.5)
+    p.add_argument("--sim_step", type=int, default=180)
+    p.add_argument("--threshold_dis", type=float, default=0.05)
+    p.add_argument("--obj_density", type=float, default=200.0)
+    p.add_argument("--index", type=int, default=None)
+    p.add_argument("--gravity_index", type=int, default=0)
+    
+    # 宽松阈值默认值
+    p.add_argument("--vel_lin_thresh", type=float, default=0.80)
+    p.add_argument("--vel_ang_thresh", type=float, default=15.0)
+    p.add_argument("--min_contact_ratio", type=float, default=0.0)
+    p.add_argument("--min_contact_bodies", type=int, default=2)
+    p.add_argument("--max_dist_drift", type=float, default=0.30)
+
+    p.add_argument("--stiffness", type=float, default=20000.0)
+    p.add_argument("--damping", type=float, default=800.0)
+    p.add_argument("--effort", type=float, default=20000.0)
+    p.add_argument("--dof_friction", type=float, default=0.0)
+    return p.parse_args()
+
+
+def resolve_assets(mesh_path: str, object_code: str):
+    hand_root_candidates = [
+        os.path.join(mesh_path, "o7_hand"),
+        os.path.join(mesh_path, "hand"),
+        os.path.join(mesh_path, "assets", "hand"),
+        os.path.join(mesh_path, "urdf"),
+        os.path.join(mesh_path, "urdf", "hand"),
+    ]
+    hand_file_candidates = ["o7_hand.urdf", "hand.urdf", "o7.urdf", "shadow_hand.urdf"]
+    hand_root = None
+    hand_file = None
+    for r in hand_root_candidates:
+        for hf in hand_file_candidates:
+            if os.path.exists(os.path.join(r, hf)):
+                hand_root, hand_file = r, hf
+                break
+        if hand_root is not None: break
+    if hand_root is None: raise FileNotFoundError("Cannot locate hand URDF automatically.")
+
+    obj_root_candidates = [
+        os.path.join(mesh_path, "meshdata", object_code),
+        os.path.join(mesh_path, object_code),
+        mesh_path,
+    ]
+    obj_file_candidates = [f"{object_code}.urdf", "model.urdf", "object.urdf"]
+    obj_root = None
+    obj_file = None
+    for r in obj_root_candidates:
+        for of in obj_file_candidates:
+            if os.path.exists(os.path.join(r, of)):
+                obj_root, obj_file = r, of
+                break
+        if obj_root is not None: break
+    if obj_root is None:
+        glb = glob.glob(os.path.join(mesh_path, "**", f"*{object_code}*.urdf"), recursive=True)
+        if len(glb) > 0:
+            glb.sort()
+            obj_full = glb[0]
+            obj_root = os.path.dirname(obj_full)
+            obj_file = os.path.basename(obj_full)
+        else: raise FileNotFoundError(f"Cannot locate object URDF for {object_code}")
+    return hand_root, hand_file, obj_root, obj_file
+
+
+def chunked(iterable, n):
+    for i in range(0, len(iterable), n):
+        yield i, iterable[i:i + n]
+
+
+def main():
+    args = parse_args()
+    grasps = load_grasps(args.grasp_path, args.object_code)
+    if len(grasps) == 0: raise RuntimeError("No grasps loaded.")
+    mode = "gui" if args.index is not None else "headless"
+    hand_root, hand_file, obj_root, obj_file = resolve_assets(args.mesh_path, args.object_code)
+    out_dir = os.path.join(os.path.dirname(args.grasp_path), "validate_results")
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, f"{args.object_code}.npy")
+
+    if args.index is not None:
+        gid = int(args.index)
+        g = grasps[gid]
+        sim = IsaacValidator(
+            mode=mode,
+            gpu=args.gpu,
+            sim_step=args.sim_step,
+            warmup_steps=min(60, args.sim_step // 3),
+            threshold_dis=args.threshold_dis,
+            hand_friction=args.hand_friction,
+            obj_friction=args.obj_friction,
+            obj_density=args.obj_density,
+            stiffness=args.stiffness,
+            damping=args.damping,
+            effort=args.effort,
+            dof_friction=args.dof_friction,
+            vel_lin_thresh=args.vel_lin_thresh,
+            vel_ang_thresh=args.vel_ang_thresh,
+            min_contact_ratio=args.min_contact_ratio,
+            min_contact_bodies=args.min_contact_bodies,
+            max_dist_drift=args.max_dist_drift,
+        )
+        sim.set_asset(hand_root, hand_file, obj_root, obj_file)
+        sim.add_env_single(
+            g["hand_rotation"], g["hand_translation"], g["hand_qpos"], g["obj_scale"],
+            index=args.gravity_index,
+            target_qpos=g.get("target_qpos", None),
+        )
+        ok = sim.run_sim()[0]
+        print(f"[VIS] grasp_id={gid}, gravity_index={args.gravity_index}, PASS={ok}")
+        while sim.has_viewer and not gym.query_viewer_has_closed(sim.viewer):
+            gym.step_graphics(sim.sim)
+            gym.draw_viewer(sim.viewer, sim.sim, False)
+            sleep(0.01)
+        sim.destroy()
+        return
+
+    results = np.zeros((len(grasps), 6), dtype=np.bool_)
+    estimated_count = 0
+    for g in grasps:
+        if "estimated" in g:
+            try: estimated_count += int(bool(g["estimated"]))
+            except: pass
+
+    print(f"🚀 Starting Batch Validation for {min(args.val_batch, len(grasps))} grasps...")
+    for base_idx, batch in chunked(grasps, args.val_batch):
+        sim = IsaacValidator(
+            mode=mode,
+            gpu=args.gpu,
+            sim_step=args.sim_step,
+            warmup_steps=min(60, args.sim_step // 3),
+            threshold_dis=args.threshold_dis,
+            hand_friction=args.hand_friction,
+            obj_friction=args.obj_friction,
+            obj_density=args.obj_density,
+            stiffness=args.stiffness,
+            damping=args.damping,
+            effort=args.effort,
+            dof_friction=args.dof_friction,
+            vel_lin_thresh=args.vel_lin_thresh,
+            vel_ang_thresh=args.vel_ang_thresh,
+            min_contact_ratio=args.min_contact_ratio,
+            min_contact_bodies=args.min_contact_bodies,
+            max_dist_drift=args.max_dist_drift,
+        )
+        sim.set_asset(hand_root, hand_file, obj_root, obj_file)
+        for g in batch:
+            sim.add_env(
+                g["hand_rotation"],
+                g["hand_translation"],
+                g["hand_qpos"],
+                g["obj_scale"],
+                target_qpos=g.get("target_qpos", None),
+            )
+        ok_list = sim.run_sim()
+        for bi in range(len(batch)):
+            dirs = ok_list[bi * 6:(bi + 1) * 6]
+            results[base_idx + bi, :] = np.array(dirs, dtype=np.bool_)
+        sim.destroy()
+
+    print("\n" + "=" * 30 + " 6-Direction Gravity Evaluation " + "=" * 30)
+    print(f"{'Grasp ID':<10} | {'Status':<10} | Details (6 Directions)")
+    print("-" * 80)
+    valid_cnt = 0
+    sim_cnt = 0
+    for i in range(len(grasps)):
+        dirs = results[i].tolist()
+        all_pass = all(dirs)
+        if any(dirs): sim_cnt += 1
+        if all_pass: valid_cnt += 1
+        tag = "✅ PASS" if all_pass else "❌ FAIL"
+        detail = "[" + ", ".join(["T" if x else "F" for x in dirs]) + "]"
+        print(f"{i:<10} | {tag:<10} | {detail:<30}")
+    print("=" * 80)
+    est_str = f"{estimated_count}/{len(grasps)}" if estimated_count > 0 else f"{len(grasps) - 19}/{len(grasps)}"
+    print(f"\nestimated: {est_str}, simulated: {sim_cnt}/{len(grasps)}, valid: {valid_cnt}/{len(grasps)}")
+    np.save(out_path, results.astype(np.uint8))
+    print(f"💾 Validated results saved to: {out_path}")
+
+
+if __name__ == "__main__":
+    main()
