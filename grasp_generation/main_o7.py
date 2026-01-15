@@ -107,7 +107,7 @@ def main():
     # ---------------------------------------------------------
     # Weights (w_*)  —— 按你注释里的“baseline”做默认值
     # ---------------------------------------------------------
-    parser.add_argument("--w_dis", type=float, default=50.0)    # was 50.0 in your file
+    parser.add_argument("--w_dis", type=float, default=200.0)    # was 50.0 in your file
     parser.add_argument("--w_pen", type=float, default=500.0)    # was 2000.0 in your file
     parser.add_argument("--w_spen", type=float, default=10.0)     # was 10.0 in your file
     parser.add_argument("--w_joints", type=float, default=3.0)
@@ -115,11 +115,11 @@ def main():
     parser.add_argument("--w_opp", type=float, default=50.0)     # was 60.0 in your file
     parser.add_argument("--w_syn", type=float, default=20.0)      # was 20.0 in your file
 
-    parser.add_argument("--w_thumb_dis", type=float, default=200.0)  # was 200.0 in your file
+    parser.add_argument("--w_thumb_dis", type=float, default=400.0)  # was 200.0 in your file
     parser.add_argument("--w_thumb_cov", type=float, default=20.0)    # was 10.0 in your file
 
     # Thumb hyper-params
-    parser.add_argument("--thumb_d_target", type=float, default=-0.0005)
+    parser.add_argument("--thumb_d_target", type=float, default=-0.003)
     parser.add_argument("--thumb_dis_topk", type=int, default=6)
     parser.add_argument("--thumb_cov_k", type=float, default=150.0)
     parser.add_argument("--thumb_cov_Kmin", type=float, default=3.0)
@@ -134,7 +134,7 @@ def main():
     # ---------------------------------------------------------
     # Penetration controls (NEW) for fixed E_pen
     # ---------------------------------------------------------
-    parser.add_argument("--pen_allow", type=float, default=0.0005,
+    parser.add_argument("--pen_allow", type=float, default=0.003,
                         help="Allowed penetration depth in meters. None => auto based on |thumb_d_target| + margin.")
     parser.add_argument("--pen_pow", type=float, default=2.0,
                         help="Penalty power: 1=linear, 2=squared (recommended).")
