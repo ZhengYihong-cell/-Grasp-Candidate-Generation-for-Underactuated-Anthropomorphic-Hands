@@ -51,7 +51,7 @@ def main():
     parser.add_argument("--force_scale", default=None, type=float, help="force object scale (e.g. 0.12)")
     parser.add_argument("--hand_friction", default=3.0, type=float)
     parser.add_argument("--obj_friction", default=3.0, type=float)
-    parser.add_argument("--sim_step", default=1200, type=int)
+    parser.add_argument("--sim_step", default=360, type=int)
     parser.add_argument("--warmup_steps", default=60, type=int, help="steps for settling before measuring drop")
     parser.add_argument("--threshold_dis", default=0.05, type=float, help="drop threshold after warmup (meters)")
     parser.add_argument("--obj_density", default=200.0, type=float)

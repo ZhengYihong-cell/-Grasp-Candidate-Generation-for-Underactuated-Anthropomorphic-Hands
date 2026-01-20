@@ -1,0 +1,76 @@
+
+============================================================
+RUN: Zero-Config Pipeline
+2026-01-15 09:59:53
+============================================================
+core-bottle-1071fa4cddb2da2fc8724d5673a063a6       | Rate:   9.38%
+core-bowl-11547e8d8f143557525b133235812833         | Rate:  34.38%
+core-can-10c9a321485711a88051229d056d81db          | Rate:   4.10%
+core-cellphone-1105c21040f11b4aec5c418afd946fad    | Rate:  34.57%
+core-jar-1168c9e9db2c1c5066639e628d6519b6          | Rate:  17.58%
+core-mug-1038e4eac0e18dcce02ae6d2a21d494a          | Rate:   6.05%
+core-pillow-121f2fa5ec7a7db47df4feb40f08ca17       | Rate:  11.33%
+core-remote-1941c37c6db30e481ef53acb6e05e27a       | Rate:  33.20%
+ddg-gd_screwdriver_poisson_006                     | Rate:  45.51%
+ddg-ycb_036_wood_block                             | Rate:   2.34%
+ddg-ycb_063-a_marbles                              | Rate:  10.55%
+mujoco-Ecoforms_Plate_S20Avocado                   | Rate:  42.58%
+mujoco-HAMMER_BALL                                 | Rate:  36.72%
+mujoco-HP_Card_Invitation_Kit                      | Rate:  12.70%
+mujoco-LADYBUG_BEAD                                | Rate:   4.10%
+mujoco-STACKING_RING                               | Rate:  20.12%
+sem-Battery-1d8fb5872696c64b62fb74d013fec4f1       | Rate:  51.17%
+sem-Book-11183af410a81c186f525e79a05bbcb3          | Rate:  20.51%
+sem-Calculator-1195f3e9e2d20c31af2bcf0b16fddd8f    | Rate:  15.62%
+sem-Candle-187d89b0c436d0edc8ab9067fbd9681d        | Rate:   7.03%
+sem-Cap-60104a0945f83b063f30fadefd6911f2           | Rate:  30.27%
+sem-CerealBox-12a565f8aecaafcbce41b639931f9ca1     | Rate:   0.98%
+sem-Coin-3114a48018c1b0ba316e398e79bfa21a          | Rate:   7.42%
+sem-FoodItem-10a4e3c7c20cde9f3480e103b4cacefa      | Rate:  25.20%
+sem-Ipod-197cd6122af749233cd2494a82e84da           | Rate:  68.95%
+sem-Key-13ce46c3ba8951bf4fb6842b3610149            | Rate:  33.40%
+sem-Pencil-370867e6cf6f4ef8b5f19880cadbe491        | Rate:  47.27%
+sem-SodaCan-16526d147e837c386829bf9ee210f5e7       | Rate:   0.78%
+sem-Stapler-1324cdd76d94a6cec7a3afc566c84174       | Rate:   8.20%
+sem-TissueBox-13a913b33fb29f7741f9f28bc4fa9522     | Rate:   5.86%
+sem-USBStick-1342351a82465eeef2cdad303f49c9f9      | Rate:  37.89%
+sem-VideoGameConsole-156b55cd3d9a6757d239d19077185143 | Rate:   9.77%
+sem-VideoGameController-1046b3d5a381a8902e5ae31c6c631a39 | Rate:  17.58%
+
+============================================================
+RUN: Zero-Config Pipeline
+2026-01-17 14:28:05
+============================================================
+core-bottle-1071fa4cddb2da2fc8724d5673a063a6       | Rate:  21.88%
+core-bowl-11547e8d8f143557525b133235812833         | Rate:  43.75%
+core-can-10c9a321485711a88051229d056d81db          | Rate:   7.03%
+core-cellphone-1105c21040f11b4aec5c418afd946fad    | Rate:  38.28%
+core-jar-1168c9e9db2c1c5066639e628d6519b6          | Rate:  25.78%
+core-mug-1038e4eac0e18dcce02ae6d2a21d494a          | Rate:  17.19%
+core-pillow-121f2fa5ec7a7db47df4feb40f08ca17       | Rate:  26.56%
+core-remote-1941c37c6db30e481ef53acb6e05e27a       | Rate:  38.28%
+ddg-gd_screwdriver_poisson_006                     | Rate:  63.28%
+ddg-ycb_036_wood_block                             | Rate:   7.81%
+ddg-ycb_063-a_marbles                              | Rate:  35.16%
+mujoco-Ecoforms_Plate_S20Avocado                   | Rate:  57.81%
+mujoco-HAMMER_BALL                                 | Rate:  63.28%
+mujoco-HP_Card_Invitation_Kit                      | Rate:   9.38%
+mujoco-LADYBUG_BEAD                                | Rate:  18.75%
+mujoco-STACKING_RING                               | Rate:  48.44%
+sem-Battery-1d8fb5872696c64b62fb74d013fec4f1       | Rate:  58.59%
+sem-Book-11183af410a81c186f525e79a05bbcb3          | Rate:  30.47%
+sem-Calculator-1195f3e9e2d20c31af2bcf0b16fddd8f    | Rate:  20.31%
+sem-Candle-187d89b0c436d0edc8ab9067fbd9681d        | Rate:  21.88%
+sem-Cap-60104a0945f83b063f30fadefd6911f2           | Rate:  63.28%
+sem-CerealBox-12a565f8aecaafcbce41b639931f9ca1     | Rate:   9.38%
+sem-Coin-3114a48018c1b0ba316e398e79bfa21a          | Rate:  10.94%
+sem-FoodItem-10a4e3c7c20cde9f3480e103b4cacefa      | Rate:  32.81%
+sem-Ipod-197cd6122af749233cd2494a82e84da           | Rate:  60.16%
+sem-Key-13ce46c3ba8951bf4fb6842b3610149            | Rate:  46.88%
+sem-Pencil-370867e6cf6f4ef8b5f19880cadbe491        | Rate:  52.34%
+sem-SodaCan-16526d147e837c386829bf9ee210f5e7       | Rate:   1.56%
+sem-Stapler-1324cdd76d94a6cec7a3afc566c84174       | Rate:  15.62%
+sem-TissueBox-13a913b33fb29f7741f9f28bc4fa9522     | Rate:   5.47%
+sem-USBStick-1342351a82465eeef2cdad303f49c9f9      | Rate:  62.50%
+sem-VideoGameConsole-156b55cd3d9a6757d239d19077185143 | Rate:  23.44%
+sem-VideoGameController-1046b3d5a381a8902e5ae31c6c631a39 | Rate:  42.19%
