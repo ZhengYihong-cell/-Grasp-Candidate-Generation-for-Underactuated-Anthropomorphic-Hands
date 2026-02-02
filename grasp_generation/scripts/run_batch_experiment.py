@@ -39,7 +39,7 @@ def main():
     
     # 允许在这里覆盖 batch_size，因为显存大小可能变
     parser.add_argument('--batch_size_gen', default=128, type=int)
-    parser.add_argument('--batch_size_val', default=512, type=int) 
+    parser.add_argument('--batch_size_val', default=128, type=int) 
     
     args = parser.parse_args()
 

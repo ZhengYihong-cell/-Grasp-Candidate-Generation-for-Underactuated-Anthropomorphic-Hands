@@ -1,0 +1,582 @@
+core-bottle-1071fa4cddb2da2fc8724d5673a063a6       | 1     | 32/128       |  25.00%
+core-bottle-1071fa4cddb2da2fc8724d5673a063a6       | 2     | 34/128       |  26.56%
+core-bottle-1071fa4cddb2da2fc8724d5673a063a6       | 3     | 31/128       |  24.22%
+   >>> AVG                                         | All   | 32.3/128     |  25.26% (Std: 1.2)
+core-bottle-3b0e35ff08f09a85f0d11ae402ef940e       | 1     | 9/128       |   7.03%
+core-bottle-3b0e35ff08f09a85f0d11ae402ef940e       | 2     | 7/128       |   5.47%
+
+
+================================================================================
+RUN START: 2026-01-21 09:31:47
+Seeds: [1, 2, 3] | Batch Gen: 128
+--------------------------------------------------------------------------------
+Object Code                                        | Seed  | Succ/Total   | Rate    
+--------------------------------------------------------------------------------
+core-bottle-1071fa4cddb2da2fc8724d5673a063a6       | 1     | 54/128       |  42.19%
+core-bottle-1071fa4cddb2da2fc8724d5673a063a6       | 2     | 71/128       |  55.47%
+core-bottle-1071fa4cddb2da2fc8724d5673a063a6       | 3     | 55/128       |  42.97%
+   >>> AVG                                         | All   | 60.0/128     |  46.88% (Std: 7.8)
+core-bottle-3b0e35ff08f09a85f0d11ae402ef940e       | 1     | 44/128       |  34.38%
+core-bottle-3b0e35ff08f09a85f0d11ae402ef940e       | 2     | 47/128       |  36.72%
+core-bottle-3b0e35ff08f09a85f0d11ae402ef940e       | 3     | 49/128       |  38.28%
+   >>> AVG                                         | All   | 46.7/128     |  36.46% (Std: 2.1)
+core-bottle-3dbd66422997d234b811ffed11682339       | 1     | 78/128       |  60.94%
+core-bottle-3dbd66422997d234b811ffed11682339       | 2     | 87/128       |  67.97%
+core-bottle-3dbd66422997d234b811ffed11682339       | 3     | 89/128       |  69.53%
+   >>> AVG                                         | All   | 84.7/128     |  66.15% (Std: 4.8)
+core-bottle-9da48acd8046be50307e049494951dab       | 1     | 80/128       |  62.50%
+core-bottle-9da48acd8046be50307e049494951dab       | 2     | 84/128       |  65.62%
+core-bottle-9da48acd8046be50307e049494951dab       | 3     | 85/128       |  66.41%
+   >>> AVG                                         | All   | 83.0/128     |  64.84% (Std: 2.2)
+core-bottle-d30623112e58b893eee7d6dab02eb061       | 1     | 64/128       |  50.00%
+core-bottle-d30623112e58b893eee7d6dab02eb061       | 2     | 62/128       |  48.44%
+core-bottle-d30623112e58b893eee7d6dab02eb061       | 3     | 64/128       |  50.00%
+   >>> AVG                                         | All   | 63.3/128     |  49.48% (Std: 0.9)
+core-bowl-11547e8d8f143557525b133235812833         | 1     | 81/128       |  63.28%
+core-bowl-11547e8d8f143557525b133235812833         | 2     | 83/128       |  64.84%
+core-bowl-11547e8d8f143557525b133235812833         | 3     | 84/128       |  65.62%
+   >>> AVG                                         | All   | 82.7/128     |  64.58% (Std: 1.2)
+core-bowl-34875f8448f98813a2c59a4d90e63212         | 1     | 97/128       |  75.78%
+core-bowl-34875f8448f98813a2c59a4d90e63212         | 2     | 88/128       |  68.75%
+core-bowl-34875f8448f98813a2c59a4d90e63212         | 3     | 92/128       |  71.88%
+   >>> AVG                                         | All   | 92.3/128     |  72.14% (Std: 3.7)
+core-bowl-bb7586ebee0dc2be4e346ee2650d150          | 1     | 20/128       |  15.62%
+core-bowl-bb7586ebee0dc2be4e346ee2650d150          | 2     | 22/128       |  17.19%
+core-bowl-bb7586ebee0dc2be4e346ee2650d150          | 3     | 24/128       |  18.75%
+   >>> AVG                                         | All   | 22.0/128     |  17.19% (Std: 1.6)
+core-bowl-c399bfee7f25f0ff95aab58c1db71c10         | 1     | 45/128       |  35.16%
+core-bowl-c399bfee7f25f0ff95aab58c1db71c10         | 2     | 38/128       |  29.69%
+core-bowl-c399bfee7f25f0ff95aab58c1db71c10         | 3     | 48/128       |  37.50%
+   >>> AVG                                         | All   | 43.7/128     |  34.11% (Std: 4.2)
+core-bowl-ea473a79fd2c98e5789eafad9d8a9394         | 1     | 33/128       |  25.78%
+core-bowl-ea473a79fd2c98e5789eafad9d8a9394         | 2     | 30/128       |  23.44%
+core-bowl-ea473a79fd2c98e5789eafad9d8a9394         | 3     | 33/128       |  25.78%
+   >>> AVG                                         | All   | 32.0/128     |  25.00% (Std: 1.4)
+core-can-10c9a321485711a88051229d056d81db          | 1     | 32/128       |  25.00%
+core-can-10c9a321485711a88051229d056d81db          | 2     | 45/128       |  35.16%
+core-can-10c9a321485711a88051229d056d81db          | 3     | 57/128       |  44.53%
+   >>> AVG                                         | All   | 44.7/128     |  34.90% (Std: 10.2)
+core-can-52e295024593705fb00c487926b62c9           | 1     | 74/128       |  57.81%
+core-can-52e295024593705fb00c487926b62c9           | 2     | 66/128       |  51.56%
+core-can-52e295024593705fb00c487926b62c9           | 3     | 66/128       |  51.56%
+   >>> AVG                                         | All   | 68.7/128     |  53.65% (Std: 3.8)
+core-can-af444e72a44e6db153c22afefaf6f2a4          | 1     | 22/128       |  17.19%
+core-can-af444e72a44e6db153c22afefaf6f2a4          | 2     | 32/128       |  25.00%
+core-can-af444e72a44e6db153c22afefaf6f2a4          | 3     | 23/128       |  17.97%
+   >>> AVG                                         | All   | 25.7/128     |  20.05% (Std: 4.5)
+core-can-eac30c41aad2ff27c0ca8d7a07be3be           | 1     | 27/128       |  21.09%
+core-can-eac30c41aad2ff27c0ca8d7a07be3be           | 2     | 26/128       |  20.31%
+core-can-eac30c41aad2ff27c0ca8d7a07be3be           | 3     | 26/128       |  20.31%
+   >>> AVG                                         | All   | 26.3/128     |  20.57% (Std: 0.5)
+core-cellphone-1105c21040f11b4aec5c418afd946fad    | 1     | 65/128       |  50.78%
+core-cellphone-1105c21040f11b4aec5c418afd946fad    | 2     | 67/128       |  52.34%
+core-cellphone-1105c21040f11b4aec5c418afd946fad    | 3     | 69/128       |  53.91%
+   >>> AVG                                         | All   | 67.0/128     |  52.34% (Std: 1.6)
+core-cellphone-113303df7880cd71226bc3b9ce9ff2a1    | 1     | 44/128       |  34.38%
+core-cellphone-113303df7880cd71226bc3b9ce9ff2a1    | 2     | 55/128       |  42.97%
+core-cellphone-113303df7880cd71226bc3b9ce9ff2a1    | 3     | 51/128       |  39.84%
+   >>> AVG                                         | All   | 50.0/128     |  39.06% (Std: 4.5)
+core-cellphone-5828a8259ba570bbd24e3068806a8c67    | 1     | 58/128       |  45.31%
+core-cellphone-5828a8259ba570bbd24e3068806a8c67    | 2     | 52/128       |  40.62%
+core-cellphone-5828a8259ba570bbd24e3068806a8c67    | 3     | 57/128       |  44.53%
+   >>> AVG                                         | All   | 55.7/128     |  43.49% (Std: 2.6)
+core-cellphone-758b9da6bf573838d214322c26aa0cfd    | 1     | 43/128       |  33.59%
+core-cellphone-758b9da6bf573838d214322c26aa0cfd    | 2     | 32/128       |  25.00%
+core-cellphone-758b9da6bf573838d214322c26aa0cfd    | 3     | 44/128       |  34.38%
+   >>> AVG                                         | All   | 39.7/128     |  30.99% (Std: 5.4)
+core-cellphone-79912d77eb2866af4e964633a1b1c39c    | 1     | 43/128       |  33.59%
+core-cellphone-79912d77eb2866af4e964633a1b1c39c    | 2     | 47/128       |  36.72%
+core-cellphone-79912d77eb2866af4e964633a1b1c39c    | 3     | 48/128       |  37.50%
+   >>> AVG                                         | All   | 46.0/128     |  35.94% (Std: 2.2)
+core-jar-1168c9e9db2c1c5066639e628d6519b6          | 1     | 43/128       |  33.59%
+core-jar-1168c9e9db2c1c5066639e628d6519b6          | 2     | 58/128       |  45.31%
+core-jar-1168c9e9db2c1c5066639e628d6519b6          | 3     | 63/128       |  49.22%
+   >>> AVG                                         | All   | 54.7/128     |  42.71% (Std: 8.5)
+core-jar-166c3012a4b35768f51f77a6d7299806          | 1     | 83/128       |  64.84%
+core-jar-166c3012a4b35768f51f77a6d7299806          | 2     | 101/128       |  78.91%
+core-jar-166c3012a4b35768f51f77a6d7299806          | 3     | 105/128       |  82.03%
+   >>> AVG                                         | All   | 96.3/128     |  75.26% (Std: 9.6)
+core-jar-311399898943198de59f529cd1b6faa8          | 1     | 101/128       |  78.91%
+core-jar-311399898943198de59f529cd1b6faa8          | 2     | 90/128       |  70.31%
+core-jar-311399898943198de59f529cd1b6faa8          | 3     | 90/128       |  70.31%
+   >>> AVG                                         | All   | 93.7/128     |  73.18% (Std: 5.2)
+core-jar-6488a88563cb1f3b2dcb7217e1ed4196          | 1     | 34/128       |  26.56%
+core-jar-6488a88563cb1f3b2dcb7217e1ed4196          | 2     | 43/128       |  33.59%
+core-jar-6488a88563cb1f3b2dcb7217e1ed4196          | 3     | 32/128       |  25.00%
+   >>> AVG                                         | All   | 36.3/128     |  28.39% (Std: 4.8)
+core-jar-c4ac6a5f651d12c6c6b4aaa0b0f9d794          | 1     | 45/128       |  35.16%
+core-jar-c4ac6a5f651d12c6c6b4aaa0b0f9d794          | 2     | 52/128       |  40.62%
+core-jar-c4ac6a5f651d12c6c6b4aaa0b0f9d794          | 3     | 71/128       |  55.47%
+   >>> AVG                                         | All   | 56.0/128     |  43.75% (Std: 11.0)
+core-mug-1038e4eac0e18dcce02ae6d2a21d494a          | 1     | 39/128       |  30.47%
+core-mug-1038e4eac0e18dcce02ae6d2a21d494a          | 2     | 62/128       |  48.44%
+core-mug-1038e4eac0e18dcce02ae6d2a21d494a          | 3     | 55/128       |  42.97%
+   >>> AVG                                         | All   | 52.0/128     |  40.62% (Std: 9.6)
+core-mug-3c0467f96e26b8c6a93445a1757adf6           | 1     | 62/128       |  48.44%
+core-mug-3c0467f96e26b8c6a93445a1757adf6           | 2     | 72/128       |  56.25%
+core-mug-3c0467f96e26b8c6a93445a1757adf6           | 3     | 62/128       |  48.44%
+   >>> AVG                                         | All   | 65.3/128     |  51.04% (Std: 4.7)
+core-mug-bea77759a3e5f9037ae0031c221d81a4          | 1     | 84/128       |  65.62%
+core-mug-bea77759a3e5f9037ae0031c221d81a4          | 2     | 91/128       |  71.09%
+core-mug-bea77759a3e5f9037ae0031c221d81a4          | 3     | 95/128       |  74.22%
+   >>> AVG                                         | All   | 90.0/128     |  70.31% (Std: 4.5)
+core-mug-bf2b5e941b43d030138af902bc222a59          | 1     | 45/128       |  35.16%
+core-mug-bf2b5e941b43d030138af902bc222a59          | 2     | 52/128       |  40.62%
+core-mug-bf2b5e941b43d030138af902bc222a59          | 3     | 66/128       |  51.56%
+   >>> AVG                                         | All   | 54.3/128     |  42.45% (Std: 8.7)
+core-mug-ea33ad442b032208d778b73d04298f62          | 1     | 53/128       |  41.41%
+core-mug-ea33ad442b032208d778b73d04298f62          | 2     | 49/128       |  38.28%
+core-mug-ea33ad442b032208d778b73d04298f62          | 3     | 59/128       |  46.09%
+   >>> AVG                                         | All   | 53.7/128     |  41.93% (Std: 4.1)
+core-pillow-121f2fa5ec7a7db47df4feb40f08ca17       | 1     | 43/128       |  33.59%
+core-pillow-121f2fa5ec7a7db47df4feb40f08ca17       | 2     | 52/128       |  40.62%
+core-pillow-121f2fa5ec7a7db47df4feb40f08ca17       | 3     | 52/128       |  40.62%
+   >>> AVG                                         | All   | 49.0/128     |  38.28% (Std: 4.2)
+core-pillow-68316f18573e3449622179425ac4ebe9       | 1     | 61/128       |  47.66%
+core-pillow-68316f18573e3449622179425ac4ebe9       | 2     | 63/128       |  49.22%
+core-pillow-68316f18573e3449622179425ac4ebe9       | 3     | 60/128       |  46.88%
+   >>> AVG                                         | All   | 61.3/128     |  47.92% (Std: 1.2)
+core-pillow-8b0c10a775c4c4edc1ebca21882cca5d       | 1     | 48/128       |  37.50%
+core-pillow-8b0c10a775c4c4edc1ebca21882cca5d       | 2     | 56/128       |  43.75%
+core-pillow-8b0c10a775c4c4edc1ebca21882cca5d       | 3     | 54/128       |  42.19%
+   >>> AVG                                         | All   | 52.7/128     |  41.15% (Std: 3.4)
+core-pillow-ab60bad52d6244db86052e834fbd2c4a       | 1     | 56/128       |  43.75%
+core-pillow-ab60bad52d6244db86052e834fbd2c4a       | 2     | 68/128       |  53.12%
+core-pillow-ab60bad52d6244db86052e834fbd2c4a       | 3     | 68/128       |  53.12%
+   >>> AVG                                         | All   | 64.0/128     |  50.00% (Std: 5.7)
+core-pillow-f3833476297f19c664b3b9b23ddfcbc        | 1     | 42/128       |  32.81%
+core-pillow-f3833476297f19c664b3b9b23ddfcbc        | 2     | 36/128       |  28.12%
+core-pillow-f3833476297f19c664b3b9b23ddfcbc        | 3     | 44/128       |  34.38%
+   >>> AVG                                         | All   | 40.7/128     |  31.77% (Std: 3.4)
+core-remote-1941c37c6db30e481ef53acb6e05e27a       | 1     | 64/128       |  50.00%
+core-remote-1941c37c6db30e481ef53acb6e05e27a       | 2     | 62/128       |  48.44%
+core-remote-1941c37c6db30e481ef53acb6e05e27a       | 3     | 69/128       |  53.91%
+   >>> AVG                                         | All   | 65.0/128     |  50.78% (Std: 2.9)
+core-remote-48d98af2e73604103c207eb23f7d33b0       | 1     | 69/128       |  53.91%
+core-remote-48d98af2e73604103c207eb23f7d33b0       | 2     | 83/128       |  64.84%
+core-remote-48d98af2e73604103c207eb23f7d33b0       | 3     | 87/128       |  67.97%
+   >>> AVG                                         | All   | 79.7/128     |  62.24% (Std: 7.7)
+core-remote-8e167ac56b1a437017d17fdfb5740281       | 1     | 46/128       |  35.94%
+core-remote-8e167ac56b1a437017d17fdfb5740281       | 2     | 56/128       |  43.75%
+core-remote-8e167ac56b1a437017d17fdfb5740281       | 3     | 62/128       |  48.44%
+   >>> AVG                                         | All   | 54.7/128     |  42.71% (Std: 6.6)
+core-remote-cd0c46f23b28b94ce56eff8fe87c1176       | 1     | 60/128       |  46.88%
+core-remote-cd0c46f23b28b94ce56eff8fe87c1176       | 2     | 48/128       |  37.50%
+core-remote-cd0c46f23b28b94ce56eff8fe87c1176       | 3     | 62/128       |  48.44%
+   >>> AVG                                         | All   | 56.7/128     |  44.27% (Std: 6.2)
+core-remote-d9ca2dcaf1d9d850dc605801df3f66ec       | 1     | 52/128       |  40.62%
+core-remote-d9ca2dcaf1d9d850dc605801df3f66ec       | 2     | 63/128       |  49.22%
+core-remote-d9ca2dcaf1d9d850dc605801df3f66ec       | 3     | 56/128       |  43.75%
+   >>> AVG                                         | All   | 57.0/128     |  44.53% (Std: 4.5)
+ddg-gd_screwdriver_poisson_006                     | 1     | 63/128       |  49.22%
+ddg-gd_screwdriver_poisson_006                     | 2     | 78/128       |  60.94%
+ddg-gd_screwdriver_poisson_006                     | 3     | 70/128       |  54.69%
+   >>> AVG                                         | All   | 70.3/128     |  54.95% (Std: 6.1)
+ddg-gd_screwdriver_poisson_022                     | 1     | 73/128       |  57.03%
+ddg-gd_screwdriver_poisson_022                     | 2     | 63/128       |  49.22%
+ddg-gd_screwdriver_poisson_022                     | 3     | 84/128       |  65.62%
+   >>> AVG                                         | All   | 73.3/128     |  57.29% (Std: 8.6)
+ddg-gd_soccer_ball_poisson_003                     | 1     | 23/128       |  17.97%
+ddg-gd_soccer_ball_poisson_003                     | 2     | 27/128       |  21.09%
+ddg-gd_soccer_ball_poisson_003                     | 3     | 12/128       |   9.38%
+   >>> AVG                                         | All   | 20.7/128     |  16.15% (Std: 6.3)
+ddg-gd_watering_can_poisson_001                    | 1     | 74/128       |  57.81%
+ddg-gd_watering_can_poisson_001                    | 2     | 73/128       |  57.03%
+ddg-gd_watering_can_poisson_001                    | 3     | 90/128       |  70.31%
+   >>> AVG                                         | All   | 79.0/128     |  61.72% (Std: 7.8)
+ddg-gd_watering_can_poisson_003                    | 1     | 37/128       |  28.91%
+ddg-gd_watering_can_poisson_003                    | 2     | 39/128       |  30.47%
+ddg-gd_watering_can_poisson_003                    | 3     | 41/128       |  32.03%
+   >>> AVG                                         | All   | 39.0/128     |  30.47% (Std: 1.6)
+ddg-ycb_036_wood_block                             | 1     | 34/128       |  26.56%
+ddg-ycb_036_wood_block                             | 2     | 43/128       |  33.59%
+ddg-ycb_036_wood_block                             | 3     | 43/128       |  33.59%
+   >>> AVG                                         | All   | 40.0/128     |  31.25% (Std: 4.2)
+ddg-ycb_043_phillips_screwdriver                   | 1     | 76/128       |  59.38%
+ddg-ycb_043_phillips_screwdriver                   | 2     | 67/128       |  52.34%
+ddg-ycb_043_phillips_screwdriver                   | 3     | 67/128       |  52.34%
+   >>> AVG                                         | All   | 70.0/128     |  54.69% (Std: 4.2)
+ddg-ycb_044_flat_screwdriver                       | 1     | 70/128       |  54.69%
+ddg-ycb_044_flat_screwdriver                       | 2     | 82/128       |  64.06%
+ddg-ycb_044_flat_screwdriver                       | 3     | 71/128       |  55.47%
+   >>> AVG                                         | All   | 74.3/128     |  58.07% (Std: 5.4)
+ddg-ycb_055_baseball                               | 1     | 12/128       |   9.38%
+ddg-ycb_055_baseball                               | 2     | 21/128       |  16.41%
+ddg-ycb_055_baseball                               | 3     | 17/128       |  13.28%
+   >>> AVG                                         | All   | 16.7/128     |  13.02% (Std: 3.7)
+ddg-ycb_063-a_marbles                              | 1     | 70/128       |  54.69%
+ddg-ycb_063-a_marbles                              | 2     | 75/128       |  58.59%
+ddg-ycb_063-a_marbles                              | 3     | 74/128       |  57.81%
+   >>> AVG                                         | All   | 73.0/128     |  57.03% (Std: 2.2)
+ddg-ycb_063-b_marbles                              | 1     | 18/128       |  14.06%
+ddg-ycb_063-b_marbles                              | 2     | 9/128       |   7.03%
+ddg-ycb_063-b_marbles                              | 3     | 16/128       |  12.50%
+   >>> AVG                                         | All   | 14.3/128     |  11.20% (Std: 3.9)
+ddg-ycb_070-a_colored_wood_blocks                  | 1     | 55/128       |  42.97%
+ddg-ycb_070-a_colored_wood_blocks                  | 2     | 65/128       |  50.78%
+ddg-ycb_070-a_colored_wood_blocks                  | 3     | 60/128       |  46.88%
+   >>> AVG                                         | All   | 60.0/128     |  46.88% (Std: 4.1)
+ddg-ycb_070-b_colored_wood_blocks                  | 1     | 15/128       |  11.72%
+ddg-ycb_070-b_colored_wood_blocks                  | 2     | 31/128       |  24.22%
+ddg-ycb_070-b_colored_wood_blocks                  | 3     | 24/128       |  18.75%
+   >>> AVG                                         | All   | 23.3/128     |  18.23% (Std: 6.5)
+mujoco-CREATIVE_BLOCKS_35_MM                       | 1     | 72/128       |  56.25%
+mujoco-CREATIVE_BLOCKS_35_MM                       | 2     | 65/128       |  50.78%
+mujoco-CREATIVE_BLOCKS_35_MM                       | 3     | 70/128       |  54.69%
+   >>> AVG                                         | All   | 69.0/128     |  53.91% (Std: 2.9)
+mujoco-Cascadia_8_Color_AquariusHibscsBearingSeaBlk_Size_50 | 1     | 86/128       |  67.19%
+mujoco-Cascadia_8_Color_AquariusHibscsBearingSeaBlk_Size_50 | 2     | 81/128       |  63.28%
+mujoco-Cascadia_8_Color_AquariusHibscsBearingSeaBlk_Size_50 | 3     | 76/128       |  59.38%
+   >>> AVG                                         | All   | 81.0/128     |  63.28% (Std: 4.1)
+mujoco-Ecoforms_Plate_S20Avocado                   | 1     | 91/128       |  71.09%
+mujoco-Ecoforms_Plate_S20Avocado                   | 2     | 94/128       |  73.44%
+mujoco-Ecoforms_Plate_S20Avocado                   | 3     | 98/128       |  76.56%
+   >>> AVG                                         | All   | 94.3/128     |  73.70% (Std: 2.9)
+mujoco-Google_Cardboard_Original_package           | 1     | 67/128       |  52.34%
+mujoco-Google_Cardboard_Original_package           | 2     | 68/128       |  53.12%
+mujoco-Google_Cardboard_Original_package           | 3     | 74/128       |  57.81%
+   >>> AVG                                         | All   | 69.7/128     |  54.43% (Std: 3.1)
+mujoco-HAMMER_BALL                                 | 1     | 95/128       |  74.22%
+mujoco-HAMMER_BALL                                 | 2     | 99/128       |  77.34%
+mujoco-HAMMER_BALL                                 | 3     | 104/128       |  81.25%
+   >>> AVG                                         | All   | 99.3/128     |  77.60% (Std: 3.7)
+mujoco-HP_Card_Invitation_Kit                      | 1     | 33/128       |  25.78%
+mujoco-HP_Card_Invitation_Kit                      | 2     | 39/128       |  30.47%
+mujoco-HP_Card_Invitation_Kit                      | 3     | 35/128       |  27.34%
+   >>> AVG                                         | All   | 35.7/128     |  27.86% (Std: 2.5)
+mujoco-House_of_Cards_The_Complete_First_Season_4_Discs_DVD | 1     | 42/128       |  32.81%
+mujoco-House_of_Cards_The_Complete_First_Season_4_Discs_DVD | 2     | 47/128       |  36.72%
+mujoco-House_of_Cards_The_Complete_First_Season_4_Discs_DVD | 3     | 47/128       |  36.72%
+   >>> AVG                                         | All   | 45.3/128     |  35.42% (Std: 2.4)
+mujoco-LADYBUG_BEAD                                | 1     | 48/128       |  37.50%
+mujoco-LADYBUG_BEAD                                | 2     | 47/128       |  36.72%
+mujoco-LADYBUG_BEAD                                | 3     | 54/128       |  42.19%
+   >>> AVG                                         | All   | 49.7/128     |  38.80% (Std: 3.1)
+mujoco-Lavender_Snake_Tieks_Snake_Print_Ballet_Flats | 1     | 76/128       |  59.38%
+mujoco-Lavender_Snake_Tieks_Snake_Print_Ballet_Flats | 2     | 84/128       |  65.62%
+mujoco-Lavender_Snake_Tieks_Snake_Print_Ballet_Flats | 3     | 96/128       |  75.00%
+   >>> AVG                                         | All   | 85.3/128     |  66.67% (Std: 8.2)
+mujoco-Mad_Gab_Refresh_Card_Game                   | 1     | 19/128       |  14.84%
+mujoco-Mad_Gab_Refresh_Card_Game                   | 2     | 27/128       |  21.09%
+mujoco-Mad_Gab_Refresh_Card_Game                   | 3     | 18/128       |  14.06%
+   >>> AVG                                         | All   | 21.3/128     |  16.67% (Std: 4.0)
+mujoco-Mattel_SKIP_BO_Card_Game                    | 1     | 72/128       |  56.25%
+mujoco-Mattel_SKIP_BO_Card_Game                    | 2     | 91/128       |  71.09%
+mujoco-Mattel_SKIP_BO_Card_Game                    | 3     | 77/128       |  60.16%
+   >>> AVG                                         | All   | 80.0/128     |  62.50% (Std: 8.0)
+mujoco-Mens_Gold_Cup_ASV_Capetown_Penny_Loafer_in_Black_EjPnk3E8fCs | 1     | 83/128       |  64.84%
+mujoco-Mens_Gold_Cup_ASV_Capetown_Penny_Loafer_in_Black_EjPnk3E8fCs | 2     | 89/128       |  69.53%
+mujoco-Mens_Gold_Cup_ASV_Capetown_Penny_Loafer_in_Black_EjPnk3E8fCs | 3     | 88/128       |  68.75%
+   >>> AVG                                         | All   | 86.7/128     |  67.71% (Std: 2.6)
+mujoco-Razer_BlackWidow_Stealth_2014_Keyboard_07VFzIVabgh | 1     | 79/128       |  61.72%
+mujoco-Razer_BlackWidow_Stealth_2014_Keyboard_07VFzIVabgh | 2     | 70/128       |  54.69%
+mujoco-Razer_BlackWidow_Stealth_2014_Keyboard_07VFzIVabgh | 3     | 81/128       |  63.28%
+   >>> AVG                                         | All   | 76.7/128     |  59.90% (Std: 4.8)
+mujoco-Remington_TStudio_Silk_Ceramic_Hair_Straightener_2_Inch_Floating_Plates | 1     | 99/128       |  77.34%
+mujoco-Remington_TStudio_Silk_Ceramic_Hair_Straightener_2_Inch_Floating_Plates | 2     | 103/128       |  80.47%
+mujoco-Remington_TStudio_Silk_Ceramic_Hair_Straightener_2_Inch_Floating_Plates | 3     | 104/128       |  81.25%
+   >>> AVG                                         | All   | 102.0/128     |  79.69% (Std: 2.2)
+mujoco-STACKING_RING                               | 1     | 68/128       |  53.12%
+mujoco-STACKING_RING                               | 2     | 73/128       |  57.03%
+mujoco-STACKING_RING                               | 3     | 68/128       |  53.12%
+   >>> AVG                                         | All   | 69.7/128     |  54.43% (Std: 2.4)
+mujoco-Threshold_Bead_Cereal_Bowl_White            | 1     | 69/128       |  53.91%
+mujoco-Threshold_Bead_Cereal_Bowl_White            | 2     | 76/128       |  59.38%
+mujoco-Threshold_Bead_Cereal_Bowl_White            | 3     | 74/128       |  57.81%
+   >>> AVG                                         | All   | 73.0/128     |  57.03% (Std: 2.9)
+mujoco-Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White | 1     | 66/128       |  51.56%
+mujoco-Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White | 2     | 66/128       |  51.56%
+mujoco-Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White | 3     | 68/128       |  53.12%
+   >>> AVG                                         | All   | 66.7/128     |  52.08% (Std: 0.9)
+mujoco-Vtech_Stack_Sing_Rings_636_Months           | 1     | 69/128       |  53.91%
+mujoco-Vtech_Stack_Sing_Rings_636_Months           | 2     | 67/128       |  52.34%
+mujoco-Vtech_Stack_Sing_Rings_636_Months           | 3     | 73/128       |  57.03%
+   >>> AVG                                         | All   | 69.7/128     |  54.43% (Std: 2.5)
+sem-Ball-6e5293cc109eb6a3a06399e706688398          | 1     | 15/128       |  11.72%
+sem-Ball-6e5293cc109eb6a3a06399e706688398          | 2     | 24/128       |  18.75%
+sem-Ball-6e5293cc109eb6a3a06399e706688398          | 3     | 16/128       |  12.50%
+   >>> AVG                                         | All   | 18.3/128     |  14.32% (Std: 4.0)
+sem-Battery-1d8fb5872696c64b62fb74d013fec4f1       | 1     | 86/128       |  67.19%
+sem-Battery-1d8fb5872696c64b62fb74d013fec4f1       | 2     | 86/128       |  67.19%
+sem-Battery-1d8fb5872696c64b62fb74d013fec4f1       | 3     | 91/128       |  71.09%
+   >>> AVG                                         | All   | 87.7/128     |  68.49% (Std: 2.4)
+sem-Battery-62733b55e76a3b718c9d9ab13336021b       | 1     | 66/128       |  51.56%
+sem-Battery-62733b55e76a3b718c9d9ab13336021b       | 2     | 77/128       |  60.16%
+sem-Battery-62733b55e76a3b718c9d9ab13336021b       | 3     | 93/128       |  72.66%
+   >>> AVG                                         | All   | 78.7/128     |  61.46% (Std: 11.1)
+sem-Battery-630dd3e061ddbb38592b368dd25aa8a7       | 1     | 43/128       |  33.59%
+sem-Battery-630dd3e061ddbb38592b368dd25aa8a7       | 2     | 47/128       |  36.72%
+sem-Battery-630dd3e061ddbb38592b368dd25aa8a7       | 3     | 49/128       |  38.28%
+   >>> AVG                                         | All   | 46.3/128     |  36.20% (Std: 2.5)
+sem-Battery-f168cb95bee9962f171dcfaba5dcf7df       | 1     | 65/128       |  50.78%
+sem-Battery-f168cb95bee9962f171dcfaba5dcf7df       | 2     | 67/128       |  52.34%
+sem-Battery-f168cb95bee9962f171dcfaba5dcf7df       | 3     | 65/128       |  50.78%
+   >>> AVG                                         | All   | 65.7/128     |  51.30% (Std: 0.9)
+sem-Battery-f8a093851f146122dd4616bdfbd70670       | 1     | 72/128       |  56.25%
+sem-Battery-f8a093851f146122dd4616bdfbd70670       | 2     | 74/128       |  57.81%
+sem-Battery-f8a093851f146122dd4616bdfbd70670       | 3     | 78/128       |  60.94%
+   >>> AVG                                         | All   | 74.7/128     |  58.33% (Std: 2.5)
+sem-Book-11183af410a81c186f525e79a05bbcb3          | 1     | 40/128       |  31.25%
+sem-Book-11183af410a81c186f525e79a05bbcb3          | 2     | 48/128       |  37.50%
+sem-Book-11183af410a81c186f525e79a05bbcb3          | 3     | 52/128       |  40.62%
+   >>> AVG                                         | All   | 46.7/128     |  36.46% (Std: 5.0)
+sem-Book-485d9ea2f47335b03e27fc67bf70fa23          | 1     | 36/128       |  28.12%
+sem-Book-485d9ea2f47335b03e27fc67bf70fa23          | 2     | 39/128       |  30.47%
+sem-Book-485d9ea2f47335b03e27fc67bf70fa23          | 3     | 51/128       |  39.84%
+   >>> AVG                                         | All   | 42.0/128     |  32.81% (Std: 6.5)
+sem-Book-5fb3c24bb78a75976ad1e524762a34d5          | 1     | 35/128       |  27.34%
+sem-Book-5fb3c24bb78a75976ad1e524762a34d5          | 2     | 46/128       |  35.94%
+sem-Book-5fb3c24bb78a75976ad1e524762a34d5          | 3     | 45/128       |  35.16%
+   >>> AVG                                         | All   | 42.0/128     |  32.81% (Std: 5.0)
+sem-Book-63c552fb147b553994de7b39c8fe55aa          | 1     | 26/128       |  20.31%
+sem-Book-63c552fb147b553994de7b39c8fe55aa          | 2     | 33/128       |  25.78%
+sem-Book-63c552fb147b553994de7b39c8fe55aa          | 3     | 40/128       |  31.25%
+   >>> AVG                                         | All   | 33.0/128     |  25.78% (Std: 5.7)
+sem-Book-f3671892b7732d98f660746ea5b1e425          | 1     | 45/128       |  35.16%
+sem-Book-f3671892b7732d98f660746ea5b1e425          | 2     | 40/128       |  31.25%
+sem-Book-f3671892b7732d98f660746ea5b1e425          | 3     | 46/128       |  35.94%
+   >>> AVG                                         | All   | 43.7/128     |  34.11% (Std: 2.6)
+sem-Calculator-1195f3e9e2d20c31af2bcf0b16fddd8f    | 1     | 46/128       |  35.94%
+sem-Calculator-1195f3e9e2d20c31af2bcf0b16fddd8f    | 2     | 54/128       |  42.19%
+sem-Calculator-1195f3e9e2d20c31af2bcf0b16fddd8f    | 3     | 44/128       |  34.38%
+   >>> AVG                                         | All   | 48.0/128     |  37.50% (Std: 4.3)
+sem-Calculator-28cae57a8d9f858b92eb9b3d545b01bd    | 1     | 54/128       |  42.19%
+sem-Calculator-28cae57a8d9f858b92eb9b3d545b01bd    | 2     | 51/128       |  39.84%
+sem-Calculator-28cae57a8d9f858b92eb9b3d545b01bd    | 3     | 49/128       |  38.28%
+   >>> AVG                                         | All   | 51.3/128     |  40.10% (Std: 2.1)
+sem-Calculator-473ea02038078433988af32f989056a2    | 1     | 56/128       |  43.75%
+sem-Calculator-473ea02038078433988af32f989056a2    | 2     | 57/128       |  44.53%
+sem-Calculator-473ea02038078433988af32f989056a2    | 3     | 63/128       |  49.22%
+   >>> AVG                                         | All   | 58.7/128     |  45.83% (Std: 3.1)
+sem-Calculator-62be0f7fe8076ede31fd93e535713515    | 1     | 48/128       |  37.50%
+sem-Calculator-62be0f7fe8076ede31fd93e535713515    | 2     | 49/128       |  38.28%
+sem-Calculator-62be0f7fe8076ede31fd93e535713515    | 3     | 46/128       |  35.94%
+   >>> AVG                                         | All   | 47.7/128     |  37.24% (Std: 1.2)
+sem-Calculator-bd983ce3c4734098303cda9f385c061     | 1     | 37/128       |  28.91%
+sem-Calculator-bd983ce3c4734098303cda9f385c061     | 2     | 43/128       |  33.59%
+sem-Calculator-bd983ce3c4734098303cda9f385c061     | 3     | 47/128       |  36.72%
+   >>> AVG                                         | All   | 42.3/128     |  33.07% (Std: 4.1)
+sem-Candle-187d89b0c436d0edc8ab9067fbd9681d        | 1     | 74/128       |  57.81%
+sem-Candle-187d89b0c436d0edc8ab9067fbd9681d        | 2     | 65/128       |  50.78%
+sem-Candle-187d89b0c436d0edc8ab9067fbd9681d        | 3     | 71/128       |  55.47%
+sem-Candle-88afa2933cf484378a8cf1e3e05903e3        | 1     | 66/128       |  51.56%
+sem-Candle-88afa2933cf484378a8cf1e3e05903e3        | 2     | 79/128       |  61.72%
+sem-Candle-88afa2933cf484378a8cf1e3e05903e3        | 3     | 92/128       |  71.88%
+sem-Candle-c29ceb4f2711534d9cbae40750f203a6        | 1     | 70/128       |  54.69%
+sem-Candle-c29ceb4f2711534d9cbae40750f203a6        | 2     | 62/128       |  48.44%
+sem-Candle-c29ceb4f2711534d9cbae40750f203a6        | 3     | 65/128       |  50.78%
+sem-Candle-da6658f36a9e81e8c4cbe5e698cebc61        | 1     | 16/128       |  12.50%
+sem-Candle-da6658f36a9e81e8c4cbe5e698cebc61        | 2     | 22/128       |  17.19%
+sem-Candle-da6658f36a9e81e8c4cbe5e698cebc61        | 3     | 20/128       |  15.62%
+sem-Candle-e045c2ee95aa4a6730c65e6f579cf287        | 1     | 83/128       |  64.84%
+sem-Candle-e045c2ee95aa4a6730c65e6f579cf287        | 2     | 91/128       |  71.09%
+sem-Candle-e045c2ee95aa4a6730c65e6f579cf287        | 3     | 87/128       |  67.97%
+sem-Candle-f8760b585415ba4a6b32fbc60e12dcfe        | 1     | 91/128       |  71.09%
+sem-Candle-f8760b585415ba4a6b32fbc60e12dcfe        | 1     | 83/128       |  64.84%
+sem-Candle-f8760b585415ba4a6b32fbc60e12dcfe        | 2     | 100/128       |  78.12%
+sem-Candle-f8760b585415ba4a6b32fbc60e12dcfe        | 3     | 98/128       |  76.56%
+sem-Cap-60104a0945f83b063f30fadefd6911f2           | 1     | 73/128       |  57.03%
+sem-Cap-60104a0945f83b063f30fadefd6911f2           | 2     | 74/128       |  57.81%
+sem-Cap-60104a0945f83b063f30fadefd6911f2           | 3     | 80/128       |  62.50%
+sem-Cap-60104a0945f83b063f30fadefd6911f2           | 3     | 78/128       |  60.94%
+sem-Cap-90c6bffdc81cedbeb80102c6e0a7618a           | 1     | 71/128       |  55.47%
+sem-Cap-90c6bffdc81cedbeb80102c6e0a7618a           | 2     | 74/128       |  57.81%
+sem-Cap-90c6bffdc81cedbeb80102c6e0a7618a           | 3     | 80/128       |  62.50%
+sem-Cap-c2cf2cf35d08662945c5fa74440a4519           | 1     | 71/128       |  55.47%
+sem-Cap-c2cf2cf35d08662945c5fa74440a4519           | 2     | 70/128       |  54.69%
+sem-Cap-c2cf2cf35d08662945c5fa74440a4519           | 3     | 66/128       |  51.56%
+sem-Cap-ed52d2c2a9c1b606cf9bbc203a5cff99           | 1     | 62/128       |  48.44%
+sem-Cap-ed52d2c2a9c1b606cf9bbc203a5cff99           | 2     | 73/128       |  57.03%
+sem-Cap-ed52d2c2a9c1b606cf9bbc203a5cff99           | 3     | 79/128       |  61.72%
+sem-CellPhone-e1f4c110a670bab48b89df7bead6cd94     | 1     | 38/128       |  29.69%
+sem-CellPhone-e1f4c110a670bab48b89df7bead6cd94     | 2     | 41/128       |  32.03%
+sem-CellPhone-e1f4c110a670bab48b89df7bead6cd94     | 3     | 54/128       |  42.19%
+sem-CerealBox-12a565f8aecaafcbce41b639931f9ca1     | 1     | 35/128       |  27.34%
+sem-CerealBox-12a565f8aecaafcbce41b639931f9ca1     | 2     | 45/128       |  35.16%
+sem-CerealBox-12a565f8aecaafcbce41b639931f9ca1     | 3     | 40/128       |  31.25%
+sem-CerealBox-a61cd12446207107d59ff053d1480d84     | 1     | 23/128       |  17.97%
+sem-CerealBox-a61cd12446207107d59ff053d1480d84     | 2     | 33/128       |  25.78%
+sem-CerealBox-a61cd12446207107d59ff053d1480d84     | 3     | 37/128       |  28.91%
+sem-CerealBox-a69cca2394a1da2c3df318a0e4be8421     | 1     | 31/128       |  24.22%
+sem-CerealBox-a69cca2394a1da2c3df318a0e4be8421     | 2     | 39/128       |  30.47%
+sem-CerealBox-a69cca2394a1da2c3df318a0e4be8421     | 3     | 36/128       |  28.12%
+sem-CerealBox-abc86fa217ffeeeab3c769e22341ffb4     | 1     | 25/128       |  19.53%
+sem-CerealBox-abc86fa217ffeeeab3c769e22341ffb4     | 2     | 37/128       |  28.91%
+sem-CerealBox-abc86fa217ffeeeab3c769e22341ffb4     | 3     | 28/128       |  21.88%
+sem-CerealBox-d94ef42ef2837fc964c6bdeaa6c09681     | 1     | 102/128       |  79.69%
+sem-CerealBox-d94ef42ef2837fc964c6bdeaa6c09681     | 2     | 95/128       |  74.22%
+sem-CerealBox-d94ef42ef2837fc964c6bdeaa6c09681     | 3     | 99/128       |  77.34%
+sem-Coin-3114a48018c1b0ba316e398e79bfa21a          | 1     | 26/128       |  20.31%
+sem-Coin-3114a48018c1b0ba316e398e79bfa21a          | 2     | 28/128       |  21.88%
+sem-Coin-3114a48018c1b0ba316e398e79bfa21a          | 3     | 35/128       |  27.34%
+sem-Coin-b748261bf05afa1e4dec1b3e5b450774          | 1     | 40/128       |  31.25%
+sem-Coin-b748261bf05afa1e4dec1b3e5b450774          | 2     | 41/128       |  32.03%
+sem-Coin-b748261bf05afa1e4dec1b3e5b450774          | 3     | 54/128       |  42.19%
+sem-Coin-cb826e0205ac0134316e398e79bfa21a          | 1     | 34/128       |  26.56%
+sem-Coin-cb826e0205ac0134316e398e79bfa21a          | 2     | 25/128       |  19.53%
+sem-Coin-cb826e0205ac0134316e398e79bfa21a          | 3     | 30/128       |  23.44%
+sem-Coin-d85d70ee773585b4158f0afc845a367           | 1     | 21/128       |  16.41%
+sem-Coin-d85d70ee773585b4158f0afc845a367           | 2     | 26/128       |  20.31%
+sem-Coin-d85d70ee773585b4158f0afc845a367           | 3     | 26/128       |  20.31%
+sem-Coin-f28ea389bf901129de650492e45fb14f          | 1     | 63/128       |  49.22%
+sem-Coin-f28ea389bf901129de650492e45fb14f          | 2     | 91/128       |  71.09%
+sem-Coin-f28ea389bf901129de650492e45fb14f          | 3     | 96/128       |  75.00%
+sem-Donkey-b09e0a52bd3b1b4eab2bd7322386ffd         | 1     | 84/128       |  65.62%
+sem-Donkey-b09e0a52bd3b1b4eab2bd7322386ffd         | 2     | 97/128       |  75.78%
+sem-Donkey-b09e0a52bd3b1b4eab2bd7322386ffd         | 3     | 95/128       |  74.22%
+sem-FoodItem-10a4e3c7c20cde9f3480e103b4cacefa      | 1     | 52/128       |  40.62%
+sem-FoodItem-10a4e3c7c20cde9f3480e103b4cacefa      | 2     | 53/128       |  41.41%
+sem-FoodItem-10a4e3c7c20cde9f3480e103b4cacefa      | 3     | 56/128       |  43.75%
+sem-FoodItem-22eeb83ef02b2d33b6ad7859401587de      | 1     | 102/128       |  79.69%
+sem-FoodItem-22eeb83ef02b2d33b6ad7859401587de      | 2     | 89/128       |  69.53%
+sem-FoodItem-22eeb83ef02b2d33b6ad7859401587de      | 3     | 116/128       |  90.62%
+sem-FoodItem-70f060e21bbead0ee407c03baf6bfbc4      | 1     | 62/128       |  48.44%
+sem-FoodItem-70f060e21bbead0ee407c03baf6bfbc4      | 2     | 35/128       |  27.34%
+sem-FoodItem-70f060e21bbead0ee407c03baf6bfbc4      | 3     | 81/128       |  63.28%
+sem-FoodItem-d39ff720d30aa9114f0331b81f3e1ef       | 1     | 93/128       |  72.66%
+sem-FoodItem-d39ff720d30aa9114f0331b81f3e1ef       | 2     | 89/128       |  69.53%
+sem-FoodItem-d39ff720d30aa9114f0331b81f3e1ef       | 3     | 85/128       |  66.41%
+sem-FoodItem-e9434dbb0c95dea6c72ae378512f15e4      | 1     | 47/128       |  36.72%
+sem-FoodItem-e9434dbb0c95dea6c72ae378512f15e4      | 2     | 52/128       |  40.62%
+sem-FoodItem-e9434dbb0c95dea6c72ae378512f15e4      | 3     | 55/128       |  42.97%
+sem-FoodItem-ffe702c059d0fe5e6617a7fd9720002b      | 1     | 44/128       |  34.38%
+sem-FoodItem-ffe702c059d0fe5e6617a7fd9720002b      | 2     | 53/128       |  41.41%
+sem-FoodItem-ffe702c059d0fe5e6617a7fd9720002b      | 3     | 50/128       |  39.06%
+sem-Ipod-197cd6122af749233cd2494a82e84da           | 1     | 76/128       |  59.38%
+sem-Ipod-197cd6122af749233cd2494a82e84da           | 2     | 99/128       |  77.34%
+sem-Ipod-197cd6122af749233cd2494a82e84da           | 3     | 89/128       |  69.53%
+sem-Ipod-1b770536109f699e3f99b006c29193b0          | 1     | 72/128       |  56.25%
+sem-Ipod-1b770536109f699e3f99b006c29193b0          | 2     | 77/128       |  60.16%
+sem-Ipod-1b770536109f699e3f99b006c29193b0          | 3     | 73/128       |  57.03%
+sem-Ipod-6bed8d24f785a2b2998c00d102bcb284          | 1     | 74/128       |  57.81%
+sem-Ipod-6bed8d24f785a2b2998c00d102bcb284          | 2     | 95/128       |  74.22%
+sem-Ipod-6bed8d24f785a2b2998c00d102bcb284          | 3     | 92/128       |  71.88%
+sem-Ipod-b48bcf93241f5bfdb9ad65086d99dd44          | 1     | 46/128       |  35.94%
+sem-Ipod-b48bcf93241f5bfdb9ad65086d99dd44          | 2     | 45/128       |  35.16%
+sem-Ipod-b48bcf93241f5bfdb9ad65086d99dd44          | 3     | 52/128       |  40.62%
+sem-Ipod-d6069ba76ee6d4b57a79dc2e5d99bded          | 1     | 39/128       |  30.47%
+sem-Ipod-d6069ba76ee6d4b57a79dc2e5d99bded          | 2     | 30/128       |  23.44%
+sem-Ipod-d6069ba76ee6d4b57a79dc2e5d99bded          | 3     | 38/128       |  29.69%
+sem-Key-13ce46c3ba8951bf4fb6842b3610149            | 1     | 80/128       |  62.50%
+sem-Key-13ce46c3ba8951bf4fb6842b3610149            | 2     | 85/128       |  66.41%
+sem-Key-13ce46c3ba8951bf4fb6842b3610149            | 3     | 79/128       |  61.72%
+sem-Key-41128930ff1e7a85763ffa228e9509c8           | 1     | 88/128       |  68.75%
+sem-Key-41128930ff1e7a85763ffa228e9509c8           | 2     | 84/128       |  65.62%
+sem-Key-41128930ff1e7a85763ffa228e9509c8           | 3     | 99/128       |  77.34%
+sem-Key-82e7cf38cd8894fcfb9daed3fcd5f1b9           | 1     | 77/128       |  60.16%
+sem-Key-82e7cf38cd8894fcfb9daed3fcd5f1b9           | 2     | 94/128       |  73.44%
+sem-Key-82e7cf38cd8894fcfb9daed3fcd5f1b9           | 3     | 99/128       |  77.34%
+sem-Pencil-370867e6cf6f4ef8b5f19880cadbe491        | 1     | 67/128       |  52.34%
+sem-Pencil-370867e6cf6f4ef8b5f19880cadbe491        | 2     | 76/128       |  59.38%
+sem-Pencil-370867e6cf6f4ef8b5f19880cadbe491        | 3     | 67/128       |  52.34%
+sem-Pencil-4a06b2376ec1d05b3fd75834ebd059c4        | 1     | 64/128       |  50.00%
+sem-Pencil-4a06b2376ec1d05b3fd75834ebd059c4        | 2     | 63/128       |  49.22%
+sem-Pencil-4a06b2376ec1d05b3fd75834ebd059c4        | 3     | 60/128       |  46.88%
+sem-Pencil-6f14cba33c58664eccaa71a506b07337        | 1     | 63/128       |  49.22%
+sem-Pencil-6f14cba33c58664eccaa71a506b07337        | 2     | 60/128       |  46.88%
+sem-Pencil-6f14cba33c58664eccaa71a506b07337        | 3     | 48/128       |  37.50%
+sem-Pencil-839923a17af633dfb29a5ca18b250f3b        | 1     | 78/128       |  60.94%
+sem-Pencil-839923a17af633dfb29a5ca18b250f3b        | 2     | 66/128       |  51.56%
+sem-Pencil-839923a17af633dfb29a5ca18b250f3b        | 3     | 78/128       |  60.94%
+sem-Pencil-a7787ba523465ea1ef2e227a41551d79        | 1     | 65/128       |  50.78%
+sem-Pencil-a7787ba523465ea1ef2e227a41551d79        | 2     | 61/128       |  47.66%
+sem-Pencil-a7787ba523465ea1ef2e227a41551d79        | 3     | 63/128       |  49.22%
+sem-Plate-1389e932a2c776d83c143af07c12991a         | 1     | 41/128       |  32.03%
+sem-Plate-1389e932a2c776d83c143af07c12991a         | 2     | 43/128       |  33.59%
+sem-Plate-1389e932a2c776d83c143af07c12991a         | 3     | 38/128       |  29.69%
+sem-Plate-17079f40cfdc719a3f7d5255ff865380         | 1     | 84/128       |  65.62%
+sem-Plate-17079f40cfdc719a3f7d5255ff865380         | 2     | 83/128       |  64.84%
+sem-Plate-17079f40cfdc719a3f7d5255ff865380         | 3     | 75/128       |  58.59%
+sem-Plate-6372c4d2e046d0fd7d3aa3bae1f7b494         | 1     | 71/128       |  55.47%
+sem-Plate-6372c4d2e046d0fd7d3aa3bae1f7b494         | 2     | 73/128       |  57.03%
+sem-Plate-6372c4d2e046d0fd7d3aa3bae1f7b494         | 3     | 71/128       |  55.47%
+sem-SodaCan-16526d147e837c386829bf9ee210f5e7       | 1     | 39/128       |  30.47%
+sem-SodaCan-16526d147e837c386829bf9ee210f5e7       | 2     | 46/128       |  35.94%
+sem-SodaCan-16526d147e837c386829bf9ee210f5e7       | 3     | 44/128       |  34.38%
+sem-SodaCan-343287cd508a798d38df439574e01b2        | 1     | 45/128       |  35.16%
+sem-SodaCan-343287cd508a798d38df439574e01b2        | 2     | 43/128       |  33.59%
+sem-SodaCan-343287cd508a798d38df439574e01b2        | 3     | 45/128       |  35.16%
+sem-SodaCan-3c8af6b0aeaf13c2abf4b6b757f4f768       | 1     | 28/128       |  21.88%
+sem-SodaCan-3c8af6b0aeaf13c2abf4b6b757f4f768       | 2     | 38/128       |  29.69%
+sem-SodaCan-3c8af6b0aeaf13c2abf4b6b757f4f768       | 3     | 33/128       |  25.78%
+sem-SodaCan-bb0262b63f857b24dc4868f575aa7e3c       | 1     | 54/128       |  42.19%
+sem-SodaCan-bb0262b63f857b24dc4868f575aa7e3c       | 2     | 55/128       |  42.97%
+sem-SodaCan-bb0262b63f857b24dc4868f575aa7e3c       | 3     | 52/128       |  40.62%
+sem-SodaCan-cbb5347c6da1d885c617fcca80b33ab4       | 1     | 68/128       |  53.12%
+sem-SodaCan-cbb5347c6da1d885c617fcca80b33ab4       | 2     | 73/128       |  57.03%
+sem-SodaCan-cbb5347c6da1d885c617fcca80b33ab4       | 3     | 74/128       |  57.81%
+sem-Stapler-1324cdd76d94a6cec7a3afc566c84174       | 1     | 41/128       |  32.03%
+sem-Stapler-1324cdd76d94a6cec7a3afc566c84174       | 2     | 54/128       |  42.19%
+sem-Stapler-1324cdd76d94a6cec7a3afc566c84174       | 3     | 60/128       |  46.88%
+sem-Stapler-94f8710a6b0eb800bb684e59cc21109c       | 1     | 77/128       |  60.16%
+sem-Stapler-94f8710a6b0eb800bb684e59cc21109c       | 2     | 85/128       |  66.41%
+sem-Stapler-94f8710a6b0eb800bb684e59cc21109c       | 3     | 87/128       |  67.97%
+sem-Stapler-988004d506b3b75e5e40cf2ee4f6ead        | 1     | 87/128       |  67.97%
+sem-Stapler-988004d506b3b75e5e40cf2ee4f6ead        | 2     | 83/128       |  64.84%
+sem-Stapler-988004d506b3b75e5e40cf2ee4f6ead        | 3     | 93/128       |  72.66%
+sem-Stapler-9a92d1c8ff58b7895eec2fc908a2aeaf       | 1     | 90/128       |  70.31%
+sem-Stapler-9a92d1c8ff58b7895eec2fc908a2aeaf       | 2     | 88/128       |  68.75%
+sem-Stapler-9a92d1c8ff58b7895eec2fc908a2aeaf       | 3     | 84/128       |  65.62%
+sem-Stapler-b5fc0f0125873b3d4db629c0c07799a3       | 1     | 79/128       |  61.72%
+sem-Stapler-b5fc0f0125873b3d4db629c0c07799a3       | 2     | 75/128       |  58.59%
+sem-Stapler-b5fc0f0125873b3d4db629c0c07799a3       | 3     | 80/128       |  62.50%
+sem-TissueBox-13a913b33fb29f7741f9f28bc4fa9522     | 1     | 40/128       |  31.25%
+sem-TissueBox-13a913b33fb29f7741f9f28bc4fa9522     | 2     | 43/128       |  33.59%
+sem-TissueBox-13a913b33fb29f7741f9f28bc4fa9522     | 3     | 50/128       |  39.06%
+sem-TissueBox-266911058f9345d8c6e01b363ae6db1b     | 1     | 38/128       |  29.69%
+sem-TissueBox-266911058f9345d8c6e01b363ae6db1b     | 2     | 45/128       |  35.16%
+sem-TissueBox-266911058f9345d8c6e01b363ae6db1b     | 3     | 51/128       |  39.84%
+sem-TissueBox-5128910785490905c58e834f0b160845     | 1     | 68/128       |  53.12%
+sem-TissueBox-5128910785490905c58e834f0b160845     | 2     | 67/128       |  52.34%
+sem-TissueBox-5128910785490905c58e834f0b160845     | 3     | 72/128       |  56.25%
+sem-TissueBox-78f9f10fde0ae0bcd2673f5dfbf4ce1      | 1     | 19/128       |  14.84%
+sem-TissueBox-78f9f10fde0ae0bcd2673f5dfbf4ce1      | 2     | 27/128       |  21.09%
+sem-TissueBox-78f9f10fde0ae0bcd2673f5dfbf4ce1      | 3     | 19/128       |  14.84%
+sem-TissueBox-e1a25cabcd4b233bb4c86e56e2f0dc0c     | 1     | 32/128       |  25.00%
+sem-TissueBox-e1a25cabcd4b233bb4c86e56e2f0dc0c     | 2     | 52/128       |  40.62%
+sem-TissueBox-e1a25cabcd4b233bb4c86e56e2f0dc0c     | 3     | 41/128       |  32.03%
+sem-USBStick-1342351a82465eeef2cdad303f49c9f9      | 1     | 87/128       |  67.97%
+sem-USBStick-1342351a82465eeef2cdad303f49c9f9      | 2     | 72/128       |  56.25%
+sem-USBStick-1342351a82465eeef2cdad303f49c9f9      | 3     | 78/128       |  60.94%
+sem-USBStick-27721f92f4f94ae2c5243a0ab191990d      | 1     | 61/128       |  47.66%
+sem-USBStick-27721f92f4f94ae2c5243a0ab191990d      | 2     | 65/128       |  50.78%
+sem-USBStick-27721f92f4f94ae2c5243a0ab191990d      | 3     | 51/128       |  39.84%
+sem-USBStick-9a9508597dee231d4e205745311c3a        | 1     | 62/128       |  48.44%
+sem-USBStick-9a9508597dee231d4e205745311c3a        | 2     | 75/128       |  58.59%
+sem-USBStick-9a9508597dee231d4e205745311c3a        | 3     | 70/128       |  54.69%
+sem-USBStick-aad9d9e21483e449498d1fb5502f7750      | 1     | 66/128       |  51.56%
+sem-USBStick-aad9d9e21483e449498d1fb5502f7750      | 2     | 64/128       |  50.00%
+sem-USBStick-aad9d9e21483e449498d1fb5502f7750      | 3     | 65/128       |  50.78%
+sem-USBStick-e2e75212fefa0ecf30e9a79a761377a4      | 1     | 40/128       |  31.25%
+sem-USBStick-e2e75212fefa0ecf30e9a79a761377a4      | 2     | 55/128       |  42.97%
+sem-USBStick-e2e75212fefa0ecf30e9a79a761377a4      | 3     | 48/128       |  37.50%
+sem-VideoGameConsole-156b55cd3d9a6757d239d19077185143 | 1     | 47/128       |  36.72%
+sem-VideoGameConsole-156b55cd3d9a6757d239d19077185143 | 2     | 52/128       |  40.62%
+sem-VideoGameConsole-156b55cd3d9a6757d239d19077185143 | 3     | 49/128       |  38.28%
+sem-VideoGameConsole-4b684cba87483cdd5e07d9ea9f6e91c8 | 1     | 46/128       |  35.94%
+sem-VideoGameConsole-4b684cba87483cdd5e07d9ea9f6e91c8 | 2     | 44/128       |  34.38%
+sem-VideoGameConsole-4b684cba87483cdd5e07d9ea9f6e91c8 | 3     | 55/128       |  42.97%
+sem-VideoGameConsole-6bd2fe57f964005e1900df0c40b16bf3 | 1     | 43/128       |  33.59%
+sem-VideoGameConsole-6bd2fe57f964005e1900df0c40b16bf3 | 2     | 56/128       |  43.75%
+sem-VideoGameConsole-6bd2fe57f964005e1900df0c40b16bf3 | 3     | 63/128       |  49.22%
+sem-VideoGameConsole-b244bc268f373764d986702cba1c04f7 | 1     | 48/128       |  37.50%
+sem-VideoGameConsole-b244bc268f373764d986702cba1c04f7 | 2     | 50/128       |  39.06%
+sem-VideoGameConsole-b244bc268f373764d986702cba1c04f7 | 3     | 51/128       |  39.84%
+sem-VideoGameConsole-e3694ae657167c79bec436d295978d | 1     | 40/128       |  31.25%
+sem-VideoGameConsole-e3694ae657167c79bec436d295978d | 2     | 41/128       |  32.03%
+sem-VideoGameConsole-e3694ae657167c79bec436d295978d | 3     | 47/128       |  36.72%
+sem-VideoGameController-1046b3d5a381a8902e5ae31c6c631a39 | 1     | 78/128       |  60.94%
+sem-VideoGameController-1046b3d5a381a8902e5ae31c6c631a39 | 2     | 78/128       |  60.94%
+sem-VideoGameController-1046b3d5a381a8902e5ae31c6c631a39 | 3     | 83/128       |  64.84%
+sem-VideoGameController-1ce1db5e6f9b9accf3ddd47627ca960 | 1     | 62/128       |  48.44%
+sem-VideoGameController-1ce1db5e6f9b9accf3ddd47627ca960 | 2     | 75/128       |  58.59%
+sem-VideoGameController-1ce1db5e6f9b9accf3ddd47627ca960 | 3     | 59/128       |  46.09%
+sem-VideoGameController-29e9ba2e86a2fd8ecf3ddd47627ca960 | 1     | 49/128       |  38.28%
+sem-VideoGameController-29e9ba2e86a2fd8ecf3ddd47627ca960 | 2     | 77/128       |  60.16%
+sem-VideoGameController-29e9ba2e86a2fd8ecf3ddd47627ca960 | 3     | 55/128       |  42.97%
+sem-VideoGameController-5ae9e17a7f90db1f200c856a4ef1939f | 1     | 87/128       |  67.97%
+sem-VideoGameController-5ae9e17a7f90db1f200c856a4ef1939f | 2     | 91/128       |  71.09%
+sem-VideoGameController-5ae9e17a7f90db1f200c856a4ef1939f | 3     | 84/128       |  65.62%
+sem-VideoGameController-bde4419d49641d1a4452974e2a3ce49e | 1     | 66/128       |  51.56%
+sem-VideoGameController-bde4419d49641d1a4452974e2a3ce49e | 2     | 69/128       |  53.91%
+sem-VideoGameController-bde4419d49641d1a4452974e2a3ce49e | 3     | 65/128       |  50.78%
