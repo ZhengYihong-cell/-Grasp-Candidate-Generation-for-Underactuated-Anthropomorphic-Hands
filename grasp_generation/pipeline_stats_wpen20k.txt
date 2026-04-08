@@ -1,0 +1,48 @@
+
+RUN START: EXP=baseline_wpen20k | w_pen=20000.0
+Object Code                                        | Seed  | Succ/Total   | Rate    
+--------------------------------------------------------------------------------
+core-bottle-1071fa4cddb2da2fc8724d5673a063a6       | 1     | 0/128       |   0.00%
+core-bottle-1071fa4cddb2da2fc8724d5673a063a6       | 2     | 0/128       |   0.00%
+core-bottle-1071fa4cddb2da2fc8724d5673a063a6       | 3     | 0/128       |   0.00%
+core-bottle-3b0e35ff08f09a85f0d11ae402ef940e       | 1     | 0/128       |   0.00%
+core-bottle-3b0e35ff08f09a85f0d11ae402ef940e       | 2     | 0/128       |   0.00%
+core-bottle-3b0e35ff08f09a85f0d11ae402ef940e       | 3     | 0/128       |   0.00%
+core-bottle-3dbd66422997d234b811ffed11682339       | 1     | 0/128       |   0.00%
+core-bottle-3dbd66422997d234b811ffed11682339       | 2     | 0/128       |   0.00%
+core-bottle-3dbd66422997d234b811ffed11682339       | 3     | 0/128       |   0.00%
+core-bottle-9da48acd8046be50307e049494951dab       | 1     | 0/128       |   0.00%
+core-bottle-9da48acd8046be50307e049494951dab       | 2     | 0/128       |   0.00%
+core-bottle-9da48acd8046be50307e049494951dab       | 3     | 0/128       |   0.00%
+core-bottle-d30623112e58b893eee7d6dab02eb061       | 1     | 0/128       |   0.00%
+core-bottle-d30623112e58b893eee7d6dab02eb061       | 2     | 0/128       |   0.00%
+core-bottle-d30623112e58b893eee7d6dab02eb061       | 3     | 0/128       |   0.00%
+core-bowl-11547e8d8f143557525b133235812833         | 1     | 0/128       |   0.00%
+core-bowl-11547e8d8f143557525b133235812833         | 2     | 0/128       |   0.00%
+core-bowl-11547e8d8f143557525b133235812833         | 3     | 0/128       |   0.00%
+core-bowl-34875f8448f98813a2c59a4d90e63212         | 1     | 0/128       |   0.00%
+core-bowl-34875f8448f98813a2c59a4d90e63212         | 2     | 0/128       |   0.00%
+core-bowl-34875f8448f98813a2c59a4d90e63212         | 3     | 0/128       |   0.00%
+core-bowl-bb7586ebee0dc2be4e346ee2650d150          | 1     | 0/128       |   0.00%
+core-bowl-bb7586ebee0dc2be4e346ee2650d150          | 2     | 0/128       |   0.00%
+core-bowl-bb7586ebee0dc2be4e346ee2650d150          | 3     | 0/128       |   0.00%
+core-bowl-c399bfee7f25f0ff95aab58c1db71c10         | 1     | 0/128       |   0.00%
+core-bowl-c399bfee7f25f0ff95aab58c1db71c10         | 2     | 0/128       |   0.00%
+core-bowl-c399bfee7f25f0ff95aab58c1db71c10         | 3     | 0/128       |   0.00%
+core-bowl-ea473a79fd2c98e5789eafad9d8a9394         | 1     | 0/128       |   0.00%
+core-bowl-ea473a79fd2c98e5789eafad9d8a9394         | 2     | 0/128       |   0.00%
+core-bowl-ea473a79fd2c98e5789eafad9d8a9394         | 3     | 0/128       |   0.00%
+core-can-10c9a321485711a88051229d056d81db          | 1     | 0/128       |   0.00%
+core-can-10c9a321485711a88051229d056d81db          | 2     | 0/128       |   0.00%
+core-can-10c9a321485711a88051229d056d81db          | 3     | 0/128       |   0.00%
+core-can-52e295024593705fb00c487926b62c9           | 1     | 0/128       |   0.00%
+core-can-52e295024593705fb00c487926b62c9           | 2     | 0/128       |   0.00%
+core-can-52e295024593705fb00c487926b62c9           | 3     | 0/128       |   0.00%
+core-can-af444e72a44e6db153c22afefaf6f2a4          | 1     | 0/128       |   0.00%
+core-can-af444e72a44e6db153c22afefaf6f2a4          | 2     | 0/128       |   0.00%
+core-can-af444e72a44e6db153c22afefaf6f2a4          | 3     | 0/128       |   0.00%
+core-can-eac30c41aad2ff27c0ca8d7a07be3be           | 1     | 0/128       |   0.00%
+core-can-eac30c41aad2ff27c0ca8d7a07be3be           | 2     | 0/128       |   0.00%
+core-can-eac30c41aad2ff27c0ca8d7a07be3be           | 3     | 0/128       |   0.00%
+core-cellphone-1105c21040f11b4aec5c418afd946fad    | 1     | 0/128       |   0.00%
+core-cellphone-1105c21040f11b4aec5c418afd946fad    | 2     | 0/128       |   0.00%

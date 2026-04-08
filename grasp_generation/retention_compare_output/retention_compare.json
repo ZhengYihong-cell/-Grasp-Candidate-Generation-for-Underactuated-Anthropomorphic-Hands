@@ -1,0 +1,30 @@
+{
+    "Ours": {
+        "exp_root": "../data/experiments/Synergy_Full_20260302_100247",
+        "n_objects": 160,
+        "mean_object_std_rate": 48.5009765625,
+        "mean_object_pert_rate": 47.734375,
+        "mean_object_retention": 85.98211637946046,
+        "global_std_rate": 48.5009765625,
+        "global_pert_rate": 47.734375,
+        "global_retention": 87.34521292660827,
+        "total_full": 20480,
+        "total_std": 9933,
+        "total_pert": 9776,
+        "total_retained": 8676
+    },
+    "Baseline": {
+        "exp_root": "../data/experiments/Baseline_20260226_173908",
+        "n_objects": 160,
+        "mean_object_std_rate": 23.8623046875,
+        "mean_object_pert_rate": 23.1103515625,
+        "mean_object_retention": 76.0978139559661,
+        "global_std_rate": 23.8623046875,
+        "global_pert_rate": 23.1103515625,
+        "global_retention": 81.2768569674647,
+        "total_full": 20480,
+        "total_std": 4887,
+        "total_pert": 4733,
+        "total_retained": 3972
+    }
+}

@@ -18,7 +18,8 @@ import numpy as np
 import xml.etree.ElementTree as ET
 from time import sleep
 
-from isaacgym import gymapi
+from isaacgym import gymapi, gymtorch
+import torch
 
 gym = gymapi.acquire_gym()
 
@@ -191,6 +192,12 @@ class IsaacValidator:
         min_contact_ratio=0.0,  # [放宽] 0.1 -> 0.0 (只要最后能抓住，过程不重要)
         min_contact_bodies=2,   # 保持 2 (二指捏)
         max_dist_drift=0.30,
+        # [Randomized Perturbation]
+        enable_perturb=False,
+        perturb_eval_step=20,
+        perturb_linvel=0.06,
+        perturb_angvel=0.60,
+        perturb_seed=0,
     ):
         self.mode = mode
         self.gpu = int(gpu)
@@ -222,6 +229,14 @@ class IsaacValidator:
         self.MIN_CONTACT_RATIO = float(min_contact_ratio)
         self.MIN_CONTACT_BODIES = int(min_contact_bodies)
         self.MAX_DIST_DRIFT = float(max_dist_drift)
+
+        self.enable_perturb = bool(enable_perturb)
+        self.perturb_eval_step = int(perturb_eval_step)
+        self.perturb_linvel = float(perturb_linvel)
+        self.perturb_angvel = float(perturb_angvel)
+        self.perturb_seed = int(perturb_seed)
+        self.rng = np.random.default_rng(self.perturb_seed)
+        self._perturb_applied = False
 
         self.joint_names = [
             "thumb_cmc_roll", "thumb_cmc_yaw", "thumb_cmc_pitch", "thumb_mcp", "thumb_ip",
@@ -257,6 +272,9 @@ class IsaacValidator:
 
         self.sim = gym.create_sim(self.gpu, self.gpu, gymapi.SIM_PHYSX, self.sim_params)
         gym.prepare_sim(self.sim)
+        self.root_state_tensor = None
+        self.obj_actor_indices = []
+        self._perturb_applied = False
 
         self.camera_props = gymapi.CameraProperties()
         self.camera_props.width = 960
@@ -350,6 +368,58 @@ class IsaacValidator:
         lv = self._vec3_struct_to_np(st["vel"]["linear"][0])
         av = self._vec3_struct_to_np(st["vel"]["angular"][0])
         return float(np.linalg.norm(lv)), float(np.linalg.norm(av))
+    
+    def _sample_unit_vector(self):
+        v = self.rng.normal(size=3)
+        n = np.linalg.norm(v) + 1e-8
+        return v / n
+    
+    def _ensure_root_state_tensor(self):
+        """
+        只有在 env/actor 已经创建完成后，才去 acquire actor root state tensor。
+        否则 Isaac Gym 会返回 empty tensor，wrap 后变成 None。
+        """
+        if self.root_state_tensor is None:
+            raw = gym.acquire_actor_root_state_tensor(self.sim)
+            self.root_state_tensor = gymtorch.wrap_tensor(raw)
+            if self.root_state_tensor is None:
+                raise RuntimeError(
+                    "root_state_tensor is None. Make sure envs/actors have been created "
+                    "before acquiring actor root state tensor."
+                )
+
+    def _apply_randomized_velocity_kick(self):
+        """
+        用 actor root state tensor 给 object 注入一次随机速度脉冲。
+        只改 root linear/angular velocity，不再调用 set_actor_rigid_body_states，
+        从根源上避免 setRigidBodyStates 的 warning flood。
+        """
+        gym.refresh_actor_root_state_tensor(self.sim)
+
+        for sim_idx in self.obj_actor_indices:
+            lin_dir = self._sample_unit_vector()
+            ang_dir = self._sample_unit_vector()
+
+            lin_mag = self.rng.uniform(0.0, self.perturb_linvel)
+            ang_mag = self.rng.uniform(0.0, self.perturb_angvel)
+
+            lin_kick = torch.tensor(
+                lin_dir * lin_mag,
+                device=self.root_state_tensor.device,
+                dtype=self.root_state_tensor.dtype,
+            )
+            ang_kick = torch.tensor(
+                ang_dir * ang_mag,
+                device=self.root_state_tensor.device,
+                dtype=self.root_state_tensor.dtype,
+            )
+
+            # root state layout:
+            # [0:3]=pos, [3:7]=quat, [7:10]=linvel, [10:13]=angvel
+            self.root_state_tensor[sim_idx, 7:10] += lin_kick
+            self.root_state_tensor[sim_idx, 10:13] += ang_kick
+
+        gym.set_actor_root_state_tensor(self.sim, gymtorch.unwrap_tensor(self.root_state_tensor))
 
     def _build_full_target_from_qpos(self, env, hand_actor_handle, qpos17: np.ndarray) -> np.ndarray:
         dof_states = gym.get_actor_dof_states(env, hand_actor_handle, gymapi.STATE_ALL)
@@ -418,6 +488,8 @@ class IsaacValidator:
             obj_actor_handle = gym.create_actor(env, self.obj_asset, obj_pose, "obj", 0, 1)
             self.obj_handles.append(obj_actor_handle)
             gym.set_actor_scale(env, obj_actor_handle, float(obj_scale))
+            obj_sim_idx = gym.get_actor_index(env, obj_actor_handle, gymapi.DOMAIN_SIM)
+            self.obj_actor_indices.append(obj_sim_idx)
             self.obj_rb_sets.append(self._set_actor_friction(env, obj_actor_handle, self.obj_friction))
             self._obj_ref_pos.append(None)
 
@@ -445,12 +517,99 @@ class IsaacValidator:
         obj_actor_handle = gym.create_actor(env, self.obj_asset, obj_pose, "obj", 0, 1)
         self.obj_handles.append(obj_actor_handle)
         gym.set_actor_scale(env, obj_actor_handle, float(obj_scale))
+        obj_sim_idx = gym.get_actor_index(env, obj_actor_handle, gymapi.DOMAIN_SIM)
+        self.obj_actor_indices.append(obj_sim_idx)
         self.obj_rb_sets.append(self._set_actor_friction(env, obj_actor_handle, self.obj_friction))
         self._obj_ref_pos.append(None)
 
+    # def run_sim(self):
+    #     warm = max(0, min(self.warmup_steps, self.sim_step))
+    #     eval_steps = max(0, self.sim_step - warm)
+
+    #     # Warmup
+    #     for _ in range(warm):
+    #         gym.simulate(self.sim)
+    #         gym.fetch_results(self.sim, True)
+    #         for i, env in enumerate(self.envs):
+    #             gym.set_actor_dof_position_targets(env, self.hand_handles[i], self._hand_target_full[i])
+    #         if self.has_viewer:
+    #             sleep(self.debug_interval)
+    #             if gym.query_viewer_has_closed(self.viewer): break
+    #             gym.step_graphics(self.sim)
+    #             gym.draw_viewer(self.viewer, self.sim, False)
+
+    #     for i in range(len(self.envs)):
+    #         self._obj_ref_pos[i] = self._get_actor_root_pos(self.envs[i], self.obj_handles[i])
+
+    #     # Eval Loop
+    #     contact_history = np.zeros((len(self.envs), eval_steps), dtype=np.bool_)
+    #     for step in range(eval_steps):
+    #         gym.simulate(self.sim)
+    #         gym.fetch_results(self.sim, True)
+    #         for i, env in enumerate(self.envs):
+    #             gym.set_actor_dof_position_targets(env, self.hand_handles[i], self._hand_target_full[i])
+    #             is_touching, _ = self._get_contact_info(i)
+    #             contact_history[i, step] = is_touching
+    #         if self.has_viewer:
+    #             sleep(self.debug_interval)
+    #             if gym.query_viewer_has_closed(self.viewer): break
+    #             gym.step_graphics(self.sim)
+    #             gym.draw_viewer(self.viewer, self.sim, False)
+
+    #     success = []
+    #     fly_away_dist = max(self.MAX_DIST_DRIFT, 1.0)
+    #     is_debug_mode = (self.mode == "gui")
+
+    #     for i in range(len(self.envs)):
+    #         env = self.envs[i]
+    #         obj_h = self.obj_handles[i]
+
+    #         lin_v, ang_v = self._get_object_velocity(env, obj_h)
+    #         # [核心逻辑]：如果 Drift 极小（没飞走）且最后时刻 Contact Bodies >= 2（多点包络），就直接算成功
+    #         # 忽略 Velocity 的震荡
+            
+    #         p_now = self._get_actor_root_pos(env, obj_h)
+    #         p_ref = self._obj_ref_pos[i]
+    #         drift = float(np.linalg.norm(p_now - p_ref))
+    #         not_flown_away = (drift < fly_away_dist)
+
+    #         last_touch, num_bodies = self._get_contact_info(i)
+    #         has_multi_contact = (num_bodies >= self.MIN_CONTACT_BODIES)
+
+    #         # 宽松判定：
+    #         # 1. 没飞走 (Drift < 1.0)
+    #         # 2. 多点包络 (Bodies >= 2)
+    #         # 3. 如果前两条满足，直接 Pass（认为 Velocity 高是仿真震荡）
+    #         #    如果前两条不满足，再看传统的稳定性和 Ratio
+            
+    #         if not_flown_away and has_multi_contact:
+    #             passed = True
+    #         else:
+    #             # Fallback to strict check
+    #             is_stable = (lin_v < self.VEL_LIN_THRESH) and (ang_v < self.VEL_ANG_THRESH)
+    #             back = contact_history[i, int(eval_steps*0.5):] if eval_steps > 1 else contact_history[i]
+    #             contact_ratio = float(np.mean(back)) if back.size > 0 else 0.0
+    #             has_sustained_contact = (contact_ratio >= self.MIN_CONTACT_RATIO)
+    #             passed = not_flown_away and is_stable and (last_touch or has_sustained_contact)
+
+    #         success.append(bool(passed))
+
+    #         if is_debug_mode:
+    #             print(f"[DEBUG Env {i}] Pass={passed}")
+    #             if not passed:
+    #                 print(f"   -> Drift={drift:.3f}")
+    #                 print(f"   -> Vel Lin={lin_v:.3f} Ang={ang_v:.3f}")
+    #                 print(f"   -> Contact Bodies={num_bodies}")
+    #             else:
+    #                 print(f"   -> (Passed via Relaxed Check: Multi-Body={num_bodies}, Drift={drift:.3f})")
+
+    #     return success
+
     def run_sim(self):
+        self._ensure_root_state_tensor()
         warm = max(0, min(self.warmup_steps, self.sim_step))
         eval_steps = max(0, self.sim_step - warm)
+        self._perturb_applied = False
 
         # Warmup
         for _ in range(warm):
@@ -460,7 +619,8 @@ class IsaacValidator:
                 gym.set_actor_dof_position_targets(env, self.hand_handles[i], self._hand_target_full[i])
             if self.has_viewer:
                 sleep(self.debug_interval)
-                if gym.query_viewer_has_closed(self.viewer): break
+                if gym.query_viewer_has_closed(self.viewer):
+                    break
                 gym.step_graphics(self.sim)
                 gym.draw_viewer(self.viewer, self.sim, False)
 
@@ -470,15 +630,23 @@ class IsaacValidator:
         # Eval Loop
         contact_history = np.zeros((len(self.envs), eval_steps), dtype=np.bool_)
         for step in range(eval_steps):
+            # 在评估阶段的固定 step 施加一次随机扰动
+            if self.enable_perturb and (not self._perturb_applied) and step == self.perturb_eval_step:
+                self._apply_randomized_velocity_kick()
+                self._perturb_applied = True
+
             gym.simulate(self.sim)
             gym.fetch_results(self.sim, True)
+
             for i, env in enumerate(self.envs):
                 gym.set_actor_dof_position_targets(env, self.hand_handles[i], self._hand_target_full[i])
                 is_touching, _ = self._get_contact_info(i)
                 contact_history[i, step] = is_touching
+
             if self.has_viewer:
                 sleep(self.debug_interval)
-                if gym.query_viewer_has_closed(self.viewer): break
+                if gym.query_viewer_has_closed(self.viewer):
+                    break
                 gym.step_graphics(self.sim)
                 gym.draw_viewer(self.viewer, self.sim, False)
 
@@ -491,9 +659,7 @@ class IsaacValidator:
             obj_h = self.obj_handles[i]
 
             lin_v, ang_v = self._get_object_velocity(env, obj_h)
-            # [核心逻辑]：如果 Drift 极小（没飞走）且最后时刻 Contact Bodies >= 2（多点包络），就直接算成功
-            # 忽略 Velocity 的震荡
-            
+
             p_now = self._get_actor_root_pos(env, obj_h)
             p_ref = self._obj_ref_pos[i]
             drift = float(np.linalg.norm(p_now - p_ref))
@@ -502,18 +668,11 @@ class IsaacValidator:
             last_touch, num_bodies = self._get_contact_info(i)
             has_multi_contact = (num_bodies >= self.MIN_CONTACT_BODIES)
 
-            # 宽松判定：
-            # 1. 没飞走 (Drift < 1.0)
-            # 2. 多点包络 (Bodies >= 2)
-            # 3. 如果前两条满足，直接 Pass（认为 Velocity 高是仿真震荡）
-            #    如果前两条不满足，再看传统的稳定性和 Ratio
-            
             if not_flown_away and has_multi_contact:
                 passed = True
             else:
-                # Fallback to strict check
                 is_stable = (lin_v < self.VEL_LIN_THRESH) and (ang_v < self.VEL_ANG_THRESH)
-                back = contact_history[i, int(eval_steps*0.5):] if eval_steps > 1 else contact_history[i]
+                back = contact_history[i, int(eval_steps * 0.5):] if eval_steps > 1 else contact_history[i]
                 contact_ratio = float(np.mean(back)) if back.size > 0 else 0.0
                 has_sustained_contact = (contact_ratio >= self.MIN_CONTACT_RATIO)
                 passed = not_flown_away and is_stable and (last_touch or has_sustained_contact)
@@ -527,7 +686,10 @@ class IsaacValidator:
                     print(f"   -> Vel Lin={lin_v:.3f} Ang={ang_v:.3f}")
                     print(f"   -> Contact Bodies={num_bodies}")
                 else:
-                    print(f"   -> (Passed via Relaxed Check: Multi-Body={num_bodies}, Drift={drift:.3f})")
+                    if self.enable_perturb:
+                        print(f"   -> (Passed with Perturbation: Multi-Body={num_bodies}, Drift={drift:.3f})")
+                    else:
+                        print(f"   -> (Passed via Relaxed Check: Multi-Body={num_bodies}, Drift={drift:.3f})")
 
         return success
 
@@ -546,11 +708,14 @@ class IsaacValidator:
         gym.destroy_sim(self.sim)
         self.sim = gym.create_sim(self.gpu, self.gpu, gymapi.SIM_PHYSX, self.sim_params)
         gym.prepare_sim(self.sim)
+        self.root_state_tensor = None
+        self.obj_actor_indices = []
         if self.has_viewer:
             self.viewer = gym.create_viewer(self.sim, self.camera_props)
             gym.viewer_camera_look_at(self.viewer, None, gymapi.Vec3(0.5, 0.0, 0.6), gymapi.Vec3(0.0, 0.0, 0.15))
         self.hand_asset = None
         self.obj_asset = None
+        self._perturb_applied = False
 
     def destroy(self):
         if self.has_viewer and self.viewer is not None:

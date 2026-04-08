@@ -73,6 +73,13 @@ def main():
     parser.add_argument("--min_contact_bodies", default=2, type=int)
     parser.add_argument("--max_dist_drift", default=0.20, type=float)
 
+    # randomized perturbation
+    parser.add_argument("--enable_perturb", action="store_true")
+    parser.add_argument("--perturb_eval_step", default=20, type=int)
+    parser.add_argument("--perturb_linvel", default=0.06, type=float)
+    parser.add_argument("--perturb_angvel", default=0.60, type=float)
+    parser.add_argument("--perturb_seed", default=0, type=int)
+
     args = parser.parse_args()
 
     # ======== 【抓鬼代码】 ========
@@ -81,10 +88,17 @@ def main():
     print(f"🔍 [DEBUG CHECK] 摩擦力 (Friction): {args.hand_friction}")
     print(f"🔍 [DEBUG CHECK] 弹开速度 (Max Depen Vel): {args.max_depenetration_velocity}")
     print(f"🔍 [DEBUG CHECK] 仿真步数 (Sim Step) [原始]: {args.sim_step}")
+
+    print(f"🔍 [DEBUG CHECK] 随机扰动模式: {args.enable_perturb}")
+    if args.enable_perturb:
+        print(f"🔍 [DEBUG CHECK] 扰动注入步: {args.perturb_eval_step}")
+        print(f"🔍 [DEBUG CHECK] 扰动线速度上限: {args.perturb_linvel}")
+        print(f"🔍 [DEBUG CHECK] 扰动角速度上限: {args.perturb_angvel}")
     
     # 模拟代码里的逻辑看看最终步数是多少
-    final_sim_step = args.sim_step if args.index is not None else max(args.sim_step, 2000)
-    print(f"🔍 [DEBUG CHECK] 仿真步数 (Sim Step) [最终执行]: {final_sim_step}")
+    # final_sim_step = args.sim_step if args.index is not None else max(args.sim_step, 2000)
+    # print(f"🔍 [DEBUG CHECK] 仿真步数 (Sim Step) [最终执行]: {final_sim_step}")
+    print(f"🔍 [DEBUG CHECK] 仿真步数 (Sim Step) [最终执行]: {args.sim_step}")
     print("!"*40 + "\n")
     # ============================
 
@@ -234,6 +248,12 @@ def main():
         min_contact_ratio=args.min_contact_ratio,
         min_contact_bodies=args.min_contact_bodies,
         max_dist_drift=args.max_dist_drift,
+
+        enable_perturb=args.enable_perturb,
+        perturb_eval_step=args.perturb_eval_step,
+        perturb_linvel=args.perturb_linvel,
+        perturb_angvel=args.perturb_angvel,
+        perturb_seed=args.perturb_seed,
     )
 
     # load assets (O7 + object coacd)
@@ -323,7 +343,9 @@ def main():
     #     offset = offset_
 
     # ---- print 6-direction results ----
-    print("\n" + "=" * 30 + " 6-Direction Gravity Evaluation " + "=" * 30)
+    # print("\n" + "=" * 30 + " 6-Direction Gravity Evaluation " + "=" * 30)
+    eval_name = "6-Direction Gravity + Randomized Perturbation" if args.enable_perturb else "6-Direction Gravity Evaluation"
+    print("\n" + "=" * 30 + f" {eval_name} " + "=" * 30)
     print(f"{'Grasp ID':<10} | {'Status':<10} | {'Details (6 Directions)':<40}")
     print("-" * 80)
 
