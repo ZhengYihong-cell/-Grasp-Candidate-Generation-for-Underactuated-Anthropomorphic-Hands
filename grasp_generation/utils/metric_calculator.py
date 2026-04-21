@@ -76,3 +76,65 @@ def compute_synergy_error(hand_model):
         r = d - d @ P
         syn_err = (r ** 2).mean(dim=1)   # 与 energy.py 的 E_syn 一致
         return syn_err.mean().item()
+    
+def compute_pen_depth_per_grasp(d_surf: torch.Tensor) -> torch.Tensor:
+    """
+    d_surf: (B, M), 正值表示穿透物体内部
+    返回: (B,) 每个抓取的最大穿透深度
+    """
+    pen = torch.clamp(d_surf, min=0.0)
+    return pen.max(dim=1).values
+
+
+def compute_thumb_contact_ratio_per_grasp(
+    d_contact: torch.Tensor,
+    thumb_mask: torch.Tensor,
+    threshold: float = 0.003,
+) -> torch.Tensor:
+    """
+    d_contact: (B, N)
+    thumb_mask: (B, N)
+    返回: (B,) 每个抓取的 thumb contact ratio
+    """
+    is_contact = (torch.abs(d_contact) < threshold) & thumb_mask
+    thumb_pts_count = thumb_mask.sum(dim=1).clamp(min=1)
+    contact_pts_count = is_contact.sum(dim=1)
+    return contact_pts_count.float() / thumb_pts_count.float()
+
+
+def compute_q1_per_grasp(
+    contact_points: torch.Tensor,
+    contact_normals: torch.Tensor,
+    contact_mask: torch.Tensor,
+):
+    """
+    contact_points: (B, N, 3)
+    contact_normals: (B, N, 3)
+    contact_mask: (B, N)
+    返回: list[float], 长度 B
+    """
+    q1_list = []
+    B = contact_points.shape[0]
+    for b in range(B):
+        pts_b = contact_points[b][contact_mask[b]]
+        nrm_b = contact_normals[b][contact_mask[b]]
+        q1_list.append(compute_ferrari_canny_q1(pts_b, nrm_b))
+    return q1_list
+
+
+def compute_synergy_error_per_grasp(hand_model):
+    """
+    返回: list[float], 长度 B
+    """
+    if not hasattr(hand_model, "get_four_finger_mcp"):
+        return []
+
+    with torch.no_grad():
+        q_mcp = hand_model.get_four_finger_mcp().float()   # (B, 4)
+        q0 = hand_model.synergy_q0.to(device=q_mcp.device, dtype=torch.float32)
+        P  = hand_model.synergy_P.to(device=q_mcp.device, dtype=torch.float32)
+
+        d = q_mcp - q0
+        r = d - d @ P
+        syn_err = (r ** 2).mean(dim=1)   # (B,)
+        return syn_err.detach().cpu().tolist()

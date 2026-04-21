@@ -105,7 +105,7 @@ def main():
         with open(LOG_FILENAME, "w") as f:
             f.write(f"\nRUN START: {args.task_type} (Golden Weights) | Unified Folder: {EXP_NAME}\n")
             # f.write(f"{'Object Code':<45} | {'Seed':<4} | {'SuccRate':<8} | {'Q1':<6} | {'PenDepth':<8} | {'Thumb%':<6} | {'SynErr':<6} | {'Time(s)':<7}\n")
-            f.write(f"{'Object Code':<45} | {'Seed':<4} | {'SuccRate':<8} | {'Perturb%':<8} | {'Q1':<6} | {'PenDepth':<8} | {'Thumb%':<8} | {'SynErr':<8} | {'Time(s)':<7}\n")
+            f.write(f"{'Object Code':<45} | {'Seed':<4} | {'SuccRate':<8} | {'Q1v':<10} | {'PenV(mm)':<10} | {'ThumbV%':<10} | {'SynErrV':<10} | {'Time(s)':<7}\n")
             f.write(f"{'-'*110}\n")
 
     print("=====================================================")
@@ -161,11 +161,19 @@ def main():
             val_cmd = (
                 f"python scripts/validate_grasps.py "
                 f"--object_code {obj_code} "
-                f"--grasp_path {GEN_RESULT_PATH} "     
-                f"--result_path {VAL_RESULT_PATH} "    
+                f"--grasp_path {GEN_RESULT_PATH} "
+                f"--result_path {VAL_RESULT_PATH} "
                 f"--mesh_path ../data/meshdata "
                 f"--gpu {args.gpu} "
                 f"--val_batch {args.batch_size_val} "
+                f"--sim_step 480 "
+                f"--warmup_steps 120 "
+                f"--threshold_dis 0.03 "
+                f"--vel_lin_thresh 0.20 "
+                f"--vel_ang_thresh 3.0 "
+                f"--min_contact_ratio 0.10 "
+                f"--min_contact_bodies 3 "
+                f"--max_dist_drift 0.05 "
             )
             
             try:
@@ -202,20 +210,21 @@ def main():
                     pert_rate = (pert_success_n / args.batch_size_gen) * 100.0
                     perturb_rate_str = f"{pert_rate:.1f}%"
                 
-                metrics_file = os.path.join(GEN_RESULT_PATH, f"{obj_code}_metrics.json")
+                # metrics_file = os.path.join(GEN_RESULT_PATH, f"{obj_code}_metrics.json")
+                metrics_file = os.path.join(VAL_RESULT_PATH, f"{obj_code}_valid_metrics.json")
                 metrics = get_extended_metrics(metrics_file)
                 
-                q1 = metrics.get('q1', 'N/A')
-                pen = metrics.get('pen_depth', 'N/A')
-                thumb = metrics.get('thumb_contact', 'N/A')
-                syn = metrics.get('synergy_err', 'N/A')
+                q1 = metrics.get('q1_mean', 'N/A')
+                pen = metrics.get('pen_depth_mean', 'N/A')
+                thumb = metrics.get('thumb_contact_mean', 'N/A')
+                syn = metrics.get('synergy_err_mean', 'N/A')
                 
                 rate_str = f"{rate:.1f}%"
                 time_str = f"{gen_time:.1f}"
-                if isinstance(q1, float): q1 = f"{q1:.5f}"
-                if isinstance(pen, float): pen = f"{pen:.5f}"
-                if isinstance(thumb, float): thumb = f"{thumb*100:.5f}%"
-                if isinstance(syn, float): syn = f"{syn:.5f}"
+                if isinstance(q1, float): q1 = f"{q1:.4e}"
+                if isinstance(pen, float): pen = f"{pen*1000:.2f}"
+                if isinstance(thumb, float): thumb = f"{thumb*100:.2f}%"
+                if isinstance(syn, float): syn = f"{syn:.6f}"
 
                 # print(f" ✅ Rate: {rate_str} | Time: {time_str}s | SynErr: {syn}")
                 print(f" ✅ Rate: {rate_str} | Perturb: {perturb_rate_str} | Time: {time_str}s | SynErr: {syn}")

@@ -311,6 +311,26 @@ class HandModel:
         for passive_idx, active_idx_in_active, multiplier in self.mimic_map_list:
             full_joints[:, passive_idx] = active_joints[:, active_idx_in_active] * multiplier
         return full_joints
+    
+    def project_full_to_mimic(self, full_joints: torch.Tensor) -> torch.Tensor:
+        """
+        Project an unconstrained full joint vector back to the mimic-consistent space.
+        Keep the active joints, overwrite passive joints by mimic relations.
+        """
+        if full_joints.shape[-1] != self.n_full_dofs:
+            raise ValueError(
+                f"Expected full joint dim = {self.n_full_dofs}, got {full_joints.shape[-1]}"
+            )
+
+        full_joints = torch.clamp(
+            full_joints,
+            min=self.full_joints_lower,
+            max=self.full_joints_upper
+        )
+
+        active_joints = full_joints[:, self.active_indices_in_full]
+        projected_full = self.expand_active_to_full(active_joints)
+        return projected_full
 
     def set_parameters(self, hand_pose: torch.Tensor, contact_point_indices: torch.Tensor = None):
         self.hand_pose = hand_pose
@@ -407,17 +427,45 @@ class HandModel:
         E_spen = torch.where(dis > 0, dis, torch.zeros_like(dis))
         return E_spen.sum((1, 2))
 
+    # def get_surface_points(self) -> torch.Tensor:
+    #     points = []
+    #     batch_size = self.global_translation.shape[0]
+    #     for link_name, link_data in self.mesh.items():
+    #         pts = link_data["surface_points"]
+    #         if pts.shape[0] == 0: continue
+    #         pts_link = self.current_status[link_name].transform_points(pts)
+    #         if 1 < batch_size != pts_link.shape[0]: pts_link = pts_link.expand(batch_size, pts.shape[0], 3)
+    #         points.append(pts_link)
+    #     points = torch.cat(points, dim=-2).to(self.device)
+    #     return points @ self.global_rotation.transpose(1, 2) + self.global_translation.unsqueeze(1)
+
     def get_surface_points(self) -> torch.Tensor:
         points = []
         batch_size = self.global_translation.shape[0]
+
         for link_name, link_data in self.mesh.items():
             pts = link_data["surface_points"]
-            if pts.shape[0] == 0: continue
+            if pts.shape[0] == 0:
+                continue
             pts_link = self.current_status[link_name].transform_points(pts)
-            if 1 < batch_size != pts_link.shape[0]: pts_link = pts_link.expand(batch_size, pts.shape[0], 3)
+            if 1 < batch_size != pts_link.shape[0]:
+                pts_link = pts_link.expand(batch_size, pts.shape[0], 3)
             points.append(pts_link)
-        points = torch.cat(points, dim=-2).to(self.device)
-        return points @ self.global_rotation.transpose(1, 2) + self.global_translation.unsqueeze(1)
+
+        if len(points) > 0:
+            points = torch.cat(points, dim=-2).to(self.device)
+            points = points @ self.global_rotation.transpose(1, 2) + self.global_translation.unsqueeze(1)
+        else:
+            points = torch.zeros((batch_size, 0, 3), dtype=torch.float32, device=self.device)
+
+        # 关键：把 red penetration points 也并进 surface points，
+        # 这样 E_pen 和 raw pen_depth 都会直接“看见”它们。
+        if self.n_keypoints > 0:
+            pen_pts = self.get_penetraion_keypoints()
+            if pen_pts is not None and pen_pts.shape[1] > 0:
+                points = torch.cat([points, pen_pts], dim=1)
+
+        return points
 
     def get_contact_candidates(self) -> torch.Tensor:
         points = []

@@ -1,0 +1,62 @@
+[必须补丁] 让新的红点真正进入 E_pen / raw pen_depth
+
+原因：
+当前 energy.py 里的 E_pen 用的是 hand_model.get_surface_points()。
+当前 main_o7.py 里 raw pen_depth 也用的是 hand_model.get_surface_points()。
+所以如果你只替换 penetration_points_o7.json，而不改 get_surface_points() 或 energy/main，新的红点不会真正影响这两个量。
+
+----------------------------------------
+补丁方式（推荐，最小而且干净）：
+直接改 utils/hand_model.py 里的 get_surface_points()
+----------------------------------------
+
+把原函数：
+
+def get_surface_points(self) -> torch.Tensor:
+    points = []
+    batch_size = self.global_translation.shape[0]
+    for link_name, link_data in self.mesh.items():
+        pts = link_data["surface_points"]
+        if pts.shape[0] == 0: continue
+        pts_link = self.current_status[link_name].transform_points(pts)
+        if 1 < batch_size != pts_link.shape[0]: pts_link = pts_link.expand(batch_size, pts.shape[0], 3)
+        points.append(pts_link)
+    points = torch.cat(points, dim=-2).to(self.device)
+    return points @ self.global_rotation.transpose(1, 2) + self.global_translation.unsqueeze(1)
+
+替换成：
+
+def get_surface_points(self) -> torch.Tensor:
+    points = []
+    batch_size = self.global_translation.shape[0]
+
+    for link_name, link_data in self.mesh.items():
+        pts = link_data["surface_points"]
+        if pts.shape[0] == 0:
+            continue
+        pts_link = self.current_status[link_name].transform_points(pts)
+        if 1 < batch_size != pts_link.shape[0]:
+            pts_link = pts_link.expand(batch_size, pts.shape[0], 3)
+        points.append(pts_link)
+
+    if len(points) > 0:
+        points = torch.cat(points, dim=-2).to(self.device)
+        points = points @ self.global_rotation.transpose(1, 2) + self.global_translation.unsqueeze(1)
+    else:
+        points = torch.zeros((batch_size, 0, 3), dtype=torch.float32, device=self.device)
+
+    # 关键：把 red penetration points 也并进 surface points，
+    # 这样 E_pen 和 raw pen_depth 都会直接“看见”它们。
+    if self.n_keypoints > 0:
+        pen_pts = self.get_penetraion_keypoints()
+        if pen_pts is not None and pen_pts.shape[1] > 0:
+            points = torch.cat([points, pen_pts], dim=1)
+
+    return points
+
+----------------------------------------
+这样改完以后：
+1) energy.py 里的 E_pen 会自动包含红点
+2) main_o7.py 里 raw pen_depth 会自动包含红点
+3) validate_grasps.py 里如果读的是 raw 里保存的 max_pen_depth_mm，也会间接受益
+----------------------------------------

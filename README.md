@@ -18,3 +18,49 @@
 ```bash
 cd grasp_generation
 python3 main_o7.py --help
+
+## 查看可视化生成
+python visualize_all_pose.py \
+  --exp_name multi3_universal_oldinit_v8_du08_0421_130559_seed2 \
+  --source validate_results \
+  --object_code core-bottle-9da48acd8046be50307e049494951dab \
+  --show_all_grasps \
+  --page 0 \
+  --page_size 16 \
+  --auto_center
+
+python visualize_all_pose.py \
+  --exp_name multi3_universal_oldinit_v8_du08_0421_130559_seed2 \
+  --source results \
+  --object_code core-bottle-9da48acd8046be50307e049494951dab \
+  --show_all_grasps \
+  --page 0 \
+  --page_size 16 \
+  --auto_center
+
+python visualize_all_pose.py \
+  --results_npy ../data/experiments/multi3_universal_oldinit_v8_du08_0421_130559_seed2/validate_results/core-bottle-9da48acd8046be50307e049494951dab.npy \
+  --show_all_grasps \
+  --page 0 \
+  --page_size 16 \
+  --auto_center
+
+python scripts/validate_grasps.py \
+  --gpu 0 \
+  --object_code core-cellphone-758b9da6bf573838d214322c26aa0cfd \
+  --grasp_path ../data/experiments/cellphone_recover_grasp_v1/results \
+  --result_path ../data/experiments/cellphone_recover_grasp_v1/validate_results \
+  --mesh_path ../data/meshdata \
+  --no_force \
+  --sim_step 480 \
+  --warmup_steps 120 \
+  --threshold_dis 0.03 \
+  --penetration_threshold 0.0005 \
+  --vel_lin_thresh 0.20 \
+  --vel_ang_thresh 3.0 \
+  --min_contact_ratio 0.10 \
+  --min_contact_bodies 3 \
+  --max_dist_drift 0.05 \
+  --index 4
+
+

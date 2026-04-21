@@ -178,6 +178,7 @@ def cal_energy(
 
     w_dis=100.0,
     w_pen=100.0,
+    w_pen_max = 0.0,
     w_spen=10.0,
     w_joints=1.0,
     w_fc=1.0,
@@ -345,15 +346,20 @@ def cal_energy(
     
     # Positive = Inside. We want to punish d_surf > pen_allow.
     # Logic: relu(d_surf - pen_allow)
-    pen_term = torch.relu(d_surf - float(pen_allow))
+    pen_raw = torch.relu(d_surf - float(pen_allow))
 
+    pen_term = pen_raw
     if float(pen_pow) != 1.0:
         pen_term = pen_term.pow(float(pen_pow))
-    
+
     if pen_reduce == 'sum':
         E_pen = pen_term.sum(dim=1)
     else:
         E_pen = pen_term.mean(dim=1)
+
+    # New: local maximum penetration depth term (NOT reduced over all surface points)
+    E_pen_max_local = pen_raw.max(dim=1).values
+
 
     # Optional Hover (Punish being too far outside)
     # Outside is Negative. If d < -margin, punish.
@@ -391,6 +397,7 @@ def cal_energy(
         w_fc * E_fc
         + w_dis * E_dis
         + w_pen * E_pen
+        + w_pen_max * E_pen_max_local
         + w_spen * E_spen
         + w_joints * E_joints
         + w_opp * E_opp
